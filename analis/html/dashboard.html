@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Dashboard Analis - SkorUMKM</title>
+  <script src="../../shared/js/device.js"></script>
+  <link rel="stylesheet" href="../../shared/css/tokens.css">
+  <link rel="stylesheet" href="../css/analis.css">
+</head>
+<body>
+  <div id="skorHeaderMount"></div>
+
+  <main class="container">
+    <div id="deniedNotice" class="alert alert-error hidden" role="alert"></div>
+
+    <div>
+      <h1>Dashboard</h1>
+      <p class="subtitle">Ringkasan total pengajuan simulasi, distribusi klasifikasi, dan moderasi testimoni.</p>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="card kpi-card accent-blue">
+        <div class="eyebrow">Total Pengajuan</div>
+        <div id="kpiTotal" class="kpi-value tabular-nums">0</div>
+      </div>
+      <div class="card kpi-card accent-blue">
+        <div class="eyebrow">Rata-rata Skor</div>
+        <div id="kpiAvg" class="kpi-value tabular-nums">0</div>
+      </div>
+      <div class="card kpi-card accent-green">
+        <div class="eyebrow">Layak</div>
+        <div id="kpiLayak" class="kpi-value layak tabular-nums">0</div>
+      </div>
+      <div class="card kpi-card accent-amber">
+        <div class="eyebrow">Dipertimbangkan</div>
+        <div id="kpiDipertimbangkan" class="kpi-value dipertimbangkan tabular-nums">0</div>
+      </div>
+      <div class="card kpi-card accent-red">
+        <div class="eyebrow">Belum Layak</div>
+        <div id="kpiBelum" class="kpi-value belum tabular-nums">0</div>
+      </div>
+    </div>
+
+    <div id="statistik" class="card">
+      <h2>Distribusi Klasifikasi</h2>
+      <p class="subtitle" style="margin-bottom:14px;">Proporsi hasil simulasi berdasarkan kategori kelayakan.</p>
+      <div id="distChart" class="dist-list"></div>
+    </div>
+
+    <div class="card">
+      <h2>Pengajuan Terbaru</h2>
+      <div class="table-wrap desktop-table">
+        <table>
+          <thead>
+            <tr>
+              <th>Nama Usaha</th>
+              <th>Jenis</th>
+              <th>Pinjaman</th>
+              <th>Skor</th>
+              <th>Klasifikasi</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="recentBody"></tbody>
+        </table>
+      </div>
+      <div id="recentCards" class="mobile-card-list"></div>
+    </div>
+
+    <div id="ulasan" class="card">
+      <h2>Moderasi Rating &amp; Testimoni</h2>
+      <p class="subtitle" style="margin-bottom:12px;">Hanya ulasan berstatus <strong>Disetujui</strong> yang tampil di halaman utama <strong>Beranda</strong>.</p>
+      <div class="table-wrap desktop-table">
+        <table>
+          <thead>
+            <tr>
+              <th>Nama Tampil</th>
+              <th>Rating</th>
+              <th>Komentar</th>
+              <th>Status</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="reviewModBody"></tbody>
+        </table>
+      </div>
+      <div id="reviewModCards" class="mobile-card-list"></div>
+    </div>
+  </main>
+
+  <footer class="app-footer">
+    <strong>Disclaimer:</strong> Seluruh data bersifat simulasi akademik menggunakan data sintetis di peramban, bukan keputusan kredit nyata.
+  </footer>
+
+  <script src="../../shared/js/scoring.js"></script>
+  <script src="../../shared/js/storage.js"></script>
+  <script src="../../shared/js/nav.js"></script>
+  <script src="../js/analis.js"></script>
+  <script>SkorNav.init({ depth: 2, active: "analis_dashboard" }); AnalisApp.initDashboard();</script>
+</body>
+</html>

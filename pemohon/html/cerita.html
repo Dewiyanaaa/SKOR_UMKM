@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Cerita Anda - SkorUMKM</title>
+  <script src="../../shared/js/device.js"></script>
+  <link rel="stylesheet" href="../../shared/css/tokens.css">
+  <link rel="stylesheet" href="../css/pemohon.css">
+</head>
+<body>
+  <div class="app-shell">
+    <div id="skorHeaderMount"></div>
+
+    <main class="main-content easy-read">
+      <div>
+        <h1>Cerita Anda</h1>
+        <p class="subtitle">Cerita yang Anda kirim akan tampil setelah disetujui analis.</p>
+      </div>
+
+      <div id="storyAlert" class="alert hidden" role="alert"></div>
+
+      <form id="storyForm" class="card story-form-card" style="max-width:720px;">
+        <div class="form-group">
+          <label>Seberapa puas Anda dengan SkorUMKM?</label>
+          <div class="star-picker-large" role="group" aria-label="Pilih rating bintang">
+            <button type="button" class="star-btn-lg active" data-star="1" aria-label="1 bintang"><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 6.91-1.01L12 2z"/></svg></button>
+            <button type="button" class="star-btn-lg active" data-star="2" aria-label="2 bintang"><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 6.91-1.01L12 2z"/></svg></button>
+            <button type="button" class="star-btn-lg active" data-star="3" aria-label="3 bintang"><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 6.91-1.01L12 2z"/></svg></button>
+            <button type="button" class="star-btn-lg active" data-star="4" aria-label="4 bintang"><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 6.91-1.01L12 2z"/></svg></button>
+            <button type="button" class="star-btn-lg active" data-star="5" aria-label="5 bintang"><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 6.91-1.01L12 2z"/></svg></button>
+          </div>
+          <div id="starLabel" class="hint" style="font-weight:700;color:#0F2B5B;">5 dari 5 bintang</div>
+        </div>
+
+        <div class="form-group">
+          <label for="storyComment">Tulis cerita Anda</label>
+          <textarea id="storyComment" class="review-input story-textarea" maxlength="240" required placeholder="Ceritakan pengalaman Anda menggunakan aplikasi ini..."></textarea>
+          <div class="char-row">
+            <span class="hint">Tulis singkat dan jelas.</span>
+            <strong id="storyCharCount" class="hint tabular-nums">0 / 240 huruf</strong>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="storyPhoto">Foto usaha (boleh dikosongkan)</label>
+          <label for="storyPhoto" class="photo-dropzone">
+            <span class="dropzone-title">Tekan di sini untuk memilih foto</span>
+            <span class="hint">Ukuran paling besar 400 KB (format JPG atau PNG)</span>
+            <input type="file" id="storyPhoto" accept="image/*" class="sr-only-input">
+          </label>
+          <div id="storyPhotoPreview"></div>
+        </div>
+
+        <div class="consent-box">
+          <label class="consent-label">
+            <input type="checkbox" id="storyAnon">
+            <span>Samarkan nama usaha saya saat ditampilkan.</span>
+          </label>
+        </div>
+
+        <div class="consent-box">
+          <label class="consent-label">
+            <input type="checkbox" id="storyConsent" required>
+            <span>Saya setuju cerita dan foto ini diperiksa analis dan ditampilkan pada simulasi SkorUMKM.</span>
+          </label>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-tall">Kirim cerita</button>
+      </form>
+
+      <h2>Cerita yang pernah Anda kirim</h2>
+      <div id="myStoriesList" class="history-list"></div>
+    </main>
+
+    <footer class="footer-blue">
+      <strong>SkorUMKM</strong> &mdash; Simulasi akademik, bukan situs resmi pemerintah, dan bukan keputusan kredit nyata.
+    </footer>
+  </div>
+
+  <div id="logoutModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="logoutTitle">
+    <div class="modal-panel">
+      <h2 id="logoutTitle">Konfirmasi Keluar</h2>
+      <p class="subtitle">Apakah Anda yakin ingin keluar dari akun pemohon?</p>
+      <div class="confirm-actions">
+        <button type="button" id="btnCancelLogout" class="btn btn-secondary btn-tall">Batal</button>
+        <button type="button" id="btnConfirmLogout" class="btn btn-danger-outline btn-tall">Ya, Keluar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../../shared/js/scoring.js"></script>
+  <script src="../../shared/js/storage.js"></script>
+  <script src="../../shared/js/nav.js"></script>
+  <script src="../js/pemohon.js"></script>
+  <script>SkorNav.init({ depth: 2, active: "cerita" }); PemohonApp.initCerita();</script>
+</body>
+</html>

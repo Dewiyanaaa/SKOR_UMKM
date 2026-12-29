@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Pengajuan - SkorUMKM</title>
+  <script src="../../shared/js/device.js"></script>
+  <link rel="stylesheet" href="../../shared/css/tokens.css">
+  <link rel="stylesheet" href="../css/pemohon.css">
+</head>
+<body>
+  <div class="app-shell">
+    <div id="skorHeaderMount"></div>
+
+    <main class="main-content easy-read">
+      <div>
+        <h1>Pengajuan</h1>
+        <p id="bizInfo" class="subtitle"></p>
+      </div>
+
+      <div id="pengajuanAlert" class="alert hidden" role="alert"></div>
+
+      <div id="needBizBox" class="card empty-state hidden">
+        <div class="eyebrow">Profil usaha belum diisi</div>
+        <p class="subtitle">Isi profil usaha dulu sebelum membuat pengajuan.</p>
+        <a href="usaha.html" class="btn btn-primary btn-tall">Isi profil usaha</a>
+      </div>
+
+      <div id="pengajuanWorkspace" class="pengajuan-split">
+        <!-- Kolom kiri: tombol Tambah pengajuan + daftar pengajuan -->
+        <aside class="pengajuan-sidebar">
+          <div class="card">
+            <button type="button" id="btnAddPengajuan" class="btn btn-primary btn-tall">Tambah pengajuan</button>
+            <p id="addDisabledReason" class="hint hidden" style="color:#92400E;margin-top:8px;"></p>
+          </div>
+
+          <div class="card">
+            <div class="section-title">Daftar pengajuan</div>
+            <div id="pengajuanList" class="pengajuan-list"></div>
+          </div>
+        </aside>
+
+        <!-- Kolom kanan: formulir atau rincian -->
+        <section class="pengajuan-main">
+          <!-- Panel Formulir -->
+          <div id="formPanel" class="card hidden">
+            <h2 style="margin-bottom:14px;">Formulir pengajuan baru</h2>
+            <form id="ajukanForm">
+              <div class="section-title">Uang usaha</div>
+              <div class="form-group">
+                <label for="omzet">Berapa uang hasil jualan sebulan?</label>
+                <input type="number" id="omzet" min="0" step="any" required placeholder="Contoh: 25000000">
+              </div>
+              <div class="form-group">
+                <label for="biaya">Berapa biaya usaha sebulan?</label>
+                <input type="number" id="biaya" min="0" step="any" required placeholder="Contoh: 20000000">
+              </div>
+
+              <div class="preview-box" style="margin-bottom:14px;">
+                <div class="eyebrow">Uang untung sebelum cicilan</div>
+                <div id="labaPreview" class="preview-value tabular-nums">Rp 0</div>
+              </div>
+
+              <div class="section-title spaced">Rencana pinjaman</div>
+              <div class="form-group">
+                <label for="cicilan_lama">Berapa cicilan lain sebulan?</label>
+                <input type="number" id="cicilan_lama" min="0" step="any" value="0" required>
+              </div>
+              <div class="form-group">
+                <label for="jumlah">Berapa uang yang ingin dipinjam?</label>
+                <input type="number" id="jumlah" min="0" step="any" required placeholder="Contoh: 20000000">
+              </div>
+              <div class="form-group">
+                <label for="tenor">Mau dicicil berapa bulan?</label>
+                <input type="number" id="tenor" min="1" step="1" required placeholder="Contoh: 24">
+              </div>
+              <div class="form-group">
+                <label for="perkiraan_cicilan_baru">Berapa perkiraan cicilan baru?</label>
+                <input type="number" id="perkiraan_cicilan_baru" min="0" step="any" placeholder="Boleh kosong, kami hitung otomatis">
+                <div id="cicilanPreview" class="hint tabular-nums">Perkiraan: Rp 0 / bulan</div>
+              </div>
+              <div class="form-group">
+                <label for="riwayat">Bagaimana pinjaman Anda dulu?</label>
+                <select id="riwayat" required>
+                  <option value="">-- Pilih salah satu --</option>
+                </select>
+                <div class="hint">Jika cicilan dulu pernah diringankan tetapi sudah lunas, tetap kami nilai adil.</div>
+              </div>
+              <div class="form-group">
+                <label for="nilai_agunan">Berapa harga barang jaminan?</label>
+                <input type="number" id="nilai_agunan" min="0" step="any" value="0" required>
+              </div>
+
+              <div class="action-pair btn-stack">
+                <button type="submit" class="btn btn-primary btn-tall">Kirim pengajuan</button>
+                <button type="button" id="btnClearDraft" class="btn btn-danger-outline btn-tall">Hapus isian</button>
+              </div>
+              <div id="draftStatus" class="hint">Isian Anda disimpan otomatis supaya tidak hilang.</div>
+            </form>
+          </div>
+
+          <!-- Panel Rincian -->
+          <div id="detailPanel" class="hidden" style="display:flex;flex-direction:column;gap:16px;">
+            <div class="card hero-score">
+              <div class="card-row" style="justify-content:center;margin-bottom:8px;">
+                <span id="detStatusBadge" class="badge"></span>
+                <span id="detClassBadge" class="badge"></span>
+              </div>
+              <h2 id="detHeadline" class="score-headline tabular-nums">Nilai usaha Anda: 0 dari 100</h2>
+              <p id="detExplain" class="score-explain"></p>
+              <div class="zone-meter" aria-label="Posisi nilai pada tiga zona">
+                <div class="zone-track">
+                  <div class="zone-seg zone-red" style="width:55%;"></div>
+                  <div class="zone-seg zone-amber" style="width:20%;"></div>
+                  <div class="zone-seg zone-green" style="width:25%;"></div>
+                  <div id="detZoneMarker" class="zone-marker" style="left:0%;"></div>
+                </div>
+                <div class="zone-labels tabular-nums">
+                  <span style="width:55%;">Belum Layak<br><small>0 sampai 54</small></span>
+                  <span style="width:20%;">Dipertimbangkan<br><small>55 sampai 74</small></span>
+                  <span style="width:25%;">Layak<br><small>minimal 75</small></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <h2 style="margin-bottom:14px;">Jawaban yang Anda isi</h2>
+              <div id="detAnswers" class="answers-list"></div>
+            </div>
+          </div>
+
+          <div id="emptyDetailPanel" class="card empty-state hidden">
+            <p class="subtitle">Tekan tombol <strong>Tambah pengajuan</strong> untuk mulai mengisi data usaha Anda.</p>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer-blue">
+      <strong>SkorUMKM</strong> &mdash; Simulasi akademik, bukan situs resmi pemerintah, dan bukan keputusan kredit nyata.
+    </footer>
+  </div>
+
+  <div id="logoutModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="logoutTitle">
+    <div class="modal-panel">
+      <h2 id="logoutTitle">Konfirmasi Keluar</h2>
+      <p class="subtitle">Apakah Anda yakin ingin keluar dari akun pemohon?</p>
+      <div class="confirm-actions">
+        <button type="button" id="btnCancelLogout" class="btn btn-secondary btn-tall">Batal</button>
+        <button type="button" id="btnConfirmLogout" class="btn btn-danger-outline btn-tall">Ya, Keluar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../../shared/js/scoring.js"></script>
+  <script src="../../shared/js/storage.js"></script>
+  <script src="../../shared/js/nav.js"></script>
+  <script src="../js/pemohon.js"></script>
+  <script>SkorNav.init({ depth: 2, active: "pengajuan" }); PemohonApp.initPengajuan();</script>
+</body>
+</html>

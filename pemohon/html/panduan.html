@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Panduan Skor - SkorUMKM</title>
+  <script src="../../shared/js/device.js"></script>
+  <link rel="stylesheet" href="../../shared/css/tokens.css">
+  <link rel="stylesheet" href="../css/pemohon.css">
+</head>
+<body>
+  <div class="app-shell">
+    <div id="skorHeaderMount"></div>
+
+    <main class="main-content">
+      <div>
+        <h1>Panduan skor</h1>
+        <p class="subtitle">Ketuk setiap kartu di bawah untuk melihat rincian bobot dan cara menaikkan poin Anda.</p>
+      </div>
+
+      <div class="accordion-list">
+        <details class="accordion-card" open>
+          <summary><span>1. Total Cicilan &divide; Laba Bersih</span><span class="badge badge-layak">Maks. 35 Poin</span></summary>
+          <div class="accordion-body">
+            Aturan poin: <strong>&le;30%</strong> = 35, <strong>&gt;30–40%</strong> = 25, <strong>&gt;40–50%</strong> = 15, <strong>&gt;50%</strong> = 0.
+            <ul>
+              <li>Perpanjang tenor pinjaman atau sesuaikan jumlah pinjaman agar cicilan bulanan lebih ringan.</li>
+              <li>Lunasi cicilan lama sebelum menambah kewajiban baru jika rasio sudah mendekati 30%.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="accordion-card">
+          <summary><span>2. Riwayat Pembayaran</span><span class="badge badge-layak">Maks. 20 Poin</span></summary>
+          <div class="accordion-body">
+            Aturan poin: <strong>Lancar</strong> = 20, <strong>Restrukturisasi sudah lunas</strong> = 14, <strong>Belum pernah kredit</strong> = 12, <strong>Telat &le;30 hari</strong> = 8, <strong>Telat &gt;30 hari</strong> = 0.
+            <ul>
+              <li>Bayar kewajiban tepat waktu setiap bulan untuk menjaga skor tetap maksimal.</li>
+              <li>Jika pernah restrukturisasi dan sudah lunas, skor dinilai proporsional (14/20), bukan ditolak otomatis.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="accordion-card">
+          <summary><span>3. Margin Laba Bersih</span><span class="badge badge-layak">Maks. 15 Poin</span></summary>
+          <div class="accordion-body">
+            Aturan poin: <strong>&ge;20%</strong> = 15, <strong>10–&lt;20%</strong> = 10, <strong>&gt;0–&lt;10%</strong> = 5, <strong>&le;0%</strong> = 0 (langsung Belum Layak).
+            <ul>
+              <li>Pisahkan keuangan pribadi dan usaha agar biaya operasional terpantau jelas.</li>
+              <li>Negosiasi harga pemasok bahan baku atau kurangi pemborosan produksi untuk menaikkan margin.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="accordion-card">
+          <summary><span>4. Lama Usaha</span><span class="badge badge-layak">Maks. 15 Poin</span></summary>
+          <div class="accordion-body">
+            Aturan poin: <strong>&ge;3 tahun</strong> = 15, <strong>1–&lt;3 tahun</strong> = 10, <strong>&lt;1 tahun</strong> = 5.
+            <ul>
+              <li>Pastikan lama usaha yang diisi sesuai dengan waktu mulai operasional sebenarnya.</li>
+              <li>Simpan catatan transaksi sejak awal berdiri sebagai bukti konsistensi usaha.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="accordion-card">
+          <summary><span>5. Cakupan Agunan &divide; Pinjaman</span><span class="badge badge-layak">Maks. 15 Poin</span></summary>
+          <div class="accordion-body">
+            Aturan poin: <strong>&ge;100%</strong> = 15, <strong>50–&lt;100%</strong> = 10, <strong>&gt;0–&lt;50%</strong> = 5, <strong>0%</strong> = 0.
+            <ul>
+              <li>Jika nilai agunan belum mencapai 50–100% pinjaman, pertimbangkan menyesuaikan nominal pengajuan.</li>
+              <li>Gunakan fitur <strong>Simulasi What-If</strong> di halaman Hasil untuk menguji dampak perubahan agunan.</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+
+      <div class="card card-blue">
+        <div class="card-row">
+          <div>
+            <strong>Siap mencoba menghitung nilai Anda?</strong>
+            <p class="subtitle">Buka menu Pengajuan untuk mengisi data usaha Anda.</p>
+          </div>
+          <a href="pengajuan.html" class="btn btn-primary btn-tall" style="width:auto;padding:0 22px;">Ke Pengajuan</a>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer-blue">
+      <strong>SkorUMKM</strong> &mdash; Simulasi akademik, bukan situs resmi pemerintah, dan bukan keputusan kredit nyata.
+    </footer>
+  </div>
+
+  <div id="logoutModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="logoutTitle">
+    <div class="modal-panel">
+      <h2 id="logoutTitle">Konfirmasi Keluar</h2>
+      <p class="subtitle">Apakah Anda yakin ingin keluar dari akun pemohon dan kembali ke Beranda?</p>
+      <div class="confirm-actions">
+        <button type="button" id="btnCancelLogout" class="btn btn-secondary">Batal</button>
+        <button type="button" id="btnConfirmLogout" class="btn btn-danger-outline">Ya, Keluar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../../shared/js/scoring.js"></script>
+  <script src="../../shared/js/storage.js"></script>
+  <script src="../../shared/js/nav.js"></script>
+  <script src="../js/pemohon.js"></script>
+  <script>SkorNav.init({ depth: 2, active: "panduan" }); PemohonApp.initPanduan();</script>
+</body>
+</html>

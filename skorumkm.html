@@ -1,0 +1,1498 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>SkorUMKM — Portal Analisis Awal Kelayakan Kredit UMKM</title>
+  <style>
+    :root {
+      --blue-950: #0b1f44;
+      --blue-900: #0f2b5b;
+      --blue-800: #1e3a8a;
+      --blue-700: #1d4ed8;
+      --blue-600: #2563eb;
+      --blue-100: #dbeafe;
+      --blue-50: #eff6ff;
+      --bg: #f3f6fb;
+      --surface: #ffffff;
+      --border: #d5e0ee;
+      --text: #0f172a;
+      --muted: #475569;
+      --subtle: #64748b;
+      --layak-bg: #dcfce7;
+      --layak-text: #166534;
+      --pertimbang-bg: #fef3c7;
+      --pertimbang-text: #92400e;
+      --belum-bg: #fee2e2;
+      --belum-text: #991b1b;
+      --radius: 12px;
+      --radius-sm: 8px;
+      --shadow: 0 2px 10px rgba(15, 43, 91, 0.06);
+      --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    .tabular { font-variant-numeric: tabular-nums; }
+    .hidden { display: none !important; }
+
+    /* Bilah atas keterangan resmi simulasi akademik */
+    .notice-strip {
+      background: var(--blue-950);
+      color: #dbeafe;
+      font-size: 0.78rem;
+      text-align: center;
+      padding: 6px 12px;
+      letter-spacing: 0.01em;
+    }
+
+    /* Header portal layanan biru gradasi */
+    .portal-header {
+      background: linear-gradient(135deg, #0f2b5b 0%, #1e3a8a 55%, #1d4ed8 100%);
+      color: #ffffff;
+      padding: 16px 16px 18px;
+      border-bottom: 4px solid #60a5fa;
+      box-shadow: 0 4px 16px rgba(15, 43, 91, 0.18);
+    }
+    .header-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+    .brand-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+    }
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: #ffffff;
+      color: var(--blue-900);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 1.15rem;
+      letter-spacing: -0.04em;
+      flex-shrink: 0;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: clamp(1.2rem, 2.5vw, 1.5rem);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+    .brand small {
+      display: block;
+      font-size: 0.8rem;
+      color: #dbeafe;
+    }
+    .session-pill {
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    /* Menu kotak berikon */
+    .menu-grid {
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
+      gap: 8px;
+    }
+    .menu-tile {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #ffffff;
+      border-radius: 10px;
+      padding: 10px 8px;
+      min-height: 60px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-align: center;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+    .menu-tile .ico { font-size: 1.15rem; line-height: 1; }
+    .menu-tile:hover { background: rgba(255, 255, 255, 0.24); transform: translateY(-1px); }
+    .menu-tile.active {
+      background: #ffffff;
+      color: var(--blue-900);
+      border-color: #ffffff;
+      box-shadow: 0 4px 12px rgba(11, 31, 68, 0.22);
+    }
+    .menu-tile.logout {
+      background: rgba(220, 38, 38, 0.25);
+      border-color: rgba(254, 202, 202, 0.45);
+    }
+
+    /* Layout utama */
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 20px 14px 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+    .card h2 {
+      margin: 0 0 6px;
+      font-size: 1.2rem;
+      color: var(--blue-900);
+    }
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 1rem;
+      color: var(--blue-900);
+    }
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .eyebrow {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--blue-700);
+    }
+
+    /* Alert */
+    .alert {
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .alert-info { background: var(--blue-50); color: var(--blue-900); border: 1px solid #bfdbfe; }
+    .alert-success { background: var(--layak-bg); color: var(--layak-text); border: 1px solid #86efac; }
+    .alert-error { background: var(--belum-bg); color: var(--belum-text); border: 1px solid #fca5a5; }
+    .alert-warn { background: var(--pertimbang-bg); color: var(--pertimbang-text); border: 1px solid #fcd34d; }
+
+    /* Grids */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .grid-kpi { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+    @media (max-width: 820px) {
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 680px) {
+      .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+    }
+
+    /* Hero & Alur layanan */
+    .hero-panel {
+      background: linear-gradient(135deg, #ffffff 0%, #eff6ff 100%);
+      border: 1px solid #bfdbfe;
+      border-left: 5px solid var(--blue-800);
+    }
+    .flow-step {
+      background: var(--blue-50);
+      border: 1px solid #bfdbfe;
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      background: var(--blue-800);
+      color: #ffffff;
+      font-size: 0.8rem;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      margin-bottom: 4px;
+    }
+
+    /* Badge & KPI */
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .badge-layak { background: var(--layak-bg); color: var(--layak-text); }
+    .badge-dipertimbangkan { background: var(--pertimbang-bg); color: var(--pertimbang-text); }
+    .badge-belum { background: var(--belum-bg); color: var(--belum-text); }
+
+    .kpi-box {
+      background: var(--blue-50);
+      border: 1px solid #bfdbfe;
+      border-radius: var(--radius-sm);
+      padding: 14px;
+    }
+    .kpi-val {
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: var(--blue-900);
+      margin-top: 2px;
+    }
+
+    .score-box {
+      background: #ffffff;
+      border: 1px solid #bfdbfe;
+      border-radius: var(--radius);
+      padding: 18px;
+      text-align: center;
+    }
+    .score-huge {
+      font-size: clamp(2.5rem, 6vw, 3.5rem);
+      font-weight: 900;
+      color: var(--blue-800);
+      line-height: 1;
+      margin: 6px 0;
+    }
+
+    /* Progress bar */
+    .bar-track {
+      width: 100%;
+      height: 9px;
+      border-radius: 999px;
+      background: var(--blue-100);
+      overflow: hidden;
+      margin: 6px 0;
+    }
+    .bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #1e3a8a, #2563eb);
+      border-radius: 999px;
+    }
+    .bar-fill.green { background: #16a34a; }
+    .bar-fill.amber { background: #d97706; }
+    .bar-fill.red { background: #dc2626; }
+
+    /* Form & Button */
+    .form-group { margin-bottom: 12px; }
+    label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: var(--text);
+    }
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    input[type="number"],
+    input[type="file"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      min-height: 44px;
+      font-size: 0.96rem;
+      font-family: inherit;
+      border: 1px solid #cbd5e1;
+      border-radius: var(--radius-sm);
+      background: #ffffff;
+      color: var(--text);
+    }
+    textarea { min-height: 90px; resize: vertical; }
+    input:focus, select:focus, textarea:focus {
+      outline: 2px solid var(--blue-600);
+      outline-offset: 1px;
+      border-color: var(--blue-600);
+    }
+    input[type="range"] { width: 100%; accent-color: var(--blue-700); min-height: 36px; }
+    .hint { font-size: 0.8rem; color: var(--subtle); margin-top: 4px; }
+
+    .checkbox-box {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      background: var(--blue-50);
+      border: 1px solid #bfdbfe;
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      margin-bottom: 14px;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+    .checkbox-box input { width: 20px; height: 20px; margin-top: 2px; flex-shrink: 0; }
+
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .row-between { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .btn {
+      min-height: 44px;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn-block { width: 100%; }
+    .btn-primary { background: linear-gradient(135deg, #1e3a8a, #2563eb); color: #ffffff; }
+    .btn-secondary { background: #ffffff; color: var(--blue-900); border-color: #bfdbfe; }
+    .btn-success { background: var(--layak-bg); color: var(--layak-text); border-color: #86efac; }
+    .btn-warn { background: var(--pertimbang-bg); color: var(--pertimbang-text); border-color: #fcd34d; }
+    .btn-danger { background: var(--belum-bg); color: var(--belum-text); border-color: #fca5a5; }
+    .btn-sm { min-height: 36px; padding: 6px 10px; font-size: 0.8rem; }
+
+    /* Table */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { padding: 10px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th {
+      background: var(--blue-50);
+      color: var(--blue-900);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    /* Rating & Cerita */
+    .stars { color: #d97706; letter-spacing: 1px; font-size: 1.05rem; }
+    .star-btn {
+      width: 44px; height: 44px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 1.2rem;
+      cursor: pointer;
+      color: #cbd5e1;
+    }
+    .star-btn.on { background: #fef3c7; border-color: #f59e0b; color: #d97706; }
+    .story-photo {
+      width: 100%;
+      max-height: 200px;
+      object-fit: cover;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      margin-top: 8px;
+    }
+
+    /* Footer portal */
+    .portal-footer {
+      background: var(--blue-950);
+      color: #dbeafe;
+      padding: 24px 16px;
+      margin-top: 24px;
+    }
+    .footer-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      font-size: 0.84rem;
+    }
+    .footer-inner h4 {
+      margin: 0 0 6px;
+      color: #ffffff;
+      font-size: 0.92rem;
+    }
+    .footer-bottom {
+      max-width: 1080px;
+      margin: 16px auto 0;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      text-align: center;
+      font-size: 0.78rem;
+      color: #bfdbfe;
+    }
+
+    @media print {
+      .notice-strip, .portal-header, .portal-footer, .no-print { display: none !important; }
+      body { background: #ffffff; }
+      .card { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="notice-strip">
+    Simulasi akademik, bukan situs resmi pemerintah &bull; Seluruh perhitungan bersifat analisis awal dan bukan keputusan kredit nyata.
+  </div>
+
+  <header class="portal-header">
+    <div class="header-inner">
+      <div class="brand-bar">
+        <div class="brand" id="brandHome">
+          <div class="brand-mark">SU</div>
+          <div>
+            <h1>SkorUMKM</h1>
+            <small>Portal Analisis Awal Kelayakan Kredit UMKM</small>
+          </div>
+        </div>
+        <span id="sessionPill" class="session-pill">Pengunjung</span>
+      </div>
+      <nav id="menuNav" class="menu-grid" aria-label="Menu layanan"></nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="globalAlert" class="alert hidden" role="alert"></div>
+    <div id="viewRoot"></div>
+  </main>
+
+  <footer class="portal-footer">
+    <div class="footer-inner">
+      <div>
+        <h4>SkorUMKM</h4>
+        <p style="margin:0;">Portal simulasi analisis awal kelayakan kredit UMKM berbasis indikator keuangan yang transparan dan mudah dipahami.</p>
+      </div>
+      <div>
+        <h4>Prinsip Layanan</h4>
+        <p style="margin:0;">Transparansi alasan poin, penilaian proporsional untuk restrukturisasi lunas, serta persetujuan penggunaan data mengacu pada UU No. 27 Tahun 2022.</p>
+      </div>
+      <div>
+        <h4>Keterangan Penting</h4>
+        <p style="margin:0;">Simulasi akademik, bukan situs resmi pemerintah. Data tersimpan lokal pada peramban dan tidak terhubung ke lembaga keuangan maupun biro kredit.</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 SkorUMKM &mdash; Simulasi akademik, bukan situs resmi pemerintah.
+    </div>
+  </footer>
+
+  <script>
+  (function () {
+    "use strict";
+
+    const K_USERS = "skorumkm_portal_users_v1";
+    const K_BIZ = "skorumkm_portal_biz_v1";
+    const K_APPS = "skorumkm_portal_apps_v1";
+    const K_REVIEWS = "skorumkm_portal_reviews_v1";
+    const K_SESSION = "skorumkm_portal_session_v1";
+
+    const RIWAYAT = [
+      { value: "lancar", label: "Lancar", score: 20 },
+      { value: "restrukturisasi_lunas", label: "Restrukturisasi lunas", score: 14 },
+      { value: "belum_pernah", label: "Belum pernah kredit", score: 12 },
+      { value: "telat_30", label: "Telat ≤ 30 hari", score: 8 },
+      { value: "telat_lebih_30", label: "Telat > 30 hari", score: 0 },
+    ];
+
+    const state = {
+      view: "beranda",
+      selectedAppId: null,
+      detailAppId: null,
+      filterText: "",
+      filterClass: "",
+      selectedRating: 5,
+      uploadedPhoto: "",
+    };
+
+    const $ = (id) => document.getElementById(id);
+    const readLS = (k, fb) => {
+      try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : fb; }
+      catch { return fb; }
+    };
+    const writeLS = (k, v) => localStorage.setItem(k, JSON.stringify(v));
+    const rp = (n) => {
+      const v = Math.round(Number(n) || 0);
+      return (v < 0 ? "-" : "") + "Rp " + Math.abs(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+    };
+    const esc = (s) => String(s ?? "")
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+    const fmtDate = (iso) => {
+      try {
+        return new Date(iso).toLocaleString("id-ID", {
+          day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit"
+        });
+      } catch { return iso || "-"; }
+    };
+    const badgeCls = (k) => k === "Layak" ? "badge-layak" : k === "Dipertimbangkan" ? "badge-dipertimbangkan" : "badge-belum";
+    const riwayatLabel = (v) => (RIWAYAT.find((r) => r.value === v) || {}).label || v;
+
+    function showAlert(msg, type = "info") {
+      const el = $("globalAlert");
+      el.textContent = msg;
+      el.className = "alert alert-" + type;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    function clearAlert() {
+      $("globalAlert").className = "alert hidden";
+    }
+
+    // Hash SHA-256 (dengan fallback bila dibuka lewat file://)
+    async function sha256(str) {
+      if (window.crypto && crypto.subtle) {
+        const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+        return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
+      }
+      let h1 = 0xdeadbeef ^ str.length, h2 = 0x41c6ce57 ^ str.length;
+      for (let i = 0; i < str.length; i++) {
+        const ch = str.charCodeAt(i);
+        h1 = Math.imul(h1 ^ ch, 2654435761);
+        h2 = Math.imul(h2 ^ ch, 1597334677);
+      }
+      h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+      h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+      return (h2 >>> 0).toString(16).padStart(8, "0") + (h1 >>> 0).toString(16).padStart(8, "0");
+    }
+
+    // ============== PERHITUNGAN SKOR (100 POIN) ==============
+    function hitungSkor(inp) {
+      const omzet = Number(inp.omzet) || 0;
+      const biaya = Number(inp.biaya) || 0;
+      const cicilanLama = Number(inp.cicilan_lama) || 0;
+      const pinjaman = Number(inp.pinjaman) || 0;
+      const tenor = Math.max(1, Number(inp.tenor) || 1);
+      const hasManual = inp.cicilan_baru !== "" && inp.cicilan_baru !== null && inp.cicilan_baru !== undefined;
+      const cicilanBaru = hasManual ? Number(inp.cicilan_baru) : pinjaman / tenor;
+      const lamaUsaha = Number(inp.lama_usaha) || 0;
+      const agunan = Number(inp.agunan) || 0;
+      const riwayat = inp.riwayat || "belum_pernah";
+
+      const laba = omzet - biaya;
+      const totalCicilan = cicilanLama + cicilanBaru;
+      const marginPct = omzet > 0 ? (laba / omzet) * 100 : 0;
+      const agunanPct = pinjaman > 0 ? (agunan / pinjaman) * 100 : 0;
+
+      let rasioCicilan = null;
+      let sCicilan = 0, aCicilan = "";
+      let overrideLaba = false;
+
+      if (laba <= 0) {
+        overrideLaba = true;
+        sCicilan = 0;
+        aCicilan = "Laba bersih ≤ 0 sehingga usaha belum memiliki kapasitas menutup cicilan (langsung Belum Layak).";
+      } else {
+        rasioCicilan = (totalCicilan / laba) * 100;
+        if (rasioCicilan <= 30) { sCicilan = 35; aCicilan = "Total cicilan ≤ 30% laba bersih (kapasitas sangat baik)."; }
+        else if (rasioCicilan <= 40) { sCicilan = 25; aCicilan = "Total cicilan > 30%–40% laba bersih (kapasitas cukup baik)."; }
+        else if (rasioCicilan <= 50) { sCicilan = 15; aCicilan = "Total cicilan > 40%–50% laba bersih (perlu kehati-hatian)."; }
+        else { sCicilan = 0; aCicilan = "Total cicilan > 50% laba bersih (beban terlalu tinggi)."; }
+      }
+
+      const rObj = RIWAYAT.find((r) => r.value === riwayat) || RIWAYAT[2];
+      const sRiwayat = rObj.score;
+      const aRiwayat = riwayat === "restrukturisasi_lunas"
+        ? "Restrukturisasi lunas dinilai proporsional (14/20): di atas belum pernah kredit (12/20) dan di bawah lancar (20/20)."
+        : riwayat === "lancar" ? "Riwayat pembayaran lancar tanpa keterlambatan."
+        : riwayat === "belum_pernah" ? "Belum pernah memiliki fasilitas kredit sebelumnya."
+        : riwayat === "telat_30" ? "Pernah mengalami keterlambatan ≤ 30 hari."
+        : "Pernah mengalami keterlambatan > 30 hari.";
+
+      let sMargin = 0, aMargin = "";
+      if (marginPct >= 20) { sMargin = 15; aMargin = "Margin laba ≥ 20% (profitabilitas kuat)."; }
+      else if (marginPct >= 10) { sMargin = 10; aMargin = "Margin laba 10%–<20% (profitabilitas cukup baik)."; }
+      else if (marginPct > 0) { sMargin = 5; aMargin = "Margin laba >0%–<10% (profitabilitas tipis)."; }
+      else { sMargin = 0; aMargin = "Margin laba ≤ 0% (belum menghasilkan laba)."; }
+
+      let sLama = 5, aLama = "";
+      if (lamaUsaha >= 3) { sLama = 15; aLama = "Usaha beroperasi ≥ 3 tahun (mapan)."; }
+      else if (lamaUsaha >= 1) { sLama = 10; aLama = "Usaha beroperasi 1–<3 tahun (berkembang)."; }
+      else { sLama = 5; aLama = "Usaha beroperasi < 1 tahun (baru)."; }
+
+      let sAgunan = 0, aAgunan = "";
+      if (agunanPct >= 100) { sAgunan = 15; aAgunan = "Nilai agunan ≥ 100% dari pinjaman (cakupan penuh)."; }
+      else if (agunanPct >= 50) { sAgunan = 10; aAgunan = "Nilai agunan 50%–<100% dari pinjaman (cakupan memadai)."; }
+      else if (agunanPct > 0) { sAgunan = 5; aAgunan = "Nilai agunan >0%–<50% dari pinjaman (cakupan sebagian)."; }
+      else { sAgunan = 0; aAgunan = "Tidak ada agunan (0%)."; }
+
+      const total = sCicilan + sRiwayat + sMargin + sLama + sAgunan;
+      let klasifikasi = "Belum Layak";
+      if (!overrideLaba) {
+        if (total >= 75) klasifikasi = "Layak";
+        else if (total >= 55) klasifikasi = "Dipertimbangkan";
+      }
+
+      const saran = [];
+      if (laba <= 0) {
+        saran.push("Prioritaskan efisiensi biaya operasional atau peningkatan omzet hingga laba bersih bernilai positif.");
+      } else {
+        if (rasioCicilan > 30) saran.push("Sesuaikan tenor lebih panjang atau nilai pinjaman lebih kecil agar total cicilan ≤ 30% laba bersih.");
+        if (marginPct < 20) saran.push("Tinjau ulang biaya bahan baku dan operasional untuk menaikkan margin laba.");
+        if (agunanPct < 100 && saran.length < 2) saran.push("Penambahan nilai agunan dapat memperkuat cakupan jaminan pinjaman.");
+        if (saran.length === 0) saran.push("Pertahankan arus kas yang sehat dan pencatatan keuangan yang tertib.");
+      }
+
+      return {
+        laba, cicilanBaru, totalCicilan,
+        rasioCicilan: rasioCicilan !== null ? Number(rasioCicilan.toFixed(1)) : null,
+        marginPct: Number(marginPct.toFixed(1)),
+        agunanPct: Number(agunanPct.toFixed(1)),
+        total, klasifikasi, overrideLaba,
+        saran: saran.slice(0, 2),
+        indikator: [
+          { nama: "Total cicilan / laba", skor: sCicilan, maks: 35, detail: rasioCicilan !== null ? `${rasioCicilan.toFixed(1)}%` : "N/A", alasan: aCicilan },
+          { nama: "Riwayat pembayaran", skor: sRiwayat, maks: 20, detail: riwayatLabel(riwayat), alasan: aRiwayat },
+          { nama: "Margin laba", skor: sMargin, maks: 15, detail: `${marginPct.toFixed(1)}%`, alasan: aMargin },
+          { nama: "Lama usaha", skor: sLama, maks: 15, detail: `${lamaUsaha} tahun`, alasan: aLama },
+          { nama: "Agunan / pinjaman", skor: sAgunan, maks: 15, detail: `${agunanPct.toFixed(1)}%`, alasan: aAgunan },
+        ],
+      };
+    }
+
+    // ============== INISIALISASI AKUN ANALIS ==============
+    async function ensureSeed() {
+      const users = readLS(K_USERS, []);
+      if (!users.some((u) => u.email === "analis@skorumkm.local")) {
+        users.push({
+          id: "u-analis-1",
+          nama: "Analis SkorUMKM",
+          email: "analis@skorumkm.local",
+          hash: await sha256("password123"),
+          role: "analis",
+          consent: true,
+        });
+        writeLS(K_USERS, users);
+      }
+      if (!localStorage.getItem(K_BIZ)) writeLS(K_BIZ, []);
+      if (!localStorage.getItem(K_APPS)) writeLS(K_APPS, []);
+      if (!localStorage.getItem(K_REVIEWS)) writeLS(K_REVIEWS, []);
+    }
+
+    const getSession = () => readLS(K_SESSION, null);
+    const setSession = (u) => writeLS(K_SESSION, { id: u.id, nama: u.nama, email: u.email, role: u.role });
+    const clearSession = () => localStorage.removeItem(K_SESSION);
+
+    // ============== MENU ==============
+    function getMenus(role) {
+      if (role === "pemohon") {
+        return [
+          { id: "beranda", label: "Beranda" },
+          { id: "usaha", label: "Profil usaha" },
+          { id: "ajukan", label: "Ajukan" },
+          { id: "hasil", label: "Hasil" },
+          { id: "aman", label: "Pinjaman aman" },
+          { id: "panduan", label: "Panduan skor" },
+          { id: "cerita", label: "Cerita UMKM" },
+          { id: "keluar", label: "Keluar", logout: true },
+        ];
+      }
+      if (role === "analis") {
+        return [
+          { id: "analis_dash", label: "Dashboard" },
+          { id: "analis_apps", label: "Pengajuan" },
+          { id: "analis_stats", label: "Statistik" },
+          { id: "analis_reviews", label: "Ulasan" },
+          { id: "keluar", label: "Keluar", logout: true },
+        ];
+      }
+      return [
+        { id: "beranda", label: "Beranda" },
+        { id: "cerita", label: "Cerita UMKM" },
+        { id: "panduan", label: "Panduan skor" },
+        { id: "masuk", label: "Masuk" },
+        { id: "daftar", label: "Daftar" },
+      ];
+    }
+
+    function renderStarsSvg(n) {
+      let s = "";
+      for (let i = 1; i <= 5; i++) {
+        const c = i <= n ? "#d97706" : "#cbd5e1";
+        s += `<svg width="16" height="16" viewBox="0 0 24 24" fill="${c}" aria-hidden="true" style="vertical-align:middle;"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 6.91-1.01L12 2z"/></svg>`;
+      }
+      return s;
+    }
+
+    function renderMenu() {
+      const sess = getSession();
+      const role = sess ? sess.role : null;
+      $("sessionPill").textContent = sess
+        ? (role === "analis" ? "Analis" : "Pemohon") + " • " + sess.nama
+        : "Pengunjung";
+
+      const nav = $("menuNav");
+      nav.innerHTML = getMenus(role).map((m) =>
+        `<button type="button" class="menu-tile ${state.view === m.id ? "active" : ""} ${m.logout ? "logout" : ""}" data-nav="${m.id}">
+          <span>${m.label}</span>
+        </button>`
+      ).join("");
+
+      nav.querySelectorAll("[data-nav]").forEach((btn) => {
+        btn.onclick = () => {
+          const t = btn.getAttribute("data-nav");
+          if (t === "keluar") {
+            clearSession();
+            showAlert("Anda telah keluar dari layanan.", "success");
+            navigate("beranda");
+            return;
+          }
+          clearAlert();
+          navigate(t);
+        };
+      });
+    }
+
+    function navigate(view) {
+      const sess = getSession();
+      const pemohonOnly = ["usaha", "ajukan", "hasil", "aman"];
+      const analisOnly = ["analis_dash", "analis_apps", "analis_stats", "analis_reviews"];
+      if (pemohonOnly.includes(view) && (!sess || sess.role !== "pemohon")) {
+        showAlert("Silakan masuk sebagai Pemohon untuk mengakses layanan ini.", "warn");
+        state.view = "masuk";
+      } else if (analisOnly.includes(view) && (!sess || sess.role !== "analis")) {
+        showAlert("Halaman tersebut hanya dapat diakses oleh Analis.", "error");
+        state.view = sess ? "beranda" : "masuk";
+      } else {
+        state.view = view;
+      }
+      renderMenu();
+      renderView();
+    }
+
+    // ============== VIEWS ==============
+    function renderView() {
+      const root = $("viewRoot");
+      const map = {
+        beranda: viewBeranda,
+        panduan: viewPanduan,
+        cerita: viewCerita,
+        masuk: viewMasuk,
+        daftar: viewDaftar,
+        usaha: viewUsaha,
+        ajukan: viewAjukan,
+        hasil: viewHasil,
+        aman: viewAman,
+        analis_dash: viewAnalisDash,
+        analis_apps: viewAnalisApps,
+        analis_stats: viewAnalisStats,
+        analis_reviews: viewAnalisReviews,
+      };
+      (map[state.view] || viewBeranda)(root);
+    }
+
+    function viewBeranda(root) {
+      const sess = getSession();
+      const approvedCount = readLS(K_REVIEWS, []).filter((r) => r.status === "approved").length;
+      const appCount = readLS(K_APPS, []).length;
+
+      root.innerHTML = `
+        <section class="card hero-panel">
+          <span class="eyebrow">Layanan Analisis Awal</span>
+          <h2 style="font-size:clamp(1.35rem,3vw,1.9rem);margin:6px 0 8px;">Selamat Datang di Portal SkorUMKM</h2>
+          <p class="subtitle" style="margin-bottom:16px;">Layanan simulasi mandiri untuk membantu pelaku UMKM memahami posisi kelayakan kredit usaha berdasarkan rasio keuangan, lama usaha, agunan, dan riwayat pembayaran secara transparan.</p>
+          <div class="btn-row">
+            ${!sess
+              ? `<button class="btn btn-primary" id="hbDaftar">Daftar Pemohon</button>
+                 <button class="btn btn-secondary" id="hbMasuk">Masuk ke Portal</button>`
+              : sess.role === "pemohon"
+              ? `<button class="btn btn-primary" id="hbAjukan">Mulai Pengajuan Simulasi</button>
+                 <button class="btn btn-secondary" id="hbAman">Hitung Pinjaman Aman</button>`
+              : `<button class="btn btn-primary" id="hbAnalis">Buka Dashboard Analis</button>`}
+            <button class="btn btn-secondary" id="hbPanduan">Baca Panduan Skor</button>
+          </div>
+        </section>
+
+        <section class="card">
+          <h3>Alur Layanan</h3>
+          <p class="subtitle" style="margin-bottom:12px;">Empat langkah ringkas untuk memperoleh analisis awal kelayakan kredit UMKM.</p>
+          <div class="grid-4">
+            <div class="flow-step"><div class="step-num">1</div><strong>Registrasi &amp; Persetujuan</strong><span class="hint">Buat akun pemohon dan setujui penggunaan data (UU No. 27 Tahun 2022).</span></div>
+            <div class="flow-step"><div class="step-num">2</div><strong>Profil Usaha</strong><span class="hint">Catat nama usaha, jenis usaha, dan lama usaha berjalan dalam tahun.</span></div>
+            <div class="flow-step"><div class="step-num">3</div><strong>Input Keuangan</strong><span class="hint">Isi omzet, biaya, cicilan, nilai pinjaman, tenor, riwayat, dan agunan.</span></div>
+            <div class="flow-step"><div class="step-num">4</div><strong>Hasil &amp; Simulasi</strong><span class="hint">Tinjau skor 0–100, alasan tiap poin, saran, serta simulasi what-if.</span></div>
+          </div>
+        </section>
+
+        <section class="grid-3">
+          <div class="card"><span class="badge badge-layak">Layak (≥ 75)</span><p class="subtitle" style="margin-top:8px;">Kapasitas cicilan sehat terhadap laba bersih dengan dukungan riwayat dan agunan memadai.</p></div>
+          <div class="card"><span class="badge badge-dipertimbangkan">Dipertimbangkan (55–&lt;75)</span><p class="subtitle" style="margin-top:8px;">Berpotensi kuat dengan penyesuaian tenor, nilai pinjaman, atau porsi agunan.</p></div>
+          <div class="card"><span class="badge badge-belum">Belum Layak (&lt; 55 / Laba ≤ 0)</span><p class="subtitle" style="margin-top:8px;">Arus kas belum mencukupi kewajiban cicilan baru; fokus pada efisiensi biaya.</p></div>
+        </section>
+
+        <section class="card">
+          <div class="row-between">
+            <div>
+              <h3>Ringkasan Aktivitas Portal</h3>
+              <p class="subtitle tabular">${appCount} pengajuan simulasi tercatat &bull; ${approvedCount} cerita UMKM dipublikasikan</p>
+            </div>
+            <button class="btn btn-secondary btn-sm" id="hbCerita">Lihat Cerita UMKM</button>
+          </div>
+        </section>
+      `;
+
+      const bind = (id, fn) => { const el = $(id); if (el) el.onclick = fn; };
+      bind("hbDaftar", () => navigate("daftar"));
+      bind("hbMasuk", () => navigate("masuk"));
+      bind("hbAjukan", () => navigate("ajukan"));
+      bind("hbAman", () => navigate("aman"));
+      bind("hbAnalis", () => navigate("analis_dash"));
+      bind("hbPanduan", () => navigate("panduan"));
+      bind("hbCerita", () => navigate("cerita"));
+    }
+
+    function viewPanduan(root) {
+      root.innerHTML = `
+        <section class="card">
+          <h2>Panduan Penilaian Skor (100 Poin)</h2>
+          <p class="subtitle">Laba bersih sebelum cicilan = <strong>Omzet − Biaya</strong>. Apabila laba bersih ≤ 0, hasil langsung diklasifikasikan <strong>Belum Layak</strong>.</p>
+          <div class="table-wrap" style="margin-top:12px;">
+            <table>
+              <thead><tr><th>Indikator</th><th>Bobot</th><th>Ketentuan Poin</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Total cicilan / laba</strong></td><td class="tabular">35</td><td>≤30% = 35 &bull; ≤40% = 25 &bull; ≤50% = 15 &bull; &gt;50% = 0</td></tr>
+                <tr><td><strong>Riwayat pembayaran</strong></td><td class="tabular">20</td><td>Lancar = 20 &bull; Restrukturisasi lunas = 14 &bull; Belum pernah kredit = 12 &bull; Telat ≤30 hari = 8 &bull; Telat &gt;30 hari = 0</td></tr>
+                <tr><td><strong>Margin laba</strong></td><td class="tabular">15</td><td>≥20% = 15 &bull; ≥10% = 10 &bull; &gt;0% = 5 &bull; ≤0 = 0</td></tr>
+                <tr><td><strong>Lama usaha</strong></td><td class="tabular">15</td><td>≥3 tahun = 15 &bull; ≥1 tahun = 10 &bull; &lt;1 tahun = 5</td></tr>
+                <tr><td><strong>Agunan / pinjaman</strong></td><td class="tabular">15</td><td>≥100% = 15 &bull; ≥50% = 10 &bull; &gt;0% = 5 &bull; 0 = 0</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="alert alert-info" style="margin-top:14px;">
+            Klasifikasi akhir: <strong>≥75 Layak</strong> &bull; <strong>55 sampai &lt;75 Dipertimbangkan</strong> &bull; <strong>&lt;55 atau laba ≤0 Belum Layak</strong>.
+          </div>
+        </section>
+      `;
+    }
+
+    function viewMasuk(root) {
+      root.innerHTML = `
+        <section class="card" style="max-width:480px;margin:0 auto;width:100%;">
+          <h2>Masuk ke Portal</h2>
+          <p class="subtitle" style="margin-bottom:14px;">Masukkan alamat email dan kata sandi akun Anda.</p>
+          <form id="loginForm">
+            <div class="form-group"><label for="liEmail">Email</label><input id="liEmail" type="email" required placeholder="nama@domain.com"></div>
+            <div class="form-group"><label for="liPass">Kata Sandi</label><input id="liPass" type="password" required placeholder="Masukkan kata sandi"></div>
+            <button type="submit" class="btn btn-primary btn-block">Masuk</button>
+          </form>
+          <p class="hint" style="text-align:center;margin-top:14px;">
+            Belum memiliki akun pemohon? <a href="#" id="toDaftar" style="color:var(--blue-800);font-weight:700;">Daftar di sini</a>
+          </p>
+        </section>
+      `;
+      $("toDaftar").onclick = (e) => { e.preventDefault(); navigate("daftar"); };
+      $("loginForm").onsubmit = async (e) => {
+        e.preventDefault();
+        const email = $("liEmail").value.trim().toLowerCase();
+        const hash = await sha256($("liPass").value);
+        const user = readLS(K_USERS, []).find((u) => u.email === email && u.hash === hash);
+        if (!user) return showAlert("Email atau kata sandi tidak sesuai.", "error");
+        setSession(user);
+        showAlert("Selamat datang, " + user.nama + ".", "success");
+        navigate(user.role === "analis" ? "analis_dash" : "beranda");
+      };
+    }
+
+    function viewDaftar(root) {
+      root.innerHTML = `
+        <section class="card" style="max-width:480px;margin:0 auto;width:100%;">
+          <h2>Pendaftaran Akun Pemohon</h2>
+          <p class="subtitle" style="margin-bottom:14px;">Formulir ini khusus untuk pendaftaran pemohon UMKM.</p>
+          <form id="regForm">
+            <div class="form-group"><label for="rgNama">Nama Lengkap</label><input id="rgNama" type="text" required placeholder="Nama lengkap pemohon"></div>
+            <div class="form-group"><label for="rgEmail">Email</label><input id="rgEmail" type="email" required placeholder="nama@domain.com"></div>
+            <div class="form-group"><label for="rgPass">Kata Sandi</label><input id="rgPass" type="password" minlength="6" required placeholder="Minimal 6 karakter"></div>
+            <label class="checkbox-box">
+              <input id="rgConsent" type="checkbox" required>
+              <span>Saya menyetujui pengolahan data untuk keperluan simulasi analisis kelayakan kredit sesuai ketentuan perlindungan data pribadi (<strong>UU No. 27 Tahun 2022</strong>).</span>
+            </label>
+            <button type="submit" class="btn btn-primary btn-block">Daftar Akun Pemohon</button>
+          </form>
+        </section>
+      `;
+      $("regForm").onsubmit = async (e) => {
+        e.preventDefault();
+        if (!$("rgConsent").checked) return showAlert("Persetujuan data (UU No. 27 Tahun 2022) wajib dicentang.", "error");
+        const email = $("rgEmail").value.trim().toLowerCase();
+        const users = readLS(K_USERS, []);
+        if (users.some((u) => u.email === email)) return showAlert("Email tersebut sudah terdaftar.", "error");
+        const newUser = {
+          id: "u-" + Date.now(),
+          nama: $("rgNama").value.trim(),
+          email,
+          hash: await sha256($("rgPass").value),
+          role: "pemohon",
+          consent: true,
+        };
+        users.push(newUser);
+        writeLS(K_USERS, users);
+        setSession(newUser);
+        showAlert("Pendaftaran berhasil. Silakan lengkapi profil usaha Anda.", "success");
+        navigate("usaha");
+      };
+    }
+
+    function viewUsaha(root) {
+      const sess = getSession();
+      const bizList = readLS(K_BIZ, []);
+      const b = bizList.find((x) => x.user_id === sess.id) || { nama_usaha: "", jenis: "", lama_usaha: "" };
+
+      root.innerHTML = `
+        <section class="card">
+          <h2>Profil Usaha</h2>
+          <p class="subtitle" style="margin-bottom:14px;">Lengkapi identitas usaha sebagai dasar penilaian indikator lama usaha.</p>
+          <form id="bizForm">
+            <div class="form-group"><label for="bzNama">Nama Usaha</label><input id="bzNama" type="text" required value="${esc(b.nama_usaha)}" placeholder="Nama usaha"></div>
+            <div class="form-group"><label for="bzJenis">Jenis Usaha</label><input id="bzJenis" type="text" required value="${esc(b.jenis)}" placeholder="Bidang atau jenis usaha"></div>
+            <div class="form-group"><label for="bzLama">Lama Usaha (Tahun)</label><input id="bzLama" type="number" min="0" step="0.5" required value="${esc(b.lama_usaha)}" placeholder="0"></div>
+            <button type="submit" class="btn btn-primary">Simpan Profil Usaha</button>
+          </form>
+        </section>
+      `;
+      $("bizForm").onsubmit = (e) => {
+        e.preventDefault();
+        const lama = parseFloat($("bzLama").value);
+        if (isNaN(lama) || lama < 0) return showAlert("Lama usaha harus bernilai 0 atau lebih.", "error");
+        const rec = { user_id: sess.id, nama_usaha: $("bzNama").value.trim(), jenis: $("bzJenis").value.trim(), lama_usaha: lama };
+        const idx = bizList.findIndex((x) => x.user_id === sess.id);
+        if (idx >= 0) bizList[idx] = rec; else bizList.push(rec);
+        writeLS(K_BIZ, bizList);
+        showAlert("Profil usaha berhasil diperbarui.", "success");
+        navigate("ajukan");
+      };
+    }
+
+    function viewAjukan(root) {
+      const sess = getSession();
+      const biz = readLS(K_BIZ, []).find((x) => x.user_id === sess.id);
+      if (!biz) {
+        showAlert("Harap lengkapi profil usaha terlebih dahulu.", "warn");
+        return navigate("usaha");
+      }
+
+      root.innerHTML = `
+        <section class="card">
+          <h2>Formulir Pengajuan Simulasi</h2>
+          <p class="subtitle" style="margin-bottom:14px;">${esc(biz.nama_usaha)} &bull; ${esc(biz.jenis)} &bull; ${biz.lama_usaha} tahun</p>
+          <form id="ajukanForm">
+            <div class="grid-2">
+              <div class="form-group"><label for="ajOmzet">Omzet Bulanan (Rp)</label><input id="ajOmzet" type="number" min="0" step="any" required></div>
+              <div class="form-group"><label for="ajBiaya">Biaya Operasional Bulanan (Rp)</label><input id="ajBiaya" type="number" min="0" step="any" required></div>
+            </div>
+            <div class="kpi-box" style="margin-bottom:12px;">
+              <div class="eyebrow">Pratinjau Laba Bersih (Omzet − Biaya)</div>
+              <div id="prevLaba" class="kpi-val tabular">Rp 0</div>
+              <div id="prevCicilan" class="hint tabular">Estimasi cicilan baru: Rp 0 / bulan</div>
+            </div>
+            <div class="grid-2">
+              <div class="form-group"><label for="ajCicLama">Cicilan Lama per Bulan (Rp)</label><input id="ajCicLama" type="number" min="0" step="any" value="0" required></div>
+              <div class="form-group"><label for="ajPinjaman">Jumlah Pinjaman (Rp)</label><input id="ajPinjaman" type="number" min="0" step="any" required></div>
+              <div class="form-group"><label for="ajTenor">Tenor (Bulan)</label><input id="ajTenor" type="number" min="1" step="1" required></div>
+              <div class="form-group"><label for="ajCicBaru">Cicilan Baru (Opsional, Rp/bulan)</label><input id="ajCicBaru" type="number" min="0" step="any" placeholder="Kosongkan untuk pinjaman ÷ tenor"></div>
+              <div class="form-group">
+                <label for="ajRiwayat">Riwayat Pembayaran</label>
+                <select id="ajRiwayat" required>
+                  ${RIWAYAT.map((r) => `<option value="${r.value}">${r.label}</option>`).join("")}
+                </select>
+                <div class="hint">Restrukturisasi lunas dinilai proporsional (14/20 poin).</div>
+              </div>
+              <div class="form-group"><label for="ajAgunan">Nilai Agunan (Rp)</label><input id="ajAgunan" type="number" min="0" step="any" value="0" required></div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Proses &amp; Lihat Hasil</button>
+          </form>
+        </section>
+      `;
+
+      const updPrev = () => {
+        const laba = (Number($("ajOmzet").value) || 0) - (Number($("ajBiaya").value) || 0);
+        $("prevLaba").textContent = rp(laba);
+        $("prevLaba").style.color = laba <= 0 && ($("ajOmzet").value || $("ajBiaya").value) ? "#991b1b" : "#166534";
+        const man = $("ajCicBaru").value.trim();
+        const pin = Number($("ajPinjaman").value) || 0;
+        const ten = Number($("ajTenor").value) || 0;
+        const est = man !== "" ? Number(man) : (ten > 0 ? pin / ten : 0);
+        $("prevCicilan").textContent = "Estimasi cicilan baru: " + rp(est) + " / bulan";
+      };
+      ["ajOmzet", "ajBiaya", "ajPinjaman", "ajTenor", "ajCicBaru"].forEach((id) => $(id).addEventListener("input", updPrev));
+
+      $("ajukanForm").onsubmit = (e) => {
+        e.preventDefault();
+        const tenor = parseInt($("ajTenor").value, 10);
+        if (!tenor || tenor <= 0) return showAlert("Tenor harus lebih dari 0 bulan.", "error");
+        const inp = {
+          omzet: Number($("ajOmzet").value),
+          biaya: Number($("ajBiaya").value),
+          cicilan_lama: Number($("ajCicLama").value),
+          pinjaman: Number($("ajPinjaman").value),
+          tenor,
+          cicilan_baru: $("ajCicBaru").value.trim(),
+          riwayat: $("ajRiwayat").value,
+          agunan: Number($("ajAgunan").value),
+          lama_usaha: biz.lama_usaha,
+        };
+        const hasil = hitungSkor(inp);
+        const apps = readLS(K_APPS, []);
+        const rec = {
+          id: "app-" + Date.now(),
+          user_id: sess.id,
+          nama_pemohon: sess.nama,
+          nama_usaha: biz.nama_usaha,
+          jenis: biz.jenis,
+          ...inp,
+          hasil,
+          created_at: new Date().toISOString(),
+        };
+        apps.unshift(rec);
+        writeLS(K_APPS, apps);
+        state.selectedAppId = rec.id;
+        showAlert("Hasil analisis awal berhasil dibuat.", "success");
+        navigate("hasil");
+      };
+    }
+
+    function viewHasil(root) {
+      const sess = getSession();
+      const myApps = readLS(K_APPS, []).filter((a) => a.user_id === sess.id);
+      if (!myApps.length) {
+        root.innerHTML = `<section class="card"><h2>Belum Ada Hasil Pengajuan</h2><p class="subtitle">Silakan ajukan simulasi terlebih dahulu untuk melihat skor.</p><button class="btn btn-primary" style="margin-top:12px;" id="goAj">Ajukan Simulasi</button></section>`;
+        $("goAj").onclick = () => navigate("ajukan");
+        return;
+      }
+      const app = myApps.find((a) => a.id === state.selectedAppId) || myApps[0];
+      state.selectedAppId = app.id;
+      const h = app.hasil;
+
+      root.innerHTML = `
+        <section class="card">
+          <div class="row-between">
+            <div>
+              <h2>Hasil Analisis &bull; ${esc(app.nama_usaha)}</h2>
+              <p class="subtitle">${fmtDate(app.created_at)}</p>
+            </div>
+            <div class="btn-row no-print">
+              ${myApps.length > 1 ? `<select id="pickApp" style="width:auto;min-height:36px;padding:4px 8px;">${myApps.map((a) => `<option value="${a.id}" ${a.id === app.id ? "selected" : ""}>${esc(a.nama_usaha)} (${a.hasil.total})</option>`).join("")}</select>` : ""}
+              <button class="btn btn-secondary btn-sm" id="btnPrint">Cetak</button>
+            </div>
+          </div>
+          ${h.overrideLaba ? `<div class="alert alert-error" style="margin-top:12px;"><strong>Override Belum Layak:</strong> Laba bersih (${rp(h.laba)}) bernilai ≤ 0.</div>` : ""}
+          <div class="grid-2" style="margin-top:14px;align-items:center;">
+            <div class="score-box">
+              <div class="eyebrow">Skor Total</div>
+              <div class="score-huge tabular">${h.total}<span style="font-size:1.1rem;color:var(--subtle);">/100</span></div>
+              <div class="bar-track"><div class="bar-fill ${h.klasifikasi === "Layak" ? "green" : h.klasifikasi === "Dipertimbangkan" ? "amber" : "red"}" style="width:${h.total}%;"></div></div>
+              <span class="badge ${badgeCls(h.klasifikasi)}">${h.klasifikasi}</span>
+            </div>
+            <div class="grid-kpi">
+              <div class="kpi-box"><div class="eyebrow">Laba Bersih</div><div class="kpi-val tabular">${rp(h.laba)}</div></div>
+              <div class="kpi-box"><div class="eyebrow">Total Cicilan / Laba</div><div class="kpi-val tabular">${h.rasioCicilan !== null ? h.rasioCicilan + "%" : "N/A"}</div></div>
+              <div class="kpi-box"><div class="eyebrow">Margin Laba</div><div class="kpi-val tabular">${h.marginPct}%</div></div>
+              <div class="kpi-box"><div class="eyebrow">Agunan / Pinjaman</div><div class="kpi-val tabular">${h.agunanPct}%</div></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h3>Alasan Setiap Poin</h3>
+          ${h.indikator.map((ind) => `
+            <div style="padding:10px 0;border-bottom:1px solid var(--border);">
+              <div class="row-between"><strong>${ind.nama}</strong><strong class="tabular" style="color:var(--blue-800);">${ind.skor} / ${ind.maks}</strong></div>
+              <div class="bar-track"><div class="bar-fill" style="width:${Math.round(ind.skor / ind.maks * 100)}%;"></div></div>
+              <div class="hint"><strong>${esc(ind.detail)}</strong> &mdash; ${esc(ind.alasan)}</div>
+            </div>
+          `).join("")}
+          <div style="margin-top:14px;">
+            <h3>Saran Perbaikan</h3>
+            <ul style="margin:6px 0 0;padding-left:18px;font-size:0.9rem;">
+              ${h.saran.map((s) => `<li>${esc(s)}</li>`).join("")}
+            </ul>
+          </div>
+        </section>
+
+        <section class="card no-print">
+          <h3>Simulasi What-If</h3>
+          <p class="subtitle" style="margin-bottom:10px;">Ubah nilai berikut untuk melihat proyeksi skor baru tanpa menimpa hasil tersimpan.</p>
+          <div class="kpi-box" style="margin-bottom:12px;">
+            <div class="row-between">
+              <strong id="wiScore" class="tabular" style="font-size:1.35rem;color:var(--blue-900);">${h.total}/100</strong>
+              <span id="wiBadge" class="badge ${badgeCls(h.klasifikasi)}">${h.klasifikasi}</span>
+            </div>
+            <div id="wiInfo" class="hint tabular"></div>
+          </div>
+          <div class="grid-3">
+            <div><label>Biaya/bln: <span id="wiBL" class="tabular">${rp(app.biaya)}</span></label><input type="range" id="wiB" min="0" max="${Math.max(app.omzet * 1.2, 10000000)}" step="500000" value="${app.biaya}"></div>
+            <div><label>Tenor: <span id="wiTL" class="tabular">${app.tenor} bln</span></label><input type="range" id="wiT" min="6" max="60" step="6" value="${app.tenor}"></div>
+            <div><label>Agunan: <span id="wiAL" class="tabular">${rp(app.agunan)}</span></label><input type="range" id="wiA" min="0" max="${Math.max(app.pinjaman * 1.5, 20000000)}" step="1000000" value="${app.agunan}"></div>
+          </div>
+        </section>
+      `;
+
+      const pick = $("pickApp");
+      if (pick) pick.onchange = () => { state.selectedAppId = pick.value; renderView(); };
+      $("btnPrint").onclick = () => window.print();
+
+      const updWi = () => {
+        const bVal = Number($("wiB").value);
+        const tVal = Number($("wiT").value);
+        const aVal = Number($("wiA").value);
+        $("wiBL").textContent = rp(bVal);
+        $("wiTL").textContent = tVal + " bln";
+        $("wiAL").textContent = rp(aVal);
+        const sim = hitungSkor({
+          ...app, biaya: bVal, tenor: tVal, agunan: aVal,
+          cicilan_baru: tVal === app.tenor ? app.cicilan_baru : "",
+        });
+        const diff = sim.total - h.total;
+        $("wiScore").textContent = `${sim.total}/100 (${diff >= 0 ? "+" + diff : diff})`;
+        $("wiBadge").textContent = sim.klasifikasi;
+        $("wiBadge").className = "badge " + badgeCls(sim.klasifikasi);
+        $("wiInfo").textContent = `Total cicilan/laba: ${sim.rasioCicilan !== null ? sim.rasioCicilan + "%" : "N/A"} • Margin: ${sim.marginPct}% • Agunan: ${sim.agunanPct}%`;
+      };
+      ["wiB", "wiT", "wiA"].forEach((id) => $(id).addEventListener("input", updWi));
+      updWi();
+    }
+
+    function viewAman(root) {
+      root.innerHTML = `
+        <section class="card">
+          <h2>Kalkulator Pinjaman Aman</h2>
+          <p class="subtitle" style="margin-bottom:14px;">Cicilan baru maksimal = <strong>(30% × Laba Bersih) − Cicilan Lama</strong>.</p>
+          <div class="grid-2">
+            <div class="form-group"><label for="amOmzet">Omzet Bulanan (Rp)</label><input id="amOmzet" type="number" min="0" value="0"></div>
+            <div class="form-group"><label for="amBiaya">Biaya Operasional Bulanan (Rp)</label><input id="amBiaya" type="number" min="0" value="0"></div>
+            <div class="form-group"><label for="amCicLama">Cicilan Lama per Bulan (Rp)</label><input id="amCicLama" type="number" min="0" value="0"></div>
+            <div class="form-group"><label for="amTenor">Rencana Tenor (Bulan)</label><input id="amTenor" type="number" min="1" value="12"></div>
+          </div>
+          <div class="grid-3">
+            <div class="kpi-box"><div class="eyebrow">Laba Bersih</div><div id="amLaba" class="kpi-val tabular">Rp 0</div></div>
+            <div class="kpi-box"><div class="eyebrow">Cicilan Maksimal / bln</div><div id="amCicMaks" class="kpi-val tabular">Rp 0</div></div>
+            <div class="kpi-box"><div class="eyebrow">Estimasi Plafon</div><div id="amPlafon" class="kpi-val tabular">Rp 0</div></div>
+          </div>
+          <p id="amNote" class="hint" style="margin-top:10px;"></p>
+        </section>
+      `;
+      const calc = () => {
+        const laba = (Number($("amOmzet").value) || 0) - (Number($("amBiaya").value) || 0);
+        const cicLama = Number($("amCicLama").value) || 0;
+        const tenor = Math.max(1, Number($("amTenor").value) || 1);
+        const maks = laba > 0 ? Math.max(0, 0.3 * laba - cicLama) : 0;
+        const plafon = maks * tenor;
+        $("amLaba").textContent = rp(laba);
+        $("amCicMaks").textContent = rp(maks);
+        $("amPlafon").textContent = rp(plafon);
+        $("amNote").textContent = laba <= 0
+          ? "Masukkan omzet lebih besar dari biaya untuk menghitung batas cicilan aman."
+          : maks === 0
+          ? "Cicilan lama sudah mencapai atau melebihi 30% laba bersih."
+          : `Estimasi total pinjaman aman (tanpa memperhitungkan bunga) untuk tenor ${tenor} bulan adalah ${rp(plafon)}.`;
+      };
+      ["amOmzet", "amBiaya", "amCicLama", "amTenor"].forEach((id) => $(id).addEventListener("input", calc));
+      calc();
+    }
+
+    function viewCerita(root) {
+      const sess = getSession();
+      const approved = readLS(K_REVIEWS, []).filter((r) => r.status === "approved");
+      const canPost = sess && sess.role === "pemohon";
+
+      root.innerHTML = `
+        <section class="card">
+          <h2>Cerita UMKM</h2>
+          <p class="subtitle">Pengalaman pelaku UMKM yang dikirimkan akan ditampilkan setelah disetujui oleh analis.</p>
+          ${canPost ? `
+            <form id="revForm" style="margin-top:14px;padding-top:14px;border-top:1px solid var(--border);">
+              <h3>Kirim Cerita &amp; Foto Usaha</h3>
+              <div class="form-group">
+                <label>Penilaian (1–5 Bintang)</label>
+                <div class="btn-row">
+                  ${[1, 2, 3, 4, 5].map((n) => `<button type="button" class="star-btn ${n <= state.selectedRating ? "on" : ""}" data-s="${n}" aria-label="${n} bintang"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 6.91-1.01L12 2z"/></svg></button>`).join("")}
+                </div>
+              </div>
+              <div class="form-group"><label for="rvKomentar">Komentar</label><textarea id="rvKomentar" maxlength="260" required placeholder="Tuliskan pengalaman Anda menggunakan portal ini..."></textarea></div>
+              <div class="form-group">
+                <label for="rvFoto">Foto Usaha (Opsional, maks. 400 KB)</label>
+                <input id="rvFoto" type="file" accept="image/*">
+                <div id="rvFotoPrev" class="hint"></div>
+              </div>
+              <button type="submit" class="btn btn-primary">Kirim untuk Moderasi</button>
+            </form>
+          ` : !sess ? `<div class="alert alert-info" style="margin-top:12px;">Masuk sebagai pemohon untuk mengirimkan cerita dan foto usaha.</div>` : ""}
+        </section>
+
+        <section class="grid-2">
+          ${approved.length ? approved.map((r) => `
+            <article class="card">
+              <div class="row-between">
+                <strong>${esc(r.nama_usaha)}</strong>
+                <span class="badge badge-layak">Disetujui</span>
+              </div>
+              <div class="stars" aria-label="${r.bintang} dari 5 bintang">${renderStarsSvg(r.bintang)}</div>
+              <p class="subtitle" style="color:var(--text);margin-top:6px;">“${esc(r.komentar)}”</p>
+              ${r.foto ? `<img src="${r.foto}" alt="Foto ${esc(r.nama_usaha)}" class="story-photo">` : ""}
+              <div class="hint">${fmtDate(r.created_at)}</div>
+            </article>
+          `).join("") : `<div class="card"><p class="subtitle">Belum ada cerita UMKM yang disetujui untuk ditampilkan.</p></div>`}
+        </section>
+      `;
+
+      if (canPost) {
+        state.uploadedPhoto = "";
+        root.querySelectorAll("[data-s]").forEach((b) => {
+          b.onclick = () => {
+            state.selectedRating = Number(b.getAttribute("data-s"));
+            root.querySelectorAll("[data-s]").forEach((x) => x.classList.toggle("on", Number(x.getAttribute("data-s")) <= state.selectedRating));
+          };
+        });
+        $("rvFoto").onchange = (e) => {
+          const f = e.target.files[0];
+          if (!f) { state.uploadedPhoto = ""; $("rvFotoPrev").textContent = ""; return; }
+          if (f.size > 400 * 1024) {
+            state.uploadedPhoto = "";
+            e.target.value = "";
+            return showAlert("Ukuran foto maksimal 400 KB.", "warn");
+          }
+          const reader = new FileReader();
+          reader.onload = () => {
+            state.uploadedPhoto = reader.result;
+            $("rvFotoPrev").innerHTML = `<img src="${state.uploadedPhoto}" class="story-photo" alt="Pratinjau">`;
+          };
+          reader.readAsDataURL(f);
+        };
+        $("revForm").onsubmit = (e) => {
+          e.preventDefault();
+          const biz = readLS(K_BIZ, []).find((x) => x.user_id === sess.id);
+          const list = readLS(K_REVIEWS, []);
+          list.unshift({
+            id: "rev-" + Date.now(),
+            user_id: sess.id,
+            nama_usaha: biz ? biz.nama_usaha : sess.nama,
+            bintang: state.selectedRating,
+            komentar: $("rvKomentar").value.trim(),
+            foto: state.uploadedPhoto,
+            status: "pending",
+            created_at: new Date().toISOString(),
+          });
+          writeLS(K_REVIEWS, list);
+          state.uploadedPhoto = "";
+          showAlert("Cerita berhasil dikirim dan menunggu persetujuan analis.", "success");
+          renderView();
+        };
+      }
+    }
+
+    // ============== ANALIS ==============
+    function viewAnalisDash(root) {
+      const apps = readLS(K_APPS, []);
+      const reviews = readLS(K_REVIEWS, []);
+      const layak = apps.filter((a) => a.hasil.klasifikasi === "Layak").length;
+      const pert = apps.filter((a) => a.hasil.klasifikasi === "Dipertimbangkan").length;
+      const belum = apps.filter((a) => a.hasil.klasifikasi === "Belum Layak").length;
+      const pending = reviews.filter((r) => r.status === "pending").length;
+      const avg = apps.length ? (apps.reduce((s, a) => s + a.hasil.total, 0) / apps.length).toFixed(1) : "0";
+
+      root.innerHTML = `
+        <section class="card">
+          <h2>Dashboard Analis</h2>
+          <p class="subtitle">Ringkasan data pengajuan simulasi dan antrean moderasi ulasan.</p>
+          <div class="grid-kpi" style="margin-top:14px;">
+            <div class="kpi-box"><div class="eyebrow">Total Pengajuan</div><div class="kpi-val tabular">${apps.length}</div></div>
+            <div class="kpi-box"><div class="eyebrow">Rata-rata Skor</div><div class="kpi-val tabular">${avg}</div></div>
+            <div class="kpi-box"><div class="eyebrow">Layak</div><div class="kpi-val tabular" style="color:var(--layak-text);">${layak}</div></div>
+            <div class="kpi-box"><div class="eyebrow">Dipertimbangkan</div><div class="kpi-val tabular" style="color:var(--pertimbang-text);">${pert}</div></div>
+            <div class="kpi-box"><div class="eyebrow">Belum Layak</div><div class="kpi-val tabular" style="color:var(--belum-text);">${belum}</div></div>
+            <div class="kpi-box"><div class="eyebrow">Ulasan Pending</div><div class="kpi-val tabular">${pending}</div></div>
+          </div>
+          <div class="btn-row" style="margin-top:14px;">
+            <button class="btn btn-primary" id="adApps">Lihat Pengajuan</button>
+            <button class="btn btn-secondary" id="adRev">Moderasi Ulasan (${pending})</button>
+          </div>
+        </section>
+      `;
+      $("adApps").onclick = () => navigate("analis_apps");
+      $("adRev").onclick = () => navigate("analis_reviews");
+    }
+
+    function viewAnalisApps(root) {
+      const all = readLS(K_APPS, []);
+      const filtered = all.filter((a) => {
+        const q = state.filterText.toLowerCase();
+        const mq = !q || a.nama_usaha.toLowerCase().includes(q) || a.nama_pemohon.toLowerCase().includes(q);
+        const mk = !state.filterClass || a.hasil.klasifikasi === state.filterClass;
+        return mq && mk;
+      });
+      const detail = state.detailAppId ? all.find((a) => a.id === state.detailAppId) : null;
+
+      root.innerHTML = `
+        <section class="card">
+          <h2>Daftar Pengajuan</h2>
+          <div class="btn-row" style="margin:12px 0;">
+            <input id="anSearch" type="text" placeholder="Cari nama usaha atau pemohon..." value="${esc(state.filterText)}" style="flex:1;min-width:190px;">
+            <select id="anFilter" style="width:auto;min-width:170px;">
+              <option value="">Semua Klasifikasi</option>
+              <option value="Layak" ${state.filterClass === "Layak" ? "selected" : ""}>Layak</option>
+              <option value="Dipertimbangkan" ${state.filterClass === "Dipertimbangkan" ? "selected" : ""}>Dipertimbangkan</option>
+              <option value="Belum Layak" ${state.filterClass === "Belum Layak" ? "selected" : ""}>Belum Layak</option>
+            </select>
+            <button class="btn btn-secondary btn-sm" id="expCsv">Ekspor CSV</button>
+            <button class="btn btn-primary btn-sm" id="expJson">Ekspor JSON</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Usaha</th><th>Pinjaman</th><th>Riwayat</th><th>Skor</th><th>Status</th><th>Aksi</th></tr></thead>
+              <tbody>
+                ${filtered.map((a) => `
+                  <tr>
+                    <td><strong>${esc(a.nama_usaha)}</strong><div class="hint">${esc(a.nama_pemohon)}</div></td>
+                    <td class="tabular">${rp(a.pinjaman)} (${a.tenor} bln)</td>
+                    <td>${esc(riwayatLabel(a.riwayat))}</td>
+                    <td class="tabular"><strong>${a.hasil.total}</strong></td>
+                    <td><span class="badge ${badgeCls(a.hasil.klasifikasi)}">${a.hasil.klasifikasi}</span></td>
+                    <td><button class="btn btn-secondary btn-sm" data-det="${a.id}">Rincian</button></td>
+                  </tr>
+                `).join("") || `<tr><td colspan="6">Belum ada pengajuan yang sesuai.</td></tr>`}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        ${detail ? `
+          <section class="card" style="border:2px solid var(--blue-700);">
+            <div class="row-between">
+              <h3>Rincian: ${esc(detail.nama_usaha)}</h3>
+              <button class="btn btn-secondary btn-sm" id="closeDet">Tutup</button>
+            </div>
+            <p class="subtitle tabular">Omzet: ${rp(detail.omzet)} &bull; Biaya: ${rp(detail.biaya)} &bull; Laba: ${rp(detail.hasil.laba)} &bull; Agunan: ${rp(detail.agunan)}</p>
+            ${detail.hasil.indikator.map((ind) => `
+              <div style="padding:8px 0;border-bottom:1px solid var(--border);">
+                <div class="row-between"><strong>${ind.nama}</strong><strong class="tabular">${ind.skor}/${ind.maks}</strong></div>
+                <div class="hint">${esc(ind.detail)} &mdash; ${esc(ind.alasan)}</div>
+              </div>
+            `).join("")}
+          </section>
+        ` : ""}
+      `;
+
+      $("anSearch").oninput = (e) => { state.filterText = e.target.value; renderView(); };
+      $("anFilter").onchange = (e) => { state.filterClass = e.target.value; renderView(); };
+      root.querySelectorAll("[data-det]").forEach((b) => { b.onclick = () => { state.detailAppId = b.getAttribute("data-det"); renderView(); }; });
+      if ($("closeDet")) $("closeDet").onclick = () => { state.detailAppId = null; renderView(); };
+
+      const dl = (name, text, mime) => {
+        const u = URL.createObjectURL(new Blob([text], { type: mime }));
+        const a = document.createElement("a"); a.href = u; a.download = name; a.click(); URL.revokeObjectURL(u);
+      };
+      $("expCsv").onclick = () => {
+        const head = ["id", "nama_usaha", "nama_pemohon", "omzet", "biaya", "laba", "pinjaman", "tenor", "riwayat", "agunan", "skor", "klasifikasi"];
+        const q = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+        const rows = filtered.map((a) => [a.id, a.nama_usaha, a.nama_pemohon, a.omzet, a.biaya, a.hasil.laba, a.pinjaman, a.tenor, a.riwayat, a.agunan, a.hasil.total, a.hasil.klasifikasi].map(q).join(","));
+        dl("skorumkm-pengajuan.csv", [head.join(","), ...rows].join("\n"), "text/csv;charset=utf-8;");
+      };
+      $("expJson").onclick = () => dl("skorumkm-pengajuan.json", JSON.stringify(filtered, null, 2), "application/json");
+    }
+
+    function viewAnalisStats(root) {
+      const apps = readLS(K_APPS, []);
+      const total = apps.length || 1;
+      const count = (k) => apps.filter((a) => a.hasil.klasifikasi === k).length;
+      const avgSkor = apps.length ? (apps.reduce((s, a) => s + a.hasil.total, 0) / apps.length).toFixed(1) : "0";
+      const avgMargin = apps.length ? (apps.reduce((s, a) => s + a.hasil.marginPct, 0) / apps.length).toFixed(1) : "0";
+      const avgAgunan = apps.length ? (apps.reduce((s, a) => s + a.hasil.agunanPct, 0) / apps.length).toFixed(1) : "0";
+      const dist = [
+        { label: "Layak (≥75)", n: count("Layak"), cls: "green" },
+        { label: "Dipertimbangkan (55–<75)", n: count("Dipertimbangkan"), cls: "amber" },
+        { label: "Belum Layak (<55)", n: count("Belum Layak"), cls: "red" },
+      ];
+
+      root.innerHTML = `
+        <section class="card">
+          <h2>Statistik Pengajuan</h2>
+          <div class="grid-3" style="margin:12px 0;">
+            <div class="kpi-box"><div class="eyebrow">Rata-rata Skor</div><div class="kpi-val tabular">${avgSkor}/100</div></div>
+            <div class="kpi-box"><div class="eyebrow">Rata-rata Margin Laba</div><div class="kpi-val tabular">${avgMargin}%</div></div>
+            <div class="kpi-box"><div class="eyebrow">Rata-rata Agunan</div><div class="kpi-val tabular">${avgAgunan}%</div></div>
+          </div>
+          <h3>Distribusi Klasifikasi</h3>
+          ${dist.map((d) => {
+            const pct = Math.round((d.n / total) * 100);
+            return `<div style="margin:10px 0;">
+              <div class="row-between"><strong>${d.label}</strong><span class="tabular">${d.n} (${pct}%)</span></div>
+              <div class="bar-track"><div class="bar-fill ${d.cls}" style="width:${pct}%;"></div></div>
+            </div>`;
+          }).join("")}
+        </section>
+      `;
+    }
+
+    function viewAnalisReviews(root) {
+      const reviews = readLS(K_REVIEWS, []);
+      const stBadge = (s) => s === "approved"
+        ? `<span class="badge badge-layak">Disetujui</span>`
+        : s === "hidden" ? `<span class="badge badge-dipertimbangkan">Disembunyikan</span>`
+        : `<span class="badge badge-belum">Menunggu</span>`;
+
+      root.innerHTML = `
+        <section class="card">
+          <h2>Moderasi Ulasan &amp; Cerita UMKM</h2>
+          <p class="subtitle">Ulasan yang disetujui akan tampil pada halaman Cerita UMKM.</p>
+          <div class="table-wrap" style="margin-top:12px;">
+            <table>
+              <thead><tr><th>Usaha</th><th>Bintang</th><th>Komentar</th><th>Status</th><th>Aksi</th></tr></thead>
+              <tbody>
+                ${reviews.map((r) => `
+                  <tr>
+                    <td><strong>${esc(r.nama_usaha)}</strong></td>
+                    <td class="stars" aria-label="${r.bintang} dari 5 bintang">${renderStarsSvg(r.bintang)}</td>
+                    <td>${esc(r.komentar)}${r.foto ? `<div class="hint">Melampirkan foto usaha</div>` : ""}</td>
+                    <td>${stBadge(r.status)}</td>
+                    <td>
+                      <div class="btn-row">
+                        <button class="btn btn-success btn-sm" data-m="approved" data-id="${r.id}">Setujui</button>
+                        <button class="btn btn-warn btn-sm" data-m="hidden" data-id="${r.id}">Sembunyikan</button>
+                        <button class="btn btn-danger btn-sm" data-m="delete" data-id="${r.id}">Hapus</button>
+                      </div>
+                    </td>
+                  </tr>
+                `).join("") || `<tr><td colspan="5">Belum ada ulasan masuk.</td></tr>`}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      `;
+      root.querySelectorAll("[data-m]").forEach((b) => {
+        b.onclick = () => {
+          const act = b.getAttribute("data-m");
+          const id = b.getAttribute("data-id");
+          let list = readLS(K_REVIEWS, []);
+          if (act === "delete") list = list.filter((x) => x.id !== id);
+          else {
+            const idx = list.findIndex((x) => x.id === id);
+            if (idx >= 0) list[idx].status = act;
+          }
+          writeLS(K_REVIEWS, list);
+          showAlert("Status ulasan berhasil diperbarui.", "success");
+          renderView();
+        };
+      });
+    }
+
+    (async function init() {
+      await ensureSeed();
+      $("brandHome").onclick = () => { clearAlert(); navigate("beranda"); };
+      renderMenu();
+      renderView();
+    })();
+  })();
+  </script>
+</body>
+</html>
