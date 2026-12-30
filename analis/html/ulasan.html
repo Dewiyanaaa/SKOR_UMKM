@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Ulasan &amp; Keluhan - SkorUMKM</title>
+  <script src="../../shared/js/device.js"></script>
+  <link rel="stylesheet" href="../../shared/css/tokens.css">
+  <link rel="stylesheet" href="../css/analis.css">
+</head>
+<body>
+  <div id="skorHeaderMount"></div>
+
+  <main class="container">
+    <div id="deniedNotice" class="alert alert-error hidden" role="alert"></div>
+
+    <div>
+      <h1>Ulasan &amp; Keluhan</h1>
+      <p class="subtitle">Jawab keluhan peminjam, balas ulasan, dan pilih ulasan yang tampil di beranda.</p>
+    </div>
+
+    <div class="card no-print">
+      <div id="ulasanFilterBtns" class="btn-row"></div>
+    </div>
+
+    <div id="reviewModList" class="detail-stack"></div>
+  </main>
+
+
+  <script src="../../shared/js/scoring.js"></script>
+  <script src="../../shared/js/storage.js"></script>
+  <script src="../../shared/js/nav.js"></script>
+  <script src="../js/analis.js"></script>
+  <script>SkorNav.init({ depth: 2, active: "analis_ulasan" }); AnalisApp.initUlasan();</script>
+</body>
+</html>

@@ -489,3 +489,32 @@ tbody tr {
     break-inside: avoid;
   }
 }
+
+.menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 16px; }
+.menu-tile { display: flex; flex-direction: column; gap: 4px; text-decoration: none; color: inherit; border-left: 4px solid #1D4ED8; }
+.menu-tile:hover, .menu-tile:focus-visible { border-left-color: #059669; transform: translateY(-2px); }
+.report-table { width: 100%; border-collapse: collapse; }
+.report-table th { background: #1D4ED8; color: #fff; padding: 12px 14px; white-space: nowrap; }
+.report-table td { padding: 12px 14px; border-bottom: 1px solid rgba(128,128,128,.25); white-space: nowrap; }
+.report-table tbody tr:nth-child(even) { background: rgba(29,78,216,.06); }
+.report-table tbody tr:hover { background: rgba(29,78,216,.14); }
+
+.review-proof { margin: 0 0 10px; }
+.review-proof img { display: block; max-width: 100%; max-height: 360px; border-radius: var(--radius-sm); border: 1px solid var(--border); }
+.beranda-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.beranda-tabs button { min-height: 44px; padding: 0 16px; font: inherit; border: 1px solid var(--border-strong); border-radius: var(--radius-pill); background: var(--bg-surface); color: var(--text-primary); cursor: pointer; }
+.beranda-tabs button[aria-pressed="true"] { background: var(--accent-navy); border-color: var(--accent-navy); color: #fff; font-weight: 600; }
+.beranda-panel { display: flex; flex-direction: column; gap: 14px; }
+.beranda-panel.hidden { display: none; }
+.beranda-catatan { color: var(--text-secondary); max-width: 70ch; }
+.beranda-panel .form-group { display: flex; flex-direction: column; gap: 6px; margin: 0; }
+.beranda-panel .form-group > label { font-weight: 600; }
+.beranda-panel input[type="text"] { width: 100%; min-height: 44px; padding: 10px; font: inherit; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); }
+.beranda-item { border: 1px solid var(--border); border-radius: var(--radius-md); }
+.beranda-item summary { padding: 12px 14px; min-height: 44px; cursor: pointer; background: var(--bg-subtle); border-radius: var(--radius-md); }
+.beranda-item summary span { margin-left: 10px; color: var(--text-secondary); }
+.beranda-item-isi { display: flex; flex-direction: column; gap: 14px; padding: 14px; }
+.beranda-preview { display: block; max-width: 240px; max-height: 160px; border-radius: var(--radius-sm); margin-bottom: 8px; }
+.beranda-actions { position: sticky; bottom: 0; z-index: 5; }
+.beranda-actions .btn { width: auto; padding: 0 20px; }
+#berandaForm textarea, .reply-input { display: block; width: 100%; min-height: 76px; padding: 10px; font: inherit; border: 1px solid var(--border); border-radius: var(--radius-sm); }

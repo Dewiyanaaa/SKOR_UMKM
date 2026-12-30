@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Selamat Datang - SkorUMKM</title>
+  <script src="../../shared/js/device.js"></script>
+  <link rel="stylesheet" href="../../shared/css/tokens.css">
+  <link rel="stylesheet" href="../css/pemohon.css">
+  <style>
+    .welcome-wrap {
+      min-height: calc(100vh - 140px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px 16px;
+      gap: 24px;
+    }
+    .typewriter-title {
+      font-size: clamp(1.6rem, 4.5vw, 2.4rem);
+      font-weight: 800;
+      color: #0F2B5B;
+      margin: 0;
+      min-height: 1.4em;
+      letter-spacing: -0.02em;
+    }
+    .typewriter-cursor {
+      display: inline-block;
+      width: 3px;
+      height: 1em;
+      background: #1E3A8A;
+      margin-left: 4px;
+      vertical-align: -0.1em;
+      animation: blinkCursor 0.8s step-end infinite;
+    }
+    @keyframes blinkCursor {
+      50% { opacity: 0; }
+    }
+    .welcome-cta {
+      width: auto;
+      min-width: 240px;
+      padding: 0 28px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <div id="skorHeaderMount"></div>
+
+    <main class="main-content">
+      <section class="welcome-wrap">
+        <h1 class="typewriter-title" aria-label="Selamat datang di SkorUMKM">
+          <span id="typewriterText"></span><span class="typewriter-cursor" aria-hidden="true"></span>
+        </h1>
+        <a href="usaha.html" class="btn btn-primary btn-tall welcome-cta">Lengkapi Data Usaha Anda</a>
+      </section>
+    </main>
+
+    <footer class="footer-blue">
+      <strong>SkorUMKM</strong> &mdash; Proyek akademik. Skor merupakan perkiraan awal, bukan persetujuan pinjaman.
+    </footer>
+  </div>
+
+  <script src="../../shared/js/scoring.js"></script>
+  <script src="../../shared/js/storage.js"></script>
+  <script src="../../shared/js/nav.js"></script>
+  <script src="../js/pemohon.js"></script>
+  <script>SkorNav.init({ depth: 2, active: "usaha" }); PemohonApp.initSelamatDatang();</script>
+</body>
+</html>

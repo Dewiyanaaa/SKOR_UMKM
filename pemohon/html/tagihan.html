@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Tagihan Saya - SkorUMKM</title>
+  <script src="../../shared/js/device.js"></script>
+  <link rel="stylesheet" href="../../shared/css/tokens.css">
+  <link rel="stylesheet" href="../css/pemohon.css">
+  <style>.history{width:100%;border-collapse:collapse}.history th,.history td{padding:8px;border-bottom:1px solid var(--border);white-space:nowrap;text-align:left}</style>
+</head>
+<body>
+  <div class="app-shell">
+    <div id="skorHeaderMount"></div>
+    <main class="main-content easy-read">
+      <h1>Tagihan Saya</h1>
+      <p class="subtitle">Pengingat jatuh tempo.</p>
+      <div id="payAlert" class="alert hidden" role="alert"></div>
+      <div id="notifs"></div>
+      <div id="bills"></div>
+    </main>
+  </div>
+  <script src="../../shared/js/scoring.js"></script>
+  <script src="../../shared/js/storage.js"></script>
+  <script src="../../shared/js/nav.js"></script>
+  <script src="../js/pemohon.js"></script>
+  <script>SkorNav.init({ depth: 2, active: "tagihan" }); PemohonApp.initTagihan();</script>
+</body>
+</html>

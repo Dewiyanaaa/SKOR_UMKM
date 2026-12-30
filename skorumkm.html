@@ -446,7 +446,7 @@
 </head>
 <body>
   <div class="notice-strip">
-    Simulasi akademik, bukan situs resmi pemerintah &bull; Seluruh perhitungan bersifat analisis awal dan bukan keputusan kredit nyata.
+    Seluruh perhitungan bersifat analisis awal dan bukan keputusan kredit nyata.
   </div>
 
   <header class="portal-header">
@@ -474,7 +474,7 @@
     <div class="footer-inner">
       <div>
         <h4>SkorUMKM</h4>
-        <p style="margin:0;">Portal simulasi analisis awal kelayakan kredit UMKM berbasis indikator keuangan yang transparan dan mudah dipahami.</p>
+        <p style="margin:0;">Portal analisis awal kelayakan kredit UMKM berbasis indikator keuangan yang transparan dan mudah dipahami.</p>
       </div>
       <div>
         <h4>Prinsip Layanan</h4>
@@ -482,11 +482,11 @@
       </div>
       <div>
         <h4>Keterangan Penting</h4>
-        <p style="margin:0;">Simulasi akademik, bukan situs resmi pemerintah. Data tersimpan lokal pada peramban dan tidak terhubung ke lembaga keuangan maupun biro kredit.</p>
+        <p style="margin:0;">Data tersimpan lokal pada peramban dan tidak terhubung ke lembaga keuangan maupun biro kredit.</p>
       </div>
     </div>
     <div class="footer-bottom">
-      &copy; 2026 SkorUMKM &mdash; Simulasi akademik, bukan situs resmi pemerintah.
+      &copy; 2026 SkorUMKM &mdash; Proyek akademik. Skor merupakan perkiraan awal, bukan persetujuan pinjaman.
     </div>
   </footer>
 
@@ -802,13 +802,13 @@
         <section class="card hero-panel">
           <span class="eyebrow">Layanan Analisis Awal</span>
           <h2 style="font-size:clamp(1.35rem,3vw,1.9rem);margin:6px 0 8px;">Selamat Datang di Portal SkorUMKM</h2>
-          <p class="subtitle" style="margin-bottom:16px;">Layanan simulasi mandiri untuk membantu pelaku UMKM memahami posisi kelayakan kredit usaha berdasarkan rasio keuangan, lama usaha, agunan, dan riwayat pembayaran secara transparan.</p>
+          <p class="subtitle" style="margin-bottom:16px;">Layanan mandiri untuk membantu pelaku UMKM memahami posisi kelayakan kredit usaha berdasarkan rasio keuangan, lama usaha, agunan, dan riwayat pembayaran secara transparan.</p>
           <div class="btn-row">
             ${!sess
               ? `<button class="btn btn-primary" id="hbDaftar">Daftar Pemohon</button>
                  <button class="btn btn-secondary" id="hbMasuk">Masuk ke Portal</button>`
               : sess.role === "pemohon"
-              ? `<button class="btn btn-primary" id="hbAjukan">Mulai Pengajuan Simulasi</button>
+              ? `<button class="btn btn-primary" id="hbAjukan">Mulai Pengajuan</button>
                  <button class="btn btn-secondary" id="hbAman">Hitung Pinjaman Aman</button>`
               : `<button class="btn btn-primary" id="hbAnalis">Buka Dashboard Analis</button>`}
             <button class="btn btn-secondary" id="hbPanduan">Baca Panduan Skor</button>
@@ -822,7 +822,7 @@
             <div class="flow-step"><div class="step-num">1</div><strong>Registrasi &amp; Persetujuan</strong><span class="hint">Buat akun pemohon dan setujui penggunaan data (UU No. 27 Tahun 2022).</span></div>
             <div class="flow-step"><div class="step-num">2</div><strong>Profil Usaha</strong><span class="hint">Catat nama usaha, jenis usaha, dan lama usaha berjalan dalam tahun.</span></div>
             <div class="flow-step"><div class="step-num">3</div><strong>Input Keuangan</strong><span class="hint">Isi omzet, biaya, cicilan, nilai pinjaman, tenor, riwayat, dan agunan.</span></div>
-            <div class="flow-step"><div class="step-num">4</div><strong>Hasil &amp; Simulasi</strong><span class="hint">Tinjau skor 0–100, alasan tiap poin, saran, serta simulasi what-if.</span></div>
+            <div class="flow-step"><div class="step-num">4</div><strong>Hasil &amp; Skenario</strong><span class="hint">Tinjau skor 0–100, alasan tiap poin, saran, serta skenario what-if.</span></div>
           </div>
         </section>
 
@@ -836,7 +836,7 @@
           <div class="row-between">
             <div>
               <h3>Ringkasan Aktivitas Portal</h3>
-              <p class="subtitle tabular">${appCount} pengajuan simulasi tercatat &bull; ${approvedCount} cerita UMKM dipublikasikan</p>
+              <p class="subtitle tabular">${appCount} pengajuan tercatat &bull; ${approvedCount} cerita UMKM dipublikasikan</p>
             </div>
             <button class="btn btn-secondary btn-sm" id="hbCerita">Lihat Cerita UMKM</button>
           </div>
@@ -916,7 +916,7 @@
             <div class="form-group"><label for="rgPass">Kata Sandi</label><input id="rgPass" type="password" minlength="6" required placeholder="Minimal 6 karakter"></div>
             <label class="checkbox-box">
               <input id="rgConsent" type="checkbox" required>
-              <span>Saya menyetujui pengolahan data untuk keperluan simulasi analisis kelayakan kredit sesuai ketentuan perlindungan data pribadi (<strong>UU No. 27 Tahun 2022</strong>).</span>
+              <span>Saya menyetujui pengolahan data untuk keperluan analisis kelayakan kredit sesuai ketentuan perlindungan data pribadi (<strong>UU No. 27 Tahun 2022</strong>).</span>
             </label>
             <button type="submit" class="btn btn-primary btn-block">Daftar Akun Pemohon</button>
           </form>
@@ -984,7 +984,7 @@
 
       root.innerHTML = `
         <section class="card">
-          <h2>Formulir Pengajuan Simulasi</h2>
+          <h2>Formulir Pengajuan</h2>
           <p class="subtitle" style="margin-bottom:14px;">${esc(biz.nama_usaha)} &bull; ${esc(biz.jenis)} &bull; ${biz.lama_usaha} tahun</p>
           <form id="ajukanForm">
             <div class="grid-2">
@@ -1066,7 +1066,7 @@
       const sess = getSession();
       const myApps = readLS(K_APPS, []).filter((a) => a.user_id === sess.id);
       if (!myApps.length) {
-        root.innerHTML = `<section class="card"><h2>Belum Ada Hasil Pengajuan</h2><p class="subtitle">Silakan ajukan simulasi terlebih dahulu untuk melihat skor.</p><button class="btn btn-primary" style="margin-top:12px;" id="goAj">Ajukan Simulasi</button></section>`;
+        root.innerHTML = `<section class="card"><h2>Belum Ada Hasil Pengajuan</h2><p class="subtitle">Silakan ajukan penilaian terlebih dahulu untuk melihat skor.</p><button class="btn btn-primary" style="margin-top:12px;" id="goAj">Ajukan Penilaian</button></section>`;
         $("goAj").onclick = () => navigate("ajukan");
         return;
       }
@@ -1121,7 +1121,7 @@
         </section>
 
         <section class="card no-print">
-          <h3>Simulasi What-If</h3>
+          <h3>Hitung Skenario</h3>
           <p class="subtitle" style="margin-bottom:10px;">Ubah nilai berikut untuk melihat proyeksi skor baru tanpa menimpa hasil tersimpan.</p>
           <div class="kpi-box" style="margin-bottom:12px;">
             <div class="row-between">
@@ -1304,7 +1304,7 @@
       root.innerHTML = `
         <section class="card">
           <h2>Dashboard Analis</h2>
-          <p class="subtitle">Ringkasan data pengajuan simulasi dan antrean moderasi ulasan.</p>
+          <p class="subtitle">Ringkasan data pengajuan dan antrean moderasi ulasan.</p>
           <div class="grid-kpi" style="margin-top:14px;">
             <div class="kpi-box"><div class="eyebrow">Total Pengajuan</div><div class="kpi-val tabular">${apps.length}</div></div>
             <div class="kpi-box"><div class="eyebrow">Rata-rata Skor</div><div class="kpi-val tabular">${avg}</div></div>

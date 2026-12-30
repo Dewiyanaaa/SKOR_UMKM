@@ -15,8 +15,8 @@
     <div id="deniedNotice" class="alert alert-error hidden" role="alert"></div>
 
     <div>
-      <h1>Pengajuan</h1>
-      <p class="subtitle">Cari nama usaha, filter klasifikasi, dan ekspor data yang sedang tampil.</p>
+      <h1>Daftar Pengajuan</h1>
+      <p class="subtitle">Cari nama usaha, filter klasifikasi, dan buka rincian pengajuan.</p>
     </div>
 
     <div class="card no-print">
@@ -28,17 +28,6 @@
           <option value="Dipertimbangkan">Dipertimbangkan</option>
           <option value="Belum Layak">Belum Layak</option>
         </select>
-        <div class="export-group hide-small-mobile">
-          <button type="button" id="btnExportCsv" class="btn btn-secondary btn-inline">Export CSV</button>
-          <button type="button" id="btnExportJson" class="btn btn-primary btn-inline">Export JSON</button>
-        </div>
-        <details class="compact-menu only-small-mobile">
-          <summary>Ekspor</summary>
-          <div class="compact-menu-panel">
-            <button type="button" id="btnExportCsvMobile" class="btn btn-secondary">Export CSV</button>
-            <button type="button" id="btnExportJsonMobile" class="btn btn-primary">Export JSON</button>
-          </div>
-        </details>
       </div>
       <p id="resultCount" class="subtitle tabular-nums"></p>
     </div>
@@ -49,11 +38,9 @@
           <thead>
             <tr>
               <th>Nama Usaha</th>
-              <th>Pemohon</th>
-              <th>Pinjaman</th>
-              <th>Riwayat</th>
               <th>Skor</th>
               <th>Klasifikasi</th>
+              <th>Status</th>
               <th>Aksi</th>
             </tr>
           </thead>
@@ -64,9 +51,6 @@
     </div>
   </main>
 
-  <footer class="app-footer">
-    <strong>Disclaimer:</strong> Seluruh data bersifat simulasi akademik menggunakan data sintetis di peramban, bukan keputusan kredit nyata.
-  </footer>
 
   <script src="../../shared/js/scoring.js"></script>
   <script src="../../shared/js/storage.js"></script>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Pencairan &amp; Pembayaran - SkorUMKM</title>
+  <script src="../../shared/js/device.js"></script>
+  <link rel="stylesheet" href="../../shared/css/tokens.css">
+  <link rel="stylesheet" href="../css/analis.css">
+</head>
+<body>
+  <div id="skorHeaderMount"></div>
+
+  <main class="container">
+    <div id="deniedNotice" class="alert alert-error hidden" role="alert"></div>
+    <div id="payAlert" class="alert hidden" role="alert"></div>
+
+    <div>
+      <h1>Pencairan &amp; Pembayaran</h1>
+      <p class="subtitle">Atur tanggal jatuh tempo pinjaman yang sudah di-ACC, cairkan, lalu konfirmasi pembayaran cicilan.</p>
+    </div>
+
+    <div id="analisNotifs" class="detail-stack"></div>
+
+    <div class="card no-print">
+      <div class="toolbar">
+        <div>
+          <strong>Atur Tanggal</strong>
+          <div id="simDateLabel" class="subtitle tabular-nums"></div>
+        </div>
+        <input type="date" id="simDateInput" class="filter-select" style="min-width:170px;">
+        <button type="button" id="btnApplySimDate" class="btn btn-primary btn-inline">Terapkan Tanggal</button>
+        <button type="button" id="btnResetSimDate" class="btn btn-secondary btn-inline">Reset Hari Ini</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Atur Tanggal Pinjaman yang Sudah di-ACC</h2>
+      <div id="readyList" class="detail-stack"></div>
+    </div>
+
+    <div class="card">
+      <h2>Antrean Konfirmasi Pembayaran</h2>
+      <div id="pendingPayList" class="detail-stack"></div>
+    </div>
+
+    <div class="card">
+      <h2>Semua Pinjaman Dicairkan</h2>
+      <div id="allBillsList" class="detail-stack"></div>
+    </div>
+  </main>
+
+
+  <script src="../../shared/js/scoring.js"></script>
+  <script src="../../shared/js/storage.js"></script>
+  <script src="../../shared/js/nav.js"></script>
+  <script src="../js/analis.js"></script>
+  <script>SkorNav.init({ depth: 2, active: "analis_pembayaran" }); AnalisApp.initPembayaran();</script>
+</body>
+</html>

@@ -9,18 +9,23 @@
       register: root + "pemohon/html/register.html",
       pemohonUsaha: root + "pemohon/html/usaha.html",
       pemohonPengajuan: root + "pemohon/html/pengajuan.html",
+      pemohonTagihan: root + "pemohon/html/tagihan.html",
       pemohonPanduan: root + "pemohon/html/panduan.html",
       pemohonCerita: root + "pemohon/html/cerita.html",
-      analisDash: root + "analis/html/dashboard.html",
       analisDaftar: root + "analis/html/daftar.html",
+      analisLaporan: root + "analis/html/laporan.html",
+      analisPembayaran: root + "analis/html/pembayaran.html",
+      analisUlasan: root + "analis/html/ulasan.html",
+      analisBeranda: root + "analis/html/beranda.html",
     };
   }
 
-  function getMenuItems(role, paths) {
+  function getMenuItems(role, paths, notifCount) {
     if (role === "pemohon") {
       return [
         { id: "usaha", label: "Profil usaha", href: paths.pemohonUsaha },
         { id: "pengajuan", label: "Pengajuan", href: paths.pemohonPengajuan },
+        { id: "tagihan", label: "Tagihan Saya", href: paths.pemohonTagihan, badge: notifCount },
         { id: "panduan", label: "Panduan skor", href: paths.pemohonPanduan },
         { id: "cerita", label: "Cerita Anda", href: paths.pemohonCerita },
         { id: "keluar", label: "Keluar", action: "logout" },
@@ -28,10 +33,11 @@
     }
     if (role === "analis") {
       return [
-        { id: "analis_dashboard", label: "Dashboard", href: paths.analisDash },
-        { id: "analis_pengajuan", label: "Pengajuan", href: paths.analisDaftar },
-        { id: "analis_statistik", label: "Statistik", href: paths.analisDash + "#statistik" },
-        { id: "analis_ulasan", label: "Ulasan", href: paths.analisDash + "#ulasan" },
+        { id: "analis_pengajuan", label: "Daftar Pengajuan", href: paths.analisDaftar },
+        { id: "analis_laporan", label: "Laporan Keuangan", href: paths.analisLaporan },
+        { id: "analis_pembayaran", label: "Pencairan & Pembayaran", href: paths.analisPembayaran, badge: notifCount },
+        { id: "analis_ulasan", label: "Ulasan & Keluhan", href: paths.analisUlasan },
+        { id: "analis_beranda", label: "Tampilan Beranda", href: paths.analisBeranda },
         { id: "keluar", label: "Keluar", action: "logout" },
       ];
     }
@@ -52,28 +58,12 @@
     const role = sess ? sess.role : null;
 
     const headerMount = document.getElementById("skorHeaderMount");
-    const isHomePage =
-      activeId === "beranda" ||
-      activeId === "analis_dashboard";
-
     const homeUrl =
       role === "analis"
-        ? paths.analisDash
+        ? paths.analisDaftar
         : role === "pemohon" && global.SkorStorage && global.SkorStorage.getPemohonHomeUrl
           ? global.SkorStorage.getPemohonHomeUrl(sess.id, depth === 0 ? "" : "../../")
           : paths.index;
-
-    const backBarHtml = isHomePage
-      ? ""
-      : '<div class="skor-back-bar no-print">' +
-          '<button type="button" id="skorBackBtn" class="skor-back-btn" aria-label="Kembali ke halaman sebelumnya">' +
-            '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
-              '<line x1="19" y1="12" x2="5" y2="12"></line>' +
-              '<polyline points="12 19 5 12 12 5"></polyline>' +
-            '</svg>' +
-            '<span>Kembali</span>' +
-          '</button>' +
-        '</div>';
 
     if (headerMount) {
       headerMount.innerHTML =
@@ -88,82 +78,7 @@
             '</button>' +
             '<a href="' + paths.index + '" class="hb-brand">SkorUMKM</a>' +
           '</div>' +
-        '</header>' +
-        backBarHtml;
-    }
-
-    const backBtn = document.getElementById("skorBackBtn");
-    if (backBtn) {
-      backBtn.addEventListener("click", function () {
-        // Jika sedang di halaman Ajukan, simpan draft otomatis sebelum pindah
-        if (typeof global.SkorSaveAjukanDraft === "function") {
-          global.SkorSaveAjukanDraft();
-        } else {
-          const ajForm = document.getElementById("ajukanForm");
-          if (ajForm) {
-            try {
-              const fields = [
-                "omzet", "biaya", "cicilan_lama", "jumlah",
-                "tenor", "perkiraan_cicilan_baru", "riwayat", "nilai_agunan",
-              ];
-              const draft = {};
-              fields.forEach(function (fid) {
-                const el = document.getElementById(fid);
-                if (el) draft[fid] = el.value;
-              });
-              localStorage.setItem("skorumkm_draft_ajukan_v1", JSON.stringify(draft));
-            } catch (err) {
-              // abaikan
-            }
-          }
-        }
-
-        const ref = document.referrer || "";
-        const sameOrigin = ref && ref.indexOf(window.location.origin) === 0;
-        const isCurrent = ref.split("?")[0] === window.location.href.split("?")[0];
-
-        let canUseReferrer = sameOrigin && !isCurrent;
-        if (canUseReferrer) {
-          const refPath = ref.toLowerCase();
-          const isAuthPage =
-            refPath.endsWith("/index.html") ||
-            refPath === (window.location.origin + "/").toLowerCase() ||
-            refPath.indexOf("/pemohon/html/register.html") !== -1;
-          const isAccountPage =
-            (refPath.indexOf("/pemohon/html/") !== -1 && refPath.indexOf("/register.html") === -1) ||
-            refPath.indexOf("/analis/html/") !== -1;
-
-          // Setelah login, jangan kembali ke halaman Masuk atau Daftar
-          if (role && isAuthPage) {
-            canUseReferrer = false;
-          }
-          // Setelah keluar (belum login), jangan kembali ke halaman akun
-          if (!role && isAccountPage) {
-            canUseReferrer = false;
-          }
-          // Jangan kembali ke halaman yang sudah dihapus
-          if (
-            refPath.indexOf("/pemohon/html/ajukan.html") !== -1 ||
-            refPath.indexOf("/pemohon/html/hasil.html") !== -1 ||
-            refPath.indexOf("/pemohon/html/pinjaman_aman.html") !== -1 ||
-            refPath.indexOf("/pemohon/html/dashboard.html") !== -1
-          ) {
-            canUseReferrer = false;
-          }
-          if (role === "pemohon" && refPath.indexOf("/analis/html/") !== -1) {
-            canUseReferrer = false;
-          }
-          if (role === "analis" && refPath.indexOf("/pemohon/html/") !== -1) {
-            canUseReferrer = false;
-          }
-        }
-
-        if (canUseReferrer) {
-          window.location.href = ref;
-        } else {
-          window.location.replace(homeUrl);
-        }
-      });
+        '</header>';
     }
 
     const oldBackdrop = document.getElementById("hbBackdrop");
@@ -171,18 +86,24 @@
     const oldDrawer = document.getElementById("hbDrawer");
     if (oldDrawer) oldDrawer.remove();
 
-    const items = getMenuItems(role, paths);
+    const notifs = (sess && global.SkorStorage && global.SkorStorage.getNotifications)
+      ? global.SkorStorage.getNotifications(sess)
+      : [];
+    const items = getMenuItems(role, paths, notifs.length);
 
     const renderItem = function (it) {
       const isActive = it.id === activeId;
       const cls = "hb-item" + (isActive ? " active" : "") + (it.action === "logout" ? " hb-logout" : "");
+      const badgeHtml = it.badge && it.badge > 0
+        ? '<span class="hb-nav-badge tabular-nums">' + it.badge + '</span>'
+        : '';
       if (it.action) {
         return '<button type="button" class="' + cls + '" data-hb-action="' + it.action + '">' +
-          '<span>' + it.label + '</span>' +
+          '<span>' + it.label + '</span>' + badgeHtml +
         '</button>';
       }
       return '<a href="' + it.href + '" class="' + cls + '" data-hb-link="1">' +
-        '<span>' + it.label + '</span>' +
+        '<span>' + it.label + '</span>' + badgeHtml +
       '</a>';
     };
 
@@ -252,7 +173,8 @@
     });
 
     drawer.querySelectorAll("[data-hb-action]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
+      btn.addEventListener("click", function (e) {
+        e.preventDefault();
         const act = btn.getAttribute("data-hb-action");
         closeDrawer();
         if (act === "login") {
@@ -266,7 +188,7 @@
           const logoutModal = document.getElementById("logoutModal");
           if (logoutModal) {
             logoutModal.classList.remove("hidden");
-          } else {
+          } else if (global.SkorStorage && global.SkorStorage.logout) {
             global.SkorStorage.logout(paths.index);
           }
         }
@@ -276,3 +198,12 @@
 
   global.SkorNav = { init: initHamburgerNav };
 })(window);
+
+/* Segarkan halaman saat data berubah di tab lain, kecuali sedang ada isian */
+window.addEventListener("storage", function (e) {
+  if (!e.key || !/^skorumkm_(applications|bills)_/.test(e.key)) return;
+  var typing = Array.prototype.some.call(document.querySelectorAll("input, textarea"), function (el) {
+    return el.type !== "file" && el.value !== el.defaultValue;
+  });
+  if (!typing) window.location.reload();
+});

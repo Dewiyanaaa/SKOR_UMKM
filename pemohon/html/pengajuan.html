@@ -44,7 +44,7 @@
         <section class="pengajuan-main">
           <!-- Panel Formulir -->
           <div id="formPanel" class="card hidden">
-            <h2 style="margin-bottom:14px;">Formulir pengajuan baru</h2>
+            <h2 id="formTitle" style="margin-bottom:14px;">Formulir pengajuan baru</h2>
             <form id="ajukanForm">
               <div class="section-title">Uang usaha</div>
               <div class="form-group">
@@ -92,8 +92,9 @@
               </div>
 
               <div class="action-pair btn-stack">
-                <button type="submit" class="btn btn-primary btn-tall">Kirim pengajuan</button>
+                <button type="submit" id="btnSubmitAjukan" class="btn btn-primary btn-tall">Kirim pengajuan</button>
                 <button type="button" id="btnClearDraft" class="btn btn-danger-outline btn-tall">Hapus isian</button>
+                <button type="button" id="btnCancelEdit" class="btn btn-secondary btn-tall hidden">Batal edit</button>
               </div>
               <div id="draftStatus" class="hint">Isian Anda disimpan otomatis supaya tidak hilang.</div>
             </form>
@@ -101,31 +102,24 @@
 
           <!-- Panel Rincian -->
           <div id="detailPanel" class="hidden" style="display:flex;flex-direction:column;gap:16px;">
-            <div class="card hero-score">
-              <div class="card-row" style="justify-content:center;margin-bottom:8px;">
-                <span id="detStatusBadge" class="badge"></span>
-                <span id="detClassBadge" class="badge"></span>
-              </div>
-              <h2 id="detHeadline" class="score-headline tabular-nums">Nilai usaha Anda: 0 dari 100</h2>
-              <p id="detExplain" class="score-explain"></p>
-              <div class="zone-meter" aria-label="Posisi nilai pada tiga zona">
-                <div class="zone-track">
-                  <div class="zone-seg zone-red" style="width:55%;"></div>
-                  <div class="zone-seg zone-amber" style="width:20%;"></div>
-                  <div class="zone-seg zone-green" style="width:25%;"></div>
-                  <div id="detZoneMarker" class="zone-marker" style="left:0%;"></div>
-                </div>
-                <div class="zone-labels tabular-nums">
-                  <span style="width:55%;">Belum Layak<br><small>0 sampai 54</small></span>
-                  <span style="width:20%;">Dipertimbangkan<br><small>55 sampai 74</small></span>
-                  <span style="width:25%;">Layak<br><small>minimal 75</small></span>
-                </div>
+            <div id="detAlasanAnalisBox" class="card hidden" style="border-left:5px solid #B91C1C;background:#FEF2F2;">
+              <h3 style="margin:0 0 6px;color:#991B1B;">Alasan dari Analis</h3>
+              <p id="detAlasanAnalisText" style="margin:0;color:#7F1D1D;"></p>
+              <div id="detResubmitWrap" class="btn-stack hidden">
+                <button type="button" id="btnResubmitPengajuan" class="btn btn-primary btn-tall">Perbaiki &amp; Kirim Ulang</button>
               </div>
             </div>
 
-            <div class="card">
-              <h2 style="margin-bottom:14px;">Jawaban yang Anda isi</h2>
+            <div class="card answers-card">
+              <div class="answers-head">
+                <h2>Jawaban yang Anda isi</h2>
+                <p id="detSentAt" class="hint"></p>
+              </div>
               <div id="detAnswers" class="answers-list"></div>
+              <div id="detEditWrap" class="edit-wrap hidden">
+                <button type="button" id="btnEditPengajuan" class="btn btn-secondary btn-tall">Edit jawaban</button>
+                <p class="hint">Anda hanya bisa mengedit 1 kali.</p>
+              </div>
             </div>
           </div>
 
@@ -137,7 +131,7 @@
     </main>
 
     <footer class="footer-blue">
-      <strong>SkorUMKM</strong> &mdash; Simulasi akademik, bukan situs resmi pemerintah, dan bukan keputusan kredit nyata.
+      <strong>SkorUMKM</strong> &mdash; Proyek akademik. Skor merupakan perkiraan awal, bukan persetujuan pinjaman.
     </footer>
   </div>
 

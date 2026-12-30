@@ -13,15 +13,23 @@
     <div id="skorHeaderMount"></div>
 
     <main class="main-content easy-read">
-      <div>
+      <div class="story-hero">
         <h1>Cerita Anda</h1>
-        <p class="subtitle">Cerita yang Anda kirim akan tampil setelah disetujui analis.</p>
+        <p>Bagikan pengalaman atau sampaikan keluhan. Balasan admin muncul di bawah.</p>
       </div>
 
       <div id="storyAlert" class="alert hidden" role="alert"></div>
 
-      <form id="storyForm" class="card story-form-card" style="max-width:720px;">
+      <form id="storyForm" class="card story-form-card">
         <div class="form-group">
+          <label for="storyType">Apa yang ingin Anda kirim?</label>
+          <select id="storyType" class="review-input">
+            <option value="ulasan">Ulasan (bisa tampil di beranda)</option>
+            <option value="keluhan">Keluhan atau pertanyaan (hanya dibaca admin)</option>
+          </select>
+        </div>
+
+        <div class="form-group star-box">
           <label>Seberapa puas Anda dengan SkorUMKM?</label>
           <div class="star-picker-large" role="group" aria-label="Pilih rating bintang">
             <button type="button" class="star-btn-lg active" data-star="1" aria-label="1 bintang"><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 6.91-1.01L12 2z"/></svg></button>
@@ -30,7 +38,7 @@
             <button type="button" class="star-btn-lg active" data-star="4" aria-label="4 bintang"><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 6.91-1.01L12 2z"/></svg></button>
             <button type="button" class="star-btn-lg active" data-star="5" aria-label="5 bintang"><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 6.91-1.01L12 2z"/></svg></button>
           </div>
-          <div id="starLabel" class="hint" style="font-weight:700;color:#0F2B5B;">5 dari 5 bintang</div>
+          <div id="starLabel" class="star-caption" aria-live="polite">Sangat puas &middot; 5 dari 5</div>
         </div>
 
         <div class="form-group">
@@ -45,11 +53,13 @@
         <div class="form-group">
           <label for="storyPhoto">Foto usaha (boleh dikosongkan)</label>
           <label for="storyPhoto" class="photo-dropzone">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
             <span class="dropzone-title">Tekan di sini untuk memilih foto</span>
             <span class="hint">Ukuran paling besar 400 KB (format JPG atau PNG)</span>
             <input type="file" id="storyPhoto" accept="image/*" class="sr-only-input">
           </label>
           <div id="storyPhotoPreview"></div>
+          <button type="button" id="btnRemovePhoto" class="btn btn-danger-outline hidden">Hapus foto</button>
         </div>
 
         <div class="consent-box">
@@ -62,19 +72,19 @@
         <div class="consent-box">
           <label class="consent-label">
             <input type="checkbox" id="storyConsent" required>
-            <span>Saya setuju cerita dan foto ini diperiksa analis dan ditampilkan pada simulasi SkorUMKM.</span>
+            <span>Saya setuju kiriman ini diperiksa admin. Ulasan yang disetujui boleh ditampilkan di SkorUMKM.</span>
           </label>
         </div>
 
-        <button type="submit" class="btn btn-primary btn-tall">Kirim cerita</button>
+        <button type="submit" class="btn btn-primary btn-tall story-submit">Kirim</button>
       </form>
 
-      <h2>Cerita yang pernah Anda kirim</h2>
+      <h2 class="story-history-title">Kiriman Anda dan balasan admin</h2>
       <div id="myStoriesList" class="history-list"></div>
     </main>
 
     <footer class="footer-blue">
-      <strong>SkorUMKM</strong> &mdash; Simulasi akademik, bukan situs resmi pemerintah, dan bukan keputusan kredit nyata.
+      <strong>SkorUMKM</strong> &mdash; Proyek akademik. Skor merupakan perkiraan awal, bukan persetujuan pinjaman.
     </footer>
   </div>
 

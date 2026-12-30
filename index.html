@@ -3,24 +3,83 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>SkorUMKM — Simulasi Kelayakan Kredit UMKM</title>
+  <title>SkorUMKM — Analisis Awal Kelayakan Kredit UMKM</title>
   <script src="shared/js/device.js"></script>
   <link rel="stylesheet" href="shared/css/tokens.css">
 </head>
 <body class="landing-body">
-  <div id="skorHeaderMount"></div>
+  <header class="landing-topbar">
+    <div class="landing-container landing-topbar-inner">
+      <a href="index.html" class="landing-brand">SkorUMKM</a>
+    </div>
+  </header>
 
   <main>
-    <!-- Hero ringkas -->
+    <!-- Hero 2 kolom desktop, 1 kolom mobile -->
     <section class="hero-section">
-      <div class="landing-container" style="max-width:760px;">
-        <h1 class="hero-title">Kenali kelayakan kredit usaha Anda</h1>
-        <p class="hero-desc">
-          Simulasi awal yang sederhana dan jelas untuk membantu Anda mengetahui kesiapan pinjaman usaha.
-        </p>
-        <div class="hero-cta-row">
-          <a href="pemohon/html/register.html" class="btn btn-hero-light">Daftar</a>
-          <button type="button" id="btnOpenLoginHero" class="btn btn-hero-outline">Masuk</button>
+      <div class="landing-container hero-grid">
+        <div>
+          <h1 class="hero-title">Analisis Awal Kelayakan Kredit Usaha yang Jelas dan Terukur.</h1>
+          <p class="hero-desc">
+            Pahami posisi kelayakan usaha Anda sebelum mengajukan pinjaman melalui perhitungan yang terbuka dan mudah dipahami.
+          </p>
+          <ul class="hero-points">
+            <li><span class="hero-point-dot" aria-hidden="true"></span><span><strong>Rincian Terbuka:</strong> <span class="hero-point-text">Penjelasan jelas di balik setiap indikator penilaian</span></span></li>
+            <li><span class="hero-point-dot" aria-hidden="true"></span><span><strong>Penilaian Lebih Adil:</strong> <span class="hero-point-text">Penghargaan proporsional untuk restrukturisasi lunas</span></span></li>
+            <li><span class="hero-point-dot" aria-hidden="true"></span><span><strong>Hitung Skenario Mandiri:</strong> <span class="hero-point-text">Perkirakan perubahan biaya, tenor, dan agunan</span></span></li>
+          </ul>
+          <div class="hero-cta-row">
+            <button type="button" id="btnOpenAuthHero" class="btn btn-primary hero-cta-single">Daftar Sekarang</button>
+          </div>
+        </div>
+
+        <aside class="hero-visual-panel" aria-label="Ilustrasi indikator penilaian">
+          <svg viewBox="0 0 320 220" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="12" y="12" width="296" height="196" rx="14" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="2"/>
+            <rect x="32" y="34" width="120" height="14" rx="7" fill="#1E3A8A"/>
+            <rect x="32" y="58" width="180" height="10" rx="5" fill="#CBD5E1"/>
+            <rect x="32" y="88" width="256" height="18" rx="9" fill="#E2E8F0"/>
+            <rect x="32" y="88" width="205" height="18" rx="9" fill="#1E3A8A"/>
+            <rect x="32" y="122" width="76" height="58" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+            <rect x="46" y="138" width="48" height="8" rx="4" fill="#94A3B8"/>
+            <rect x="46" y="154" width="32" height="12" rx="4" fill="#1E3A8A"/>
+            <rect x="122" y="122" width="76" height="58" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+            <rect x="136" y="138" width="48" height="8" rx="4" fill="#94A3B8"/>
+            <rect x="136" y="154" width="36" height="12" rx="4" fill="#047857"/>
+            <rect x="212" y="122" width="76" height="58" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+            <rect x="226" y="138" width="48" height="8" rx="4" fill="#94A3B8"/>
+            <rect x="226" y="154" width="40" height="12" rx="4" fill="#1E3A8A"/>
+          </svg>
+          <img id="heroImage" class="hero-image hidden" alt="Gambar beranda">
+          <p class="hero-visual-caption">Analisis awal berbasis rasio keuangan, riwayat pembayaran, lama usaha, dan jaminan.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Alur 3 Langkah -->
+    <section id="alur" class="landing-section alt">
+      <div class="landing-container">
+        <div class="section-head">
+          <h2>Alur Layanan</h2>
+          <p>Tiga langkah ringkas untuk mengetahui kesiapan kelayakan kredit usaha Anda.</p>
+        </div>
+
+        <div class="steps-3-grid">
+          <article class="step-3-card">
+            <div class="step-3-num tabular-nums">1</div>
+            <strong>Daftar Akun</strong>
+            <p>Buat akun pemohon dan setujui penggunaan data sesuai UU No. 27 Tahun 2022.</p>
+          </article>
+          <article class="step-3-card">
+            <div class="step-3-num tabular-nums">2</div>
+            <strong>Lengkapi Profil &amp; Data Usaha</strong>
+            <p>Isi identitas usaha, omzet, biaya operasional, cicilan, nilai pinjaman, tenor, dan jaminan.</p>
+          </article>
+          <article class="step-3-card">
+            <div class="step-3-num tabular-nums">3</div>
+            <strong>Lihat Skor &amp; Skenario</strong>
+            <p>Tinjau hasil klasifikasi, rincian indikator, serta perkirakan skenario pinjaman.</p>
+          </article>
         </div>
       </div>
     </section>
@@ -30,31 +89,42 @@
       <div class="landing-container">
         <div class="section-head">
           <h2>Apa saja yang dinilai?</h2>
-          <p>Ada lima hal sederhana yang kami lihat dari usaha Anda.</p>
+          <p>Ada lima hal yang kami lihat dari usaha Anda, dengan total 100 poin.</p>
         </div>
 
-        <div class="assess-list">
-          <article class="assess-item">
-            <strong>Cicilan (35 poin):</strong>
-            <span>Apakah uang untung Anda cukup untuk membayar cicilan?</span>
-          </article>
-          <article class="assess-item">
-            <strong>Riwayat pinjaman (20 poin):</strong>
-            <span>Dulu kalau meminjam, apakah dibayar tepat waktu?</span>
-          </article>
-          <article class="assess-item">
-            <strong>Untung usaha (15 poin):</strong>
-            <span>Setelah biaya dibayar, masih banyakkah sisa uangnya?</span>
-          </article>
-          <article class="assess-item">
-            <strong>Umur usaha (15 poin):</strong>
-            <span>Sudah berapa lama Anda berjualan?</span>
-          </article>
-          <article class="assess-item">
-            <strong>Jaminan (15 poin):</strong>
-            <span>Adakah barang berharga sebagai pegangan pinjaman?</span>
-          </article>
+        <div class="assess-bar" aria-hidden="true"><span style="flex:35">35</span><span style="flex:20">20</span><span style="flex:15">15</span><span style="flex:15">15</span><span style="flex:15">15</span></div>
+        <ol class="assess-list">
+          <li class="assess-item">
+            <div class="assess-points"><b>35</b> poin</div>
+            <div><strong>Cicilan</strong><p>Apakah uang untung Anda cukup untuk membayar cicilan?</p></div>
+          </li>
+          <li class="assess-item">
+            <div class="assess-points"><b>20</b> poin</div>
+            <div><strong>Riwayat pinjaman</strong><p>Dulu kalau meminjam, apakah dibayar tepat waktu?</p></div>
+          </li>
+          <li class="assess-item">
+            <div class="assess-points"><b>15</b> poin</div>
+            <div><strong>Untung usaha</strong><p>Setelah biaya dibayar, masih banyakkah sisa uangnya?</p></div>
+          </li>
+          <li class="assess-item">
+            <div class="assess-points"><b>15</b> poin</div>
+            <div><strong>Umur usaha</strong><p>Sudah berapa lama Anda berjualan?</p></div>
+          </li>
+          <li class="assess-item">
+            <div class="assess-points"><b>15</b> poin</div>
+            <div><strong>Jaminan</strong><p>Adakah barang berharga sebagai pegangan pinjaman?</p></div>
+          </li>
+        </ol>
+      </div>
+    </section>
+    <!-- Bagian Ulasan UMKM (Tanpa Rating Bintang) -->
+    <section id="ulasan" class="landing-section alt">
+      <div class="landing-container">
+        <div class="section-head">
+          <h2>Ulasan UMKM</h2>
+          <p>Contoh manfaat yang bisa dirasakan pelaku usaha.</p>
         </div>
+        <div id="reviewGrid" class="review-grid"></div>
       </div>
     </section>
   </main>
@@ -65,20 +135,20 @@
       <div class="landing-footer-grid">
         <div>
           <h3>SkorUMKM</h3>
-          <p>Portal simulasi akademik analisis awal kelayakan kredit UMKM dengan penilaian transparan berbasis indikator keuangan.</p>
+          <p>Portal analisis awal kelayakan kredit UMKM dengan penilaian transparan berbasis indikator keuangan.</p>
         </div>
         <div>
           <h3>Keterangan Layanan</h3>
-          <p>Simulasi akademik, bukan situs resmi pemerintah, dan bukan keputusan kredit nyata dari lembaga keuangan mana pun.</p>
+          <p>Skor membantu Anda menyiapkan pengajuan. Keputusan pinjaman tetap ada pada lembaga keuangan.</p>
         </div>
         <div>
           <h3>Privasi &amp; Data</h3>
-          <p>Seluruh data tersimpan lokal di peramban untuk keperluan simulasi dan mengacu pada prinsip persetujuan data (UU No. 27 Tahun 2022).</p>
+          <p>Data Anda tersimpan di peramban perangkat ini, dengan persetujuan sesuai UU No. 27 Tahun 2022.</p>
         </div>
       </div>
       <div class="footer-social">
         <h3>Ikuti kami</h3>
-        <p class="footer-social-note">Media sosial contoh, bukan akun resmi</p>
+        <p class="footer-social-note">Kanal informasi SkorUMKM</p>
         <div class="footer-social-grid">
           <button type="button" class="social-item-btn" data-social="Facebook" aria-label="Facebook SkorUMKM">
             <div class="social-circle" aria-hidden="true">
@@ -112,88 +182,251 @@
       </div>
 
       <div class="landing-footer-bottom">
-        &copy; 2026 SkorUMKM &mdash; Simulasi akademik, bukan situs resmi pemerintah, dan bukan keputusan kredit nyata.
+        &copy; 2026 SkorUMKM &mdash; Proyek akademik. Skor merupakan perkiraan awal, bukan persetujuan pinjaman.
       </div>
     </div>
   </footer>
 
-  <!-- Modal / Panel Masuk -->
-  <div id="loginModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle">
+  <!-- Modal / Panel Mengambang Login & Daftar -->
+  <div id="loginModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
     <div class="modal-panel">
       <div class="modal-head">
         <div>
-          <h2 id="loginModalTitle">Masuk ke SkorUMKM</h2>
-          <p class="subtitle">Masukkan email dan password Anda</p>
+          <h2 id="authModalTitle">Daftar Akun</h2>
+          <p id="authModalSub" class="subtitle">Lengkapi data di bawah untuk membuat akun baru.</p>
         </div>
         <button type="button" id="btnCloseLogin" class="modal-close" aria-label="Tutup">&times;</button>
       </div>
 
       <div id="authAlert" class="alert hidden" role="alert"></div>
 
-      <form id="loginForm">
+      <!-- Form Login -->
+      <form id="loginForm" class="hidden">
         <div class="form-group">
-          <label for="email">Email</label>
-          <input type="email" id="email" name="email" required placeholder="nama@skorumkm.local">
+          <label for="loginUsername">Username</label>
+          <input type="text" id="loginUsername" name="username" required placeholder="Masukkan username">
         </div>
 
         <div class="form-group">
-          <label for="password">Password</label>
-          <input type="password" id="password" name="password" required placeholder="Masukkan password">
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" name="password" required placeholder="Masukkan password">
         </div>
 
         <button type="submit" class="btn btn-primary">Masuk</button>
+
+        <p class="auth-links" style="margin-top:14px;">
+          Belum punya akun? <a href="#" id="switchToRegister">Daftar di sini</a>
+        </p>
       </form>
 
-      <p class="auth-links">
-        Belum punya akun pemohon? <a href="pemohon/html/register.html">Daftar sekarang</a>
-      </p>
+      <!-- Form Daftar -->
+      <form id="registerModalForm">
+        <div class="form-group">
+          <label for="regPhone">Nomor Telepon</label>
+          <input type="text" id="regPhone" name="phone" required placeholder="08xxxxxxxxxx">
+        </div>
+
+        <div class="form-group">
+          <label for="regUsername">Username</label>
+          <input type="text" id="regUsername" name="username" required placeholder="Pilih username">
+        </div>
+
+        <div class="form-group">
+          <label for="regPassword">Password</label>
+          <input type="password" id="regPassword" name="password" minlength="6" required placeholder="Minimal 6 karakter">
+        </div>
+
+        <button type="submit" class="btn btn-primary">Daftar Sekarang</button>
+
+        <p class="auth-links" style="margin-top:14px;">
+          Sudah punya akun? <a href="#" id="switchToLogin">Masuk di sini</a>
+        </p>
+      </form>
     </div>
   </div>
 
   <script src="shared/js/scoring.js"></script>
   <script src="shared/js/storage.js"></script>
-  <script src="shared/js/nav.js"></script>
+  <script src="shared/js/beranda.js"></script>
   <script>
     (async function () {
       await SkorStorage.ensureSeeded();
-      SkorNav.init({ depth: 0, active: "beranda" });
 
       const modal = document.getElementById("loginModal");
-      const openModal = () => modal.classList.remove("hidden");
-      const closeModal = () => modal.classList.add("hidden");
-      const openHero = document.getElementById("btnOpenLoginHero");
-      if (openHero) openHero.addEventListener("click", openModal);
-      document.getElementById("btnCloseLogin").addEventListener("click", closeModal);
-      modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
-
+      const loginForm = document.getElementById("loginForm");
+      const regForm = document.getElementById("registerModalForm");
+      const modalTitle = document.getElementById("authModalTitle");
+      const modalSub = document.getElementById("authModalSub");
       const alertBox = document.getElementById("authAlert");
+
       const showAlert = (msg, type) => {
         alertBox.textContent = msg;
         alertBox.className = "alert alert-" + type;
       };
-      const redirectByRole = (user) => {
-        if (user.role === "analis") {
-          window.location.replace("analis/html/dashboard.html");
+      const clearAlert = () => {
+        alertBox.className = "alert hidden";
+      };
+
+      const setAuthMode = (mode) => {
+        clearAlert();
+        if (mode === "login") {
+          loginForm.classList.remove("hidden");
+          regForm.classList.add("hidden");
+          modalTitle.textContent = "Masuk ke SkorUMKM";
+          modalSub.textContent = "Masukkan username dan password Anda.";
         } else {
-          window.location.replace(SkorStorage.getPemohonHomeUrl(user.id, ""));
+          regForm.classList.remove("hidden");
+          loginForm.classList.add("hidden");
+          modalTitle.textContent = "Daftar Akun";
+          modalSub.textContent = "Lengkapi data di bawah untuk membuat akun baru.";
         }
       };
 
-      document.getElementById("loginForm").addEventListener("submit", async (e) => {
+      const openModal = (mode) => {
+        setAuthMode(mode || "register");
+        modal.classList.remove("hidden");
+      };
+      const closeModal = () => modal.classList.add("hidden");
+
+      const openHero = document.getElementById("btnOpenAuthHero");
+      if (openHero) openHero.addEventListener("click", () => openModal("register"));
+      document.getElementById("btnCloseLogin").addEventListener("click", closeModal);
+      modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
+
+      document.getElementById("switchToLogin").addEventListener("click", (e) => {
+        e.preventDefault();
+        setAuthMode("login");
+      });
+      document.getElementById("switchToRegister").addEventListener("click", (e) => {
+        e.preventDefault();
+        setAuthMode("register");
+      });
+
+      const redirectByRole = (user) => {
+        if (user.role === "analis") {
+          window.location.replace("analis/html/daftar.html");
+        } else {
+          window.location.replace("pemohon/html/selamat_datang.html");
+        }
+      };
+
+      loginForm.addEventListener("submit", async (e) => {
         e.preventDefault();
         const res = await SkorStorage.login(
-          document.getElementById("email").value,
-          document.getElementById("password").value
+          document.getElementById("loginUsername").value,
+          document.getElementById("loginPassword").value
         );
         if (!res.ok) return showAlert(res.message, "error");
         redirectByRole(res.user);
       });
 
+      regForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const phone = document.getElementById("regPhone").value.trim();
+        const username = document.getElementById("regUsername").value.trim();
+        const password = document.getElementById("regPassword").value;
+        const res = await SkorStorage.registerPemohon(
+          username,
+          username.toLowerCase() + "@skorumkm.local",
+          password,
+          true,
+          { username: username, phone: phone }
+        );
+        if (!res.ok) return showAlert(res.message, "error");
+        redirectByRole(res.user);
+      });
+
+      let konten = SkorBeranda.ambil();
+
+      const renderReviews = () => {
+        const gridEl = document.getElementById("reviewGrid");
+        if (!gridEl) return;
+
+        const esc = (v) => String(v ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+        /* Ulasan terbaru yang disetujui menggantikan contoh, satu per satu (maksimal 3) */
+        const asli = SkorStorage.getApprovedReviews().filter((r) => !r.is_example).slice(0, 3);
+        const fromUsers = asli.map((r) =>
+          '<article class="card review-card">' +
+            (r.foto ? '<img class="review-photo" src="' + esc(r.foto) + '" alt="Foto usaha">' : '') +
+            '<strong>' + esc(r.display_name) + '</strong>' +
+            '<p class="review-card-quote">&ldquo;' + esc(r.komentar) + '&rdquo;</p>' +
+            (r.reply ? '<p class="subtitle"><strong>Balasan admin:</strong> ' + esc(r.reply) + '</p>' : '') +
+          '</article>'
+        ).join("");
+
+        const contoh = konten.ulasan.contohTampil ? konten.ulasan.contoh.slice(0, 3 - asli.length) : [];
+        gridEl.innerHTML = fromUsers + contoh.map((r) => {
+          return (
+            '<article class="card review-card">' +
+              (r.foto ? '<img class="review-photo" src="' + esc(r.foto) + '" alt="' + esc(r.alt) + '" width="640" height="400" loading="lazy">' : '') +
+              '<div class="review-avatar-row">' +
+                '<div class="initials-avatar" aria-hidden="true">' + esc(r.initials) + '</div>' +
+                '<div class="review-identity">' +
+                  '<strong>' + esc(r.bidang) + '</strong>' +
+                  '<span class="badge badge-contoh">Contoh ulasan</span>' +
+                '</div>' +
+              '</div>' +
+              '<p class="review-card-quote">&ldquo;' + esc(r.komentar) + '&rdquo;</p>' +
+              '<small class="review-photo-note">Foto ilustrasi, bukan pemberi komentar</small>' +
+            '</article>'
+          );
+        }).join("");
+      };
+      /* Isi halaman awal mengikuti pengaturan Admin (textContent agar aman) */
+      const terapkanBeranda = () => {
+        konten = SkorBeranda.ambil();
+        const isi = (selector, teks) => {
+          document.querySelectorAll(selector).forEach((el, i) => {
+            el.textContent = Array.isArray(teks) ? teks[i] : teks;
+          });
+        };
+        const h = konten.hero, f = konten.footer;
+        isi(".hero-title", h.judul);
+        isi(".hero-desc", h.deskripsi);
+        isi(".hero-points strong", h.poin.map((p) => p.judul + ":"));
+        isi(".hero-points .hero-point-text", h.poin.map((p) => p.teks));
+        isi("#btnOpenAuthHero", h.tombol);
+        isi(".hero-visual-caption", h.keterangan);
+
+        const gambar = document.getElementById("heroImage");
+        const ilustrasi = document.querySelector(".hero-visual-panel svg");
+        if (h.gambar) gambar.src = h.gambar;
+        gambar.classList.toggle("hidden", !h.gambar);
+        ilustrasi.classList.toggle("hidden", !!h.gambar);
+
+        ["alur", "dinilai", "ulasan"].forEach((id) => {
+          isi("#" + id + " .section-head h2", konten[id].judul);
+          isi("#" + id + " .section-head p", konten[id].sub);
+        });
+        isi(".step-3-card strong", konten.alur.langkah.map((l) => l.judul));
+        isi(".step-3-card p", konten.alur.langkah.map((l) => l.teks));
+        isi(".assess-item strong", konten.dinilai.item.map((l) => l.judul));
+        isi(".assess-item p", konten.dinilai.item.map((l) => l.teks));
+
+        isi(".landing-footer-grid h3", f.kolom.map((k) => k.judul));
+        isi(".landing-footer-grid p", f.kolom.map((k) => k.teks));
+        isi(".footer-social h3", f.sosialJudul);
+        isi(".footer-social-note", f.sosialCatatan);
+        isi(".social-item-btn span", f.sosial);
+        document.querySelectorAll(".social-item-btn").forEach((b, i) => {
+          b.setAttribute("aria-label", b.dataset.social + " " + f.sosial[i]);
+        });
+        isi(".landing-footer-bottom", f.penutup);
+
+        document.querySelector(".hero-section").classList.toggle("hidden", !h.tampil);
+        ["alur", "dinilai", "ulasan"].forEach((id) => {
+          document.getElementById(id).classList.toggle("hidden", !konten[id].tampil);
+        });
+        renderReviews();
+      };
+      terapkanBeranda();
+      window.addEventListener("storage", terapkanBeranda);
+
       const socialToast = document.getElementById("socialToast");
       let socialTimer = null;
       document.querySelectorAll(".social-item-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
-          socialToast.textContent = "Akun contoh untuk simulasi";
+          socialToast.textContent = "Kanal ini belum tersedia";
           socialToast.classList.remove("hidden");
           clearTimeout(socialTimer);
           socialTimer = setTimeout(() => socialToast.classList.add("hidden"), 2500);

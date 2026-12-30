@@ -27,33 +27,35 @@
     }
   }
 
-  /* --- Konfirmasi Keluar di dalam halaman (tanpa window.confirm) --- */
+  /* --- Konfirmasi Keluar di dalam halaman (event delegation, aman di semua halaman) --- */
   function bindLogoutModal() {
-    const trigger = document.getElementById("btnLogout");
-    const modal = document.getElementById("logoutModal");
-    if (!trigger) return;
+    if (global.__skorLogoutBound) return;
+    global.__skorLogoutBound = true;
 
-    if (!modal) {
-      trigger.addEventListener("click", function () {
+    document.addEventListener("click", function (e) {
+      const target = e.target;
+      if (!target) return;
+
+      const confirmBtn = target.closest ? target.closest("#btnConfirmLogout") : null;
+      if (confirmBtn) {
+        e.preventDefault();
+        sessionStorage.clear();
         global.SkorStorage.logout("../../index.html");
-      });
-      return;
-    }
+        return;
+      }
 
-    const open = function () { modal.classList.remove("hidden"); };
-    const close = function () { modal.classList.add("hidden"); };
+      const cancelBtn = target.closest ? target.closest("#btnCancelLogout") : null;
+      if (cancelBtn) {
+        e.preventDefault();
+        const modal = document.getElementById("logoutModal");
+        if (modal) modal.classList.add("hidden");
+        return;
+      }
 
-    trigger.addEventListener("click", open);
-    const btnCancel = document.getElementById("btnCancelLogout");
-    const btnConfirm = document.getElementById("btnConfirmLogout");
-    if (btnCancel) btnCancel.addEventListener("click", close);
-    if (btnConfirm) {
-      btnConfirm.addEventListener("click", function () {
-        global.SkorStorage.logout("../../index.html");
-      });
-    }
-    modal.addEventListener("click", function (e) {
-      if (e.target === modal) close();
+      const modalBackdrop = document.getElementById("logoutModal");
+      if (modalBackdrop && target === modalBackdrop) {
+        modalBackdrop.classList.add("hidden");
+      }
     });
   }
 
@@ -147,7 +149,7 @@
     if (apps.length === 0) {
       latestCard.classList.add("hidden");
       cta.textContent = "Mulai isi data";
-      cta.href = "ajukan.html";
+      cta.href = "pengajuan.html";
       return;
     }
 
@@ -161,7 +163,28 @@
       '<div class="score-summary tabular-nums">' + latest.skor_total + ' dari 100</div>';
 
     cta.textContent = "Lihat hasil";
-    cta.href = "hasil.html?id=" + encodeURIComponent(latest.id);
+    cta.href = "pengajuan.html?id=" + encodeURIComponent(latest.id);
+  }
+
+  /* --- 1b. Selamat Datang Pemohon (Typewriter) --- */
+  async function initSelamatDatang() {
+    await global.SkorStorage.ensureSeeded();
+    const user = global.SkorStorage.requireRole("pemohon", "../../index.html");
+    if (!user) return;
+    bindLogoutModal();
+
+    const targetEl = document.getElementById("typewriterText");
+    if (!targetEl) return;
+    const text = "Selamat datang di SkorUMKM";
+    let idx = 0;
+    const step = function () {
+      if (idx <= text.length) {
+        targetEl.textContent = text.slice(0, idx);
+        idx++;
+        setTimeout(step, 55);
+      }
+    };
+    step();
   }
 
   /* --- 2. Profil Usaha --- */
@@ -177,6 +200,9 @@
       document.getElementById("nama_usaha").value = existing.nama_usaha;
       document.getElementById("jenis").value = existing.jenis;
       document.getElementById("lama_usaha").value = existing.lama_usaha;
+      ["produk_jasa", "alamat_jalan", "kelurahan", "kecamatan", "kota", "patokan", "tempat_jualan", "jam_buka", "jumlah_karyawan", "no_hp"].forEach(function (k) {
+        if (existing[k] !== undefined) document.getElementById(k).value = existing[k];
+      });
     }
 
     document.getElementById("usahaForm").addEventListener("submit", function (e) {
@@ -190,11 +216,239 @@
         alertBox.className = "alert alert-error";
         return;
       }
-      global.SkorStorage.saveBusiness(user.id, { nama_usaha: nama, jenis: jenis, lama_usaha: lama });
+      const data = { nama_usaha: nama, jenis: jenis, lama_usaha: lama };
+      ["produk_jasa", "alamat_jalan", "kelurahan", "kecamatan", "kota", "patokan", "tempat_jualan", "jam_buka", "jumlah_karyawan", "no_hp"].forEach(function (k) { data[k] = document.getElementById(k).value; });
+      global.SkorStorage.saveBusiness(user.id, data);
       alertBox.textContent = "Profil usaha berhasil disimpan. Mengalihkan ke formulir pengajuan...";
       alertBox.className = "alert alert-success";
-      setTimeout(function () { window.location.href = "ajukan.html"; }, 500);
+      setTimeout(function () { window.location.href = "pengajuan.html"; }, 500);
     });
+  }
+
+  /* --- 2b. Pengajuan (Gabungan Form & Hasil + Status Verifikasi Analis) --- */
+  async function initPengajuan() {
+    initTextSizeToggle();
+    await global.SkorStorage.ensureSeeded();
+    const user = global.SkorStorage.requireRole("pemohon", "../../index.html");
+    if (!user) return;
+    bindLogoutModal();
+
+    const business = global.SkorStorage.getBusinessByUser(user.id);
+    if (!business) {
+      document.getElementById("needBizBox").classList.remove("hidden");
+      document.getElementById("pengajuanWorkspace").classList.add("hidden");
+      return;
+    }
+    document.getElementById("bizInfo").innerHTML =
+      "<strong>" + business.nama_usaha + "</strong> &bull; " + business.jenis + " &bull; " + business.lama_usaha + " tahun";
+
+    const selectEl = document.getElementById("riwayat");
+    if (selectEl && selectEl.options.length <= 1) {
+      global.SkorScoring.RIWAYAT_OPTIONS.forEach(function (opt) {
+        const option = document.createElement("option");
+        option.value = opt;
+        option.textContent = opt;
+        selectEl.appendChild(option);
+      });
+    }
+
+    const formPanel = document.getElementById("formPanel");
+    const detailPanel = document.getElementById("detailPanel");
+    const emptyDetailPanel = document.getElementById("emptyDetailPanel");
+    const btnAdd = document.getElementById("btnAddPengajuan");
+    const addReason = document.getElementById("addDisabledReason");
+    const alertBox = document.getElementById("pengajuanAlert");
+
+    const updatePreview = function () {
+      const omzet = parseFloat(document.getElementById("omzet").value) || 0;
+      const biaya = parseFloat(document.getElementById("biaya").value) || 0;
+      const laba = omzet - biaya;
+      const labaEl = document.getElementById("labaPreview");
+      labaEl.textContent = global.SkorScoring.formatRupiah(laba);
+      labaEl.className = "preview-value tabular-nums " + (laba <= 0 ? "negative" : "positive");
+
+      const manualRaw = document.getElementById("perkiraan_cicilan_baru").value.trim();
+      const jumlah = parseFloat(document.getElementById("jumlah").value) || 0;
+      const tenor = parseInt(document.getElementById("tenor").value, 10) || 0;
+      const est = manualRaw !== "" ? parseFloat(manualRaw) : (tenor > 0 ? jumlah / tenor : 0);
+      document.getElementById("cicilanPreview").textContent = "Perkiraan: " + global.SkorScoring.formatRupiah(est) + " / bulan";
+    };
+
+    let editingId = null;
+
+    /* mode "edit" menimpa pengajuan yang sama; selain itu membuat pengajuan baru */
+    const showForm = function (prefillApp, isEdit) {
+      editingId = isEdit && prefillApp ? prefillApp.id : null;
+      document.getElementById("ajukanForm").reset();
+      document.getElementById("formTitle").textContent = editingId ? "Edit pengajuan" : "Formulir pengajuan baru";
+      document.getElementById("btnSubmitAjukan").textContent = editingId ? "Simpan perubahan" : "Kirim pengajuan";
+      document.getElementById("btnClearDraft").classList.toggle("hidden", !!editingId);
+      document.getElementById("btnCancelEdit").classList.toggle("hidden", !editingId);
+      document.getElementById("draftStatus").textContent = editingId
+        ? "Kesempatan edit hanya 1 kali. Periksa lagi sebelum menyimpan."
+        : "Isian Anda disimpan otomatis supaya tidak hilang.";
+      alertBox.classList.add("hidden");
+      detailPanel.classList.add("hidden");
+      emptyDetailPanel.classList.add("hidden");
+      formPanel.classList.remove("hidden");
+      if (prefillApp) {
+        document.getElementById("omzet").value = prefillApp.omzet;
+        document.getElementById("biaya").value = prefillApp.biaya;
+        document.getElementById("cicilan_lama").value = prefillApp.cicilan_lama;
+        document.getElementById("jumlah").value = prefillApp.jumlah;
+        document.getElementById("tenor").value = prefillApp.tenor;
+        document.getElementById("perkiraan_cicilan_baru").value = prefillApp.perkiraan_cicilan_baru ?? "";
+        document.getElementById("riwayat").value = prefillApp.riwayat;
+        document.getElementById("nilai_agunan").value = prefillApp.nilai_agunan;
+      } else {
+        loadDraft();
+      }
+      updatePreview();
+    };
+
+    const showDetail = function (app) {
+      editingId = null;
+      formPanel.classList.add("hidden");
+      emptyDetailPanel.classList.add("hidden");
+      detailPanel.classList.remove("hidden");
+
+      const st = app.status_verifikasi || "Menunggu Konfirmasi";
+
+      const alasanBox = document.getElementById("detAlasanAnalisBox");
+      const alasanText = document.getElementById("detAlasanAnalisText");
+      const resubmitWrap = document.getElementById("detResubmitWrap");
+      if (st === "Perlu Perbaikan" || st === "Tolak / Belum Pantas" || st === "Belum Pantas / Ditolak") {
+        alasanText.textContent = app.alasan_analis || "Tidak ada catatan tambahan dari Admin.";
+        alasanBox.classList.remove("hidden");
+        if (st === "Perlu Perbaikan") {
+          resubmitWrap.classList.remove("hidden");
+          document.getElementById("btnResubmitPengajuan").onclick = function () { showForm(app); };
+        } else {
+          resubmitWrap.classList.add("hidden");
+        }
+      } else {
+        alasanBox.classList.add("hidden");
+      }
+
+      document.getElementById("detSentAt").textContent =
+        "Dikirim " + global.SkorStorage.formatTanggal(app.created_at) +
+        (app.edit_count ? " \u2022 Diedit " + global.SkorStorage.formatTanggal(app.edited_at) : "");
+
+      const latestApp = global.SkorStorage.getApplicationsByUser(user.id)[0];
+      const canEdit = latestApp && latestApp.id === app.id && !app.edit_count && !app.disbursed && st !== "Perlu Perbaikan";
+      document.getElementById("detEditWrap").classList.toggle("hidden", !canEdit);
+      document.getElementById("btnEditPengajuan").onclick = function () { showForm(app, true); };
+
+      const answers = [
+        { tanya: "Berapa uang hasil jualan sebulan?", jawab: global.SkorScoring.formatRupiah(app.omzet) },
+        { tanya: "Berapa biaya usaha sebulan?", jawab: global.SkorScoring.formatRupiah(app.biaya) },
+        { tanya: "Berapa cicilan lain sebulan?", jawab: global.SkorScoring.formatRupiah(app.cicilan_lama) },
+        { tanya: "Berapa uang yang ingin dipinjam?", jawab: global.SkorScoring.formatRupiah(app.jumlah) },
+        { tanya: "Mau dicicil berapa bulan?", jawab: app.tenor + " bulan" },
+        { tanya: "Bagaimana pinjaman Anda dulu?", jawab: app.riwayat },
+        { tanya: "Berapa harga barang jaminan?", jawab: global.SkorScoring.formatRupiah(app.nilai_agunan) },
+      ];
+      document.getElementById("detAnswers").innerHTML = answers.map(function (a) {
+        return '<div class="answer-row"><div class="answer-question">' + a.tanya + '</div><div class="answer-value tabular-nums">' + a.jawab + '</div></div>';
+      }).join("");
+    };
+
+    const refreshList = function (selectedId) {
+      const apps = global.SkorStorage.getApplicationsByUser(user.id);
+      const listEl = document.getElementById("pengajuanList");
+
+      if (apps.length === 0) {
+        btnAdd.disabled = false;
+        addReason.classList.add("hidden");
+        listEl.innerHTML = '<p class="subtitle">Belum ada pengajuan.</p>';
+        showForm(null);
+        return;
+      }
+
+      const latest = apps[0];
+      const latestStatus = latest.status_verifikasi || "Menunggu Konfirmasi";
+      if (latestStatus === "Menunggu Konfirmasi" || latestStatus === "Menunggu Verifikasi") {
+        btnAdd.disabled = true;
+        addReason.textContent = "Pengajuan terakhir masih Menunggu Konfirmasi Admin.";
+        addReason.classList.remove("hidden");
+      } else {
+        btnAdd.disabled = false;
+        addReason.classList.add("hidden");
+      }
+
+      listEl.innerHTML = apps.map(function (a) {
+        const st = a.status_verifikasi || "Menunggu Verifikasi";
+        const perluTindakan = st === "Perlu Perbaikan" || st === "Tolak / Belum Pantas" || st === "Belum Pantas / Ditolak";
+        const label = perluTindakan ? st : "Terkirim";
+        return (
+          '<button type="button" class="btn btn-secondary" style="justify-content:space-between;margin-bottom:8px;" data-pick-app="' + a.id + '">' +
+            '<span>' + global.SkorStorage.formatTanggal(a.created_at) + '</span>' +
+            '<span class="badge ' + (perluTindakan ? global.SkorStorage.statusBadgeClass(st) : "badge-terkirim") + '">' + label + '</span>' +
+          '</button>'
+        );
+      }).join("");
+
+      listEl.querySelectorAll("[data-pick-app]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const picked = apps.find(function (x) { return x.id === btn.getAttribute("data-pick-app"); });
+          if (picked) showDetail(picked);
+        });
+      });
+
+      const activeApp = (selectedId && apps.find(function (x) { return x.id === selectedId; })) || latest;
+      showDetail(activeApp);
+    };
+
+    btnAdd.addEventListener("click", function () { showForm(null); });
+    ["omzet", "biaya", "cicilan_lama", "jumlah", "tenor", "perkiraan_cicilan_baru", "riwayat", "nilai_agunan"].forEach(function (id) {
+      const el = document.getElementById(id);
+      if (el) {
+        el.addEventListener("input", function () { updatePreview(); if (!editingId) saveDraft(); });
+        el.addEventListener("change", function () { if (!editingId) saveDraft(); });
+      }
+    });
+    const btnClear = document.getElementById("btnClearDraft");
+    if (btnClear) btnClear.addEventListener("click", function () { clearDraft(); updatePreview(); });
+
+    document.getElementById("btnCancelEdit").addEventListener("click", function () { refreshList(editingId); });
+
+    document.getElementById("ajukanForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const tenor = parseInt(document.getElementById("tenor").value, 10);
+      if (isNaN(tenor) || tenor <= 0) {
+        alertBox.textContent = "Tenor pinjaman harus lebih dari 0 bulan.";
+        alertBox.className = "alert alert-error";
+        return;
+      }
+      const input = {
+        omzet: document.getElementById("omzet").value,
+        biaya: document.getElementById("biaya").value,
+        cicilan_lama: document.getElementById("cicilan_lama").value,
+        jumlah: document.getElementById("jumlah").value,
+        tenor: tenor,
+        perkiraan_cicilan_baru: document.getElementById("perkiraan_cicilan_baru").value,
+        riwayat: document.getElementById("riwayat").value,
+        nilai_agunan: document.getElementById("nilai_agunan").value,
+      };
+      const isEdit = !!editingId;
+      const record = isEdit
+        ? global.SkorStorage.editApplication(editingId, user, business, input)
+        : global.SkorStorage.addApplication(user, business, input);
+      if (!record) {
+        refreshList(editingId);
+        alertBox.textContent = "Pengajuan ini sudah tidak bisa diedit.";
+        alertBox.className = "alert alert-error";
+        return;
+      }
+      if (!isEdit) localStorage.removeItem(DRAFT_KEY);
+      alertBox.textContent = isEdit
+        ? "Perubahan tersimpan. Menunggu verifikasi Analis."
+        : "Pengajuan Anda sedang menunggu verifikasi Analis.";
+      alertBox.className = "alert alert-success";
+      refreshList(record.id);
+    });
+
+    refreshList(null);
   }
 
   /* --- 3. Ajukan Simulasi --- */
@@ -273,7 +527,7 @@
         nilai_agunan: document.getElementById("nilai_agunan").value,
       });
       localStorage.removeItem(DRAFT_KEY);
-      window.location.href = "hasil.html?id=" + encodeURIComponent(record.id);
+      window.location.href = "pengajuan.html?id=" + encodeURIComponent(record.id);
     });
   }
 
@@ -471,7 +725,7 @@
     bindLogoutModal();
 
     const business = global.SkorStorage.getBusinessByUser(user.id);
-    const starBtns = document.querySelectorAll(".star-btn");
+    const starBtns = document.querySelectorAll(".star-btn-lg");
     const commentEl = document.getElementById("storyComment");
     const charEl = document.getElementById("storyCharCount");
     const photoInput = document.getElementById("storyPhoto");
@@ -479,26 +733,41 @@
     const alertBox = document.getElementById("storyAlert");
     let rating = 5;
     let photoData = "";
+    const starLabel = document.getElementById("starLabel");
+    const removePhoto = document.getElementById("btnRemovePhoto");
+    const showRating = function () {
+      const kata = ["Tidak puas", "Kurang puas", "Cukup puas", "Puas", "Sangat puas"];
+      starBtns.forEach(function (b) {
+        const on = Number(b.getAttribute("data-star")) <= rating;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-pressed", Number(b.getAttribute("data-star")) === rating ? "true" : "false");
+      });
+      starLabel.textContent = kata[rating - 1] + " \u00b7 " + rating + " dari 5";
+    };
+    const clearPhoto = function () {
+      photoData = "";
+      photoInput.value = "";
+      photoPreview.innerHTML = "";
+      removePhoto.classList.add("hidden");
+    };
+    removePhoto.addEventListener("click", clearPhoto);
 
     starBtns.forEach(function (btn) {
       btn.addEventListener("click", function () {
         rating = Number(btn.getAttribute("data-star")) || 5;
-        starBtns.forEach(function (b) {
-          b.classList.toggle("active", Number(b.getAttribute("data-star")) <= rating);
-        });
+        showRating();
       });
     });
 
     commentEl.addEventListener("input", function () {
-      charEl.textContent = commentEl.value.length + " / 240 karakter";
+      charEl.textContent = commentEl.value.length + " / 240 huruf";
     });
 
     photoInput.addEventListener("change", function (e) {
       const file = e.target.files[0];
-      if (!file) { photoData = ""; photoPreview.innerHTML = ""; return; }
+      if (!file) { clearPhoto(); return; }
       if (file.size > 400 * 1024) {
-        photoData = "";
-        e.target.value = "";
+        clearPhoto();
         alertBox.textContent = "Ukuran foto maksimal 400 KB agar dapat disimpan di peramban.";
         alertBox.className = "alert alert-error";
         return;
@@ -507,6 +776,7 @@
       reader.onload = function () {
         photoData = reader.result;
         photoPreview.innerHTML = '<img src="' + photoData + '" alt="Pratinjau foto usaha" class="story-photo-preview">';
+        removePhoto.classList.remove("hidden");
       };
       reader.readAsDataURL(file);
     });
@@ -532,16 +802,16 @@
         rating: rating,
         komentar: text,
         foto: photoData,
+        kategori: document.getElementById("storyType").value,
         anonymous: document.getElementById("storyAnon").checked,
       });
-      alertBox.textContent = "Terima kasih! Cerita Anda berhasil dikirim dan akan tampil di Beranda setelah disetujui analis.";
+      alertBox.textContent = "Terima kasih! Kiriman Anda sudah diterima admin.";
       alertBox.className = "alert alert-success";
       document.getElementById("storyForm").reset();
-      photoData = "";
-      photoPreview.innerHTML = "";
-      charEl.textContent = "0 / 240 karakter";
+      clearPhoto();
+      charEl.textContent = "0 / 240 huruf";
       rating = 5;
-      starBtns.forEach(function (b) { b.classList.add("active"); });
+      showRating();
       renderMyStories();
     });
 
@@ -554,6 +824,7 @@
         wrap.innerHTML = '<div class="card empty-state"><p class="subtitle">Anda belum pernah mengirim cerita usaha.</p></div>';
         return;
       }
+      const esc = (v) => String(v ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
       const renderStarsSvg = function (count) {
         let out = "";
         for (let i = 1; i <= 5; i++) {
@@ -563,28 +834,147 @@
         return out;
       };
       wrap.innerHTML = myStories.map(function (r) {
-        const badge = r.status === "approved"
+        const badge = r.kategori === "keluhan"
+          ? (r.reply ? '<span class="badge badge-layak">Sudah dijawab</span>' : '<span class="badge badge-belum">Menunggu jawaban</span>')
+          : r.status === "approved"
           ? '<span class="badge badge-layak">Disetujui</span>'
           : r.status === "hidden"
           ? '<span class="badge badge-dipertimbangkan">Disembunyikan</span>'
           : '<span class="badge badge-belum">Menunggu Moderasi</span>';
         return (
           '<article class="card">' +
-            '<div class="card-row"><strong>' + r.display_name + '</strong>' + badge + '</div>' +
+            '<div class="card-row"><strong>' + esc(r.display_name) + '</strong>' + badge + '</div>' +
             '<div class="star-svg-row" aria-label="' + r.rating + ' dari 5 bintang">' + renderStarsSvg(r.rating) + '</div>' +
-            '<p class="subtitle" style="margin-top:6px;">&ldquo;' + r.komentar + '&rdquo;</p>' +
+            '<p class="subtitle" style="margin-top:6px;">&ldquo;' + esc(r.komentar) + '&rdquo;</p>' +
             (r.foto ? '<img src="' + r.foto + '" alt="Foto cerita" class="story-photo-preview">' : '') +
+            (r.reply ? '<div class="alert alert-success"><strong>Balasan admin:</strong> ' + esc(r.reply) + '</div>' : '') +
           '</article>'
         );
       }).join("");
     }
+    window.addEventListener("storage", renderMyStories);
     renderMyStories();
   }
 
+  async function initTagihan() {
+    const S = global.SkorStorage;
+    await S.ensureSeeded();
+    const user = S.requireRole("pemohon", "../../index.html");
+    if (!user) return;
+    bindLogoutModal();
+    const esc = (v) => String(v ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    const METODE = ["BRI", "Mandiri", "BNI", "BCA", "BSI", "QRIS"];
+    const box = document.getElementById("bills");
+    /* Ganti di sini jika rekening tiap bank berbeda */
+    const REKENING = "0292736351910";
+    const ATAS_NAMA = "Dewiyana Vincentia";
+    const rp = (n) => global.SkorScoring.formatRupiah(n);
+    const qr = () => {
+      let cells = "";
+      for (let y = 0; y < 25; y++) for (let x = 0; x < 25; x++) {
+        const corner = (x < 7 && y < 7) || (x > 17 && y < 7) || (x < 7 && y > 17);
+        const cx = x > 17 ? x - 18 : x, cy = y > 17 ? y - 18 : y;
+        const ring = Math.max(Math.abs(cx - 3), Math.abs(cy - 3));
+        if (corner ? ring !== 2 : (x * 7 + y * 13 + x * y) % 5 < 2) cells += '<rect x="' + x + '" y="' + y + '" width="1" height="1"/>';
+      }
+      return '<svg viewBox="-2 -2 29 29" width="220" role="img" aria-label="Gambar QRIS" style="background:#fff;fill:#000;display:block;margin:8px auto">' + cells + "</svg>";
+    };
+    const info = (m) => !m ? "" : m === "QRIS" ? qr()
+      : "<p>Bank <strong>" + m + "</strong><br>Nomor rekening: <strong>" + REKENING + "</strong><br>Atas nama: <strong>" + ATAS_NAMA + "</strong></p>";
+
+    const render = () => {
+      document.getElementById("notifs").innerHTML = S.getNotifications(user).map((n) => '<div class="alert alert-' + (n.type === "success" ? "success" : "error") + '">' + esc(n.text) + "</div>").join("");
+      const today = S.getTodayIso();
+      box.innerHTML = S.getBillsByUser(user.id).map((b) => {
+        const i = b.installments.find((x) => x.status !== "Lunas");
+        const paid = b.installments.filter((x) => x.status === "Lunas").length;
+        const days = i ? (Date.parse(i.jatuh_tempo) - Date.parse(today)) / 86400000 : 0;
+        let now = "<p><strong>Semua cicilan sudah lunas.</strong></p>";
+        if (i && i.status !== "Belum Bayar") now = "<p>Cicilan ke-" + i.bulan_ke + " sedang menunggu konfirmasi Admin.</p>";
+        else if (i && days > 30) now = "<p>Belum ada tagihan bulan ini. Jatuh tempo berikutnya: <strong>" + i.jatuh_tempo + "</strong>.</p>";
+        else if (i) {
+          const data = ' data-bill="' + esc(b.id) + '" data-bulan="' + i.bulan_ke + '"';
+          now = "<p><strong>Cicilan ke-" + i.bulan_ke + " • " + rp(i.nominal) + "</strong><br>Jatuh tempo: <strong>" + i.jatuh_tempo + "</strong>" + (days < 0 ? " • TERLAMBAT" : "") + "</p>" +
+            '<select class="filter-select" aria-label="Metode pembayaran"><option value="">Pilih metode pembayaran</option>' + METODE.map((m) => "<option>" + m + "</option>").join("") + "</select>" +
+            '<div class="pay-info"></div><div class="form-group"><label>Bukti pembayaran (screenshot) <input type="file" accept="image/*" class="input-proof" style="max-width:100%;"></label></div><button class="btn btn-primary" data-pay="1"' + data + ">Saya sudah bayar</button> " +
+            '<button class="btn btn-secondary" data-ics="1"' + data + ">Tandai di kalender</button>";
+        }
+        const history = b.installments.filter((x) => x.paid_at).map((x) =>
+          "<tr><td>" + [x.bulan_ke, x.jatuh_tempo, rp(x.nominal), esc(x.bank), esc(x.paid_at), x.status === "Lunas" ? "Lunas" : "Diproses"].join("</td><td>") + "</td></tr>"
+        ).join("") || '<tr><td colspan="6">Belum ada pembayaran.</td></tr>';
+        const proofs = S.proofHtml(b.bukti_cair, "Bukti transfer dari Admin") +
+          b.installments.map((x) => S.proofHtml(x.bukti, "Bukti bayar cicilan ke-" + x.bulan_ke)).join("");
+        return '<div class="card"><h2>' + esc(b.nama_usaha) + "</h2>" + now + proofs + "</div>" +
+          '<div class="card"><h2>Riwayat Pembayaran</h2><p>Sudah dibayar <strong>' + paid + " dari " + b.tenor + " kali</strong> • sisa <strong>" + (b.tenor - paid) + ' kali</strong></p><div style="overflow-x:auto"><table class="history"><thead><tr><th>Ke</th><th>Jatuh tempo</th><th>Nominal</th><th>Metode</th><th>Tgl bayar</th><th>Status</th></tr></thead><tbody>' + history + "</tbody></table></div></div>";
+      }).join("");
+
+      const billed = S.getBillsByUser(user.id).map((b) => b.application_id);
+      const apps = S.getApplicationsByUser(user.id).filter((a) => !billed.includes(a.id));
+      box.insertAdjacentHTML("afterbegin", apps.map((a) => {
+        const st = a.status_verifikasi || "Menunggu Konfirmasi";
+        const text = st === "ACC / Layak Lanjut" ? "Pengajuan sudah di-ACC. Silakan menunggu Admin menetapkan tanggal jatuh tempo."
+          : /tolak|belum pantas|perbaik/i.test(st) ? "Status: " + st + ". Catatan Admin: " + (a.alasan_analis || "-")
+          : "Pengajuan Anda belum di-ACC. Silakan menunggu 2×24 jam.";
+        return '<div class="card" role="status"><h2>' + esc(a.nama_usaha) + "</h2><p>" + esc(text) + "</p></div>";
+      }).join(""));
+      if (!box.innerHTML) box.innerHTML = '<div class="card">Belum ada pengajuan. <a href="pengajuan.html">Ajukan pinjaman</a> terlebih dahulu.</div>';
+    };
+
+    box.addEventListener("change", (e) => {
+      if (e.target.tagName === "SELECT") e.target.parentElement.querySelector(".pay-info").innerHTML = info(e.target.value);
+    });
+
+    box.addEventListener("click", async (e) => {
+      const t = e.target;
+      if (!t.dataset.bill) return;
+      const bulan = Number(t.dataset.bulan);
+      if (t.dataset.pay) {
+        const metode = t.parentElement.querySelector("select").value;
+        if (!metode) {
+          const w = document.getElementById("payAlert");
+          w.textContent = "Pilih metode pembayaran terlebih dahulu.";
+          w.className = "alert alert-error";
+          return;
+        }
+        const proof = await S.readProof(t.parentElement.querySelector(".input-proof").files[0]);
+        const a = document.getElementById("payAlert");
+        if (!proof) {
+          a.textContent = "Upload screenshot bukti pembayaran terlebih dahulu.";
+          a.className = "alert alert-error";
+          return;
+        }
+        if (!S.submitBillPayment(t.dataset.bill, bulan, metode, proof)) {
+          a.textContent = "Gagal mengirim. Penyimpanan peramban mungkin penuh.";
+          a.className = "alert alert-error";
+          return;
+        } else {
+          a.textContent = "Terkirim via " + metode + ". Menunggu konfirmasi Admin.";
+          a.className = "alert alert-success";
+        }
+        render();
+      } else {
+        const b = S.getBillsByUser(user.id).find((x) => x.id === t.dataset.bill);
+        const i = b.installments.find((x) => x.bulan_ke === bulan);
+        const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//SkorUMKM//ID", "BEGIN:VEVENT", "UID:" + b.id + "-" + bulan + "@skorumkm",
+          "DTSTAMP:" + new Date().toISOString().replace(/[-:]|\.\d{3}/g, ""), "DTSTART;VALUE=DATE:" + i.jatuh_tempo.replace(/-/g, ""),
+          "SUMMARY:Jatuh tempo cicilan bulan " + bulan, "BEGIN:VALARM", "TRIGGER:-P3D", "ACTION:DISPLAY", "DESCRIPTION:Pengingat cicilan",
+          "END:VALARM", "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" }));
+        link.download = "cicilan-bulan-" + bulan + ".ics";
+        link.click();
+      }
+    });
+    render();
+  }
+
   global.PemohonApp = {
+    initTagihan: initTagihan,
     initRegister: initRegister,
+    initSelamatDatang: initSelamatDatang,
     initDashboard: initDashboard,
     initUsaha: initUsaha,
+    initPengajuan: initPengajuan,
     initAjukan: initAjukan,
     initHasil: initHasil,
     initPinjamanAman: initPinjamanAman,
