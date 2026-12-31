@@ -14,16 +14,39 @@
   <main class="container">
     <div id="deniedNotice" class="alert alert-error hidden" role="alert"></div>
 
-    <div>
-      <h1>Ulasan &amp; Keluhan</h1>
-      <p class="subtitle">Jawab keluhan peminjam, balas ulasan, dan pilih ulasan yang tampil di beranda.</p>
+    <div class="daftar-page-head">
+      <div>
+        <h1>Ulasan &amp; Keluhan</h1>
+        <p class="subtitle">Jawab keluhan peminjam, balas ulasan, dan pilih ulasan yang tampil di beranda.</p>
+      </div>
+      <span id="ulasanCount" class="daftar-count-pill tabular-nums">Memuat data...</span>
     </div>
 
-    <div class="card no-print">
-      <div id="ulasanFilterBtns" class="btn-row"></div>
-    </div>
+    <section id="ulasanKpiGrid" class="laporan-kpi-grid" aria-label="Ringkasan ulasan dan keluhan"></section>
 
-    <div id="reviewModList" class="detail-stack"></div>
+    <section class="daftar-filter-card no-print" aria-label="Pencarian dan filter ulasan">
+      <div class="pay-controls-stack">
+        <div class="daftar-toolbar">
+          <div class="search-field">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="text" id="ulasanSearchInput" class="filter-input" placeholder="Cari nama pengirim atau isi pesan..." aria-label="Cari ulasan atau keluhan">
+          </div>
+          <select id="ulasanFilterSelect" class="filter-select" aria-label="Filter kategori atau status">
+            <option value="semua">Semua Kategori</option>
+            <option value="keluhan">Keluhan</option>
+            <option value="belum">Belum Dibalas</option>
+            <option value="pending">Menunggu Moderasi</option>
+            <option value="approved">Disetujui</option>
+          </select>
+        </div>
+        <div id="ulasanFilterBtns" class="ulasan-tab-row"></div>
+      </div>
+    </section>
+
+    <section id="reviewModList" class="floating-list" aria-label="Daftar ulasan dan keluhan"></section>
   </main>
 
 

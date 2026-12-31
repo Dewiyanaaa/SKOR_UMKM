@@ -62,64 +62,85 @@
 
     const allApps = global.SkorStorage.getApplications();
 
+    const getInitials = (name) => {
+      const words = String(name || "").trim().split(/\s+/).filter(Boolean);
+      if (words.length === 0) return "UK";
+      if (words.length === 1) return words[0].slice(0, 2).toUpperCase();
+      return (words[0][0] + words[1][0]).toUpperCase();
+    };
+
+    const getTone = (klasifikasi, status) => {
+      if (status === "Tolak / Belum Pantas" || klasifikasi === "Belum Layak") return "belum";
+      if (klasifikasi === "Layak" || status === "ACC / Layak Lanjut") return "layak";
+      return "dipertimbangkan";
+    };
+
+    const getScoreTone = (klasifikasi) => {
+      if (klasifikasi === "Layak") return "layak";
+      if (klasifikasi === "Dipertimbangkan") return "dipertimbangkan";
+      return "belum";
+    };
+
     const render = function () {
       const q = document.getElementById("searchInput").value.trim().toLowerCase();
       const k = document.getElementById("filterKlasifikasi").value;
+      const statusFilterEl = document.getElementById("filterStatus");
+      const s = statusFilterEl ? statusFilterEl.value : "";
+
       const filtered = allApps.filter((a) => {
-        const matchQ = q === "" || String(a.nama_usaha || "").toLowerCase().includes(q);
+        const st = a.status_verifikasi || "Menunggu Konfirmasi";
+        const matchQ = q === "" ||
+          String(a.nama_usaha || "").toLowerCase().includes(q) ||
+          String(a.nama_pemohon || "").toLowerCase().includes(q);
         const matchK = k === "" || a.klasifikasi === k;
-        return matchQ && matchK;
+        const matchS = s === "" || st === s;
+        return matchQ && matchK && matchS;
       });
 
       document.getElementById("resultCount").textContent =
         "Menampilkan " + filtered.length + " dari " + allApps.length + " pengajuan";
 
-      const body = document.getElementById("tableBody");
-      const cardsEl = document.getElementById("mobileCards");
+      const listEl = document.getElementById("floatingList");
+      if (!listEl) return;
 
       if (filtered.length === 0) {
-        if (body) body.innerHTML = '<tr><td colspan="5">Tidak ada pengajuan yang cocok dengan filter.</td></tr>';
-        if (cardsEl) cardsEl.innerHTML = '<p class="subtitle">Tidak ada pengajuan yang cocok dengan filter.</p>';
+        listEl.innerHTML = '<div class="daftar-empty-card">Tidak ada pengajuan yang cocok dengan filter.</div>';
         return;
       }
 
-      if (body) {
-        body.innerHTML = filtered.map((a) => {
-          const st = a.status_verifikasi || "Menunggu Konfirmasi";
-          return (
-            '<tr>' +
-              '<td><strong>' + escHtml(a.nama_usaha) + '</strong></td>' +
-              '<td class="tabular-nums"><strong>' + a.skor_total + '</strong></td>' +
-              '<td><span class="badge ' + global.SkorStorage.badgeClass(a.klasifikasi) + '">' + escHtml(a.klasifikasi) + '</span></td>' +
-              '<td><span class="badge ' + global.SkorStorage.statusBadgeClass(st) + '">' + escHtml(st) + '</span></td>' +
-              '<td><a class="link-detail" href="detail.html?id=' + encodeURIComponent(a.id) + '">Detail</a></td>' +
-            '</tr>'
-          );
-        }).join("");
-      }
-
-      if (cardsEl) {
-        cardsEl.innerHTML = filtered.map((a) => {
-          const st = a.status_verifikasi || "Menunggu Konfirmasi";
-          return (
-            '<div class="mobile-app-card">' +
-              '<div class="card-row">' +
-                '<strong>' + escHtml(a.nama_usaha) + '</strong>' +
-                '<span class="badge ' + global.SkorStorage.badgeClass(a.klasifikasi) + '">' + escHtml(a.klasifikasi) + '</span>' +
+      listEl.innerHTML = filtered.map((a) => {
+        const st = a.status_verifikasi || "Menunggu Konfirmasi";
+        const tone = getTone(a.klasifikasi, st);
+        const scoreTone = getScoreTone(a.klasifikasi);
+        const skorNum = Math.max(0, Math.min(100, Number(a.skor_total) || 0));
+        const metaParts = [a.nama_pemohon, a.jenis].filter(Boolean);
+        return (
+          '<article class="floating-row-card accent-' + tone + '">' +
+            '<div class="biz-cell">' +
+              '<div class="biz-avatar avatar-' + tone + '" aria-hidden="true">' + escHtml(getInitials(a.nama_usaha)) + '</div>' +
+              '<div class="biz-info">' +
+                '<span class="biz-name">' + escHtml(a.nama_usaha) + '</span>' +
+                (metaParts.length ? '<span class="biz-meta">' + escHtml(metaParts.join(" • ")) + '</span>' : '') +
               '</div>' +
-              '<div class="card-row tabular-nums">' +
-                '<span>Skor: <strong>' + a.skor_total + '</strong></span>' +
-                '<span class="badge ' + global.SkorStorage.statusBadgeClass(st) + '">' + escHtml(st) + '</span>' +
-              '</div>' +
-              '<a class="link-detail" href="detail.html?id=' + encodeURIComponent(a.id) + '">Detail &rarr;</a>' +
-            '</div>'
-          );
-        }).join("");
-      }
+            '</div>' +
+            '<div class="score-cell">' +
+              '<span class="score-value score-' + scoreTone + '">' + skorNum + '<span class="score-max">/100</span></span>' +
+              '<div class="score-track" aria-hidden="true"><div class="score-fill fill-' + scoreTone + '" style="width:' + skorNum + '%;"></div></div>' +
+            '</div>' +
+            '<div class="row-badges-mobile">' +
+              '<div class="badge-cell"><span class="badge ' + global.SkorStorage.badgeClass(a.klasifikasi) + '">' + escHtml(a.klasifikasi) + '</span></div>' +
+              '<div class="badge-cell"><span class="badge ' + global.SkorStorage.statusBadgeClass(st) + '">' + escHtml(st) + '</span></div>' +
+            '</div>' +
+            '<div class="action-cell"><a class="btn-detail" href="detail.html?id=' + encodeURIComponent(a.id) + '">Lihat Detail</a></div>' +
+          '</article>'
+        );
+      }).join("");
     };
 
     document.getElementById("searchInput").addEventListener("input", render);
     document.getElementById("filterKlasifikasi").addEventListener("change", render);
+    const statusFilterEl = document.getElementById("filterStatus");
+    if (statusFilterEl) statusFilterEl.addEventListener("change", render);
     render();
   }
 
@@ -230,18 +251,36 @@
       const rekap = computeRekap(filteredApps, q, k);
       const rekapEl = document.getElementById("printRekapHeader");
       if (rekapEl) {
+        const iconOut = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><polyline points="19 12 12 19 5 12"></polyline></svg>';
+        const iconTrend = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>';
+        const iconMoney = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"></rect><circle cx="12" cy="12" r="2"></circle><path d="M6 12h.01M18 12h.01"></path></svg>';
+        const iconScore = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>';
         rekapEl.innerHTML =
-          '<div class="card-row" style="margin-bottom:8px;">' +
-            '<strong>Rekap Laporan Keuangan SkorUMKM</strong>' +
-            '<span class="subtitle tabular-nums">Tanggal: ' + escHtml(global.SkorStorage.formatTanggal(rekap.tanggal_ekspor)) + '</span>' +
+          '<div class="laporan-rekap-meta">' +
+            '<span>Filter aktif: <strong>' + escHtml(rekap.filter_aktif.pencarian) + '</strong> &bull; Klasifikasi: <strong>' + escHtml(rekap.filter_aktif.klasifikasi) + '</strong></span>' +
+            '<span class="tabular-nums">Diperbarui: <strong>' + escHtml(global.SkorStorage.formatTanggal(rekap.tanggal_ekspor)) + '</strong></span>' +
           '</div>' +
-          '<div class="subtitle" style="margin-bottom:10px;">Filter aktif: Pencarian <strong>' + escHtml(rekap.filter_aktif.pencarian) + '</strong> | Klasifikasi <strong>' + escHtml(rekap.filter_aktif.klasifikasi) + '</strong></div>' +
-          '<div class="kpi-grid">' +
-            '<div><div class="eyebrow">Uang Keluar Saat Ini</div><strong class="tabular-nums">' + global.SkorScoring.formatRupiah(rekap.uang_keluar_saat_ini) + '</strong></div>' +
-            '<div><div class="eyebrow">Proyeksi Uang Keluar</div><strong class="tabular-nums">' + global.SkorScoring.formatRupiah(rekap.proyeksi_uang_keluar) + '</strong></div>' +
-            '<div><div class="eyebrow">Total Pinjaman Diajukan</div><strong class="tabular-nums">' + global.SkorScoring.formatRupiah(rekap.total_pinjaman_diajukan) + '</strong></div>' +
-            '<div><div class="eyebrow">Rata-rata Skor</div><strong class="tabular-nums">' + (rekap.rata_rata_skor === "-" ? "-" : rekap.rata_rata_skor + "/100") + '</strong></div>' +
-            '<div><div class="eyebrow">Distribusi</div><strong class="tabular-nums">Layak ' + rekap.distribusi_klasifikasi.Layak + ' | Dipertimbangkan ' + rekap.distribusi_klasifikasi.Dipertimbangkan + ' | Belum ' + rekap.distribusi_klasifikasi.Belum_Layak + '</strong></div>' +
+          '<div class="laporan-kpi-grid">' +
+            '<div class="laporan-kpi-card kpi-blue">' +
+              '<div class="laporan-kpi-top"><span class="laporan-kpi-label">Uang Keluar Saat Ini</span><div class="laporan-kpi-icon">' + iconOut + '</div></div>' +
+              '<div class="laporan-kpi-num">' + global.SkorScoring.formatRupiah(rekap.uang_keluar_saat_ini) + '</div>' +
+              '<span class="laporan-kpi-sub">Biaya + cicilan lama aktif</span>' +
+            '</div>' +
+            '<div class="laporan-kpi-card kpi-amber">' +
+              '<div class="laporan-kpi-top"><span class="laporan-kpi-label">Proyeksi Uang Keluar</span><div class="laporan-kpi-icon">' + iconTrend + '</div></div>' +
+              '<div class="laporan-kpi-num">' + global.SkorScoring.formatRupiah(rekap.proyeksi_uang_keluar) + '</div>' +
+              '<span class="laporan-kpi-sub">Termasuk estimasi cicilan baru</span>' +
+            '</div>' +
+            '<div class="laporan-kpi-card kpi-navy">' +
+              '<div class="laporan-kpi-top"><span class="laporan-kpi-label">Total Pinjaman Diajukan</span><div class="laporan-kpi-icon">' + iconMoney + '</div></div>' +
+              '<div class="laporan-kpi-num">' + global.SkorScoring.formatRupiah(rekap.total_pinjaman_diajukan) + '</div>' +
+              '<span class="laporan-kpi-sub">' + rekap.jumlah_pengajuan + ' pengajuan terfilter</span>' +
+            '</div>' +
+            '<div class="laporan-kpi-card kpi-green">' +
+              '<div class="laporan-kpi-top"><span class="laporan-kpi-label">Rata-rata Skor</span><div class="laporan-kpi-icon">' + iconScore + '</div></div>' +
+              '<div class="laporan-kpi-num">' + (rekap.rata_rata_skor === "-" ? "-" : rekap.rata_rata_skor + "/100") + '</div>' +
+              '<span class="laporan-kpi-sub">Layak ' + rekap.distribusi_klasifikasi.Layak + ' &bull; Tinjau ' + rekap.distribusi_klasifikasi.Dipertimbangkan + ' &bull; Belum ' + rekap.distribusi_klasifikasi.Belum_Layak + '</span>' +
+            '</div>' +
           '</div>';
       }
 
@@ -251,20 +290,43 @@
       const empty = "Tidak ada data yang cocok dengan filter.";
       const rp = global.SkorScoring.formatRupiah;
       const badge = (r) => '<span class="badge ' + global.SkorStorage.badgeClass(r.klasifikasi) + '">' + escHtml(r.klasifikasi) + "</span>";
-      const num = (v) => '<td class="tabular-nums" style="text-align:right">' + escHtml(v) + "</td>";
-      document.getElementById("laporanBody").innerHTML = rows.map((r) =>
-        "<tr><td><strong>" + escHtml(r.nama_usaha) + "</strong></td>" + num(rp(r.omzet)) + num(rp(r.biaya)) + num(rp(r.laba_bersih)) +
-        num(rp(r.cicilan_baru)) + num(r.rasio_cicilan_persen === "-" ? "-" : r.rasio_cicilan_persen + "%") + "<td>" + badge(r) + "</td></tr>"
-      ).join("") || '<tr><td colspan="7">' + empty + "</td></tr>";
+      const accent = (k) => k === "Layak" ? "accent-layak" : k === "Dipertimbangkan" ? "accent-dipertimbangkan" : "accent-belum";
+      const numCell = (label, val, isNeg) =>
+        '<div class="laporan-num' + (isNeg ? " num-neg" : "") + '">' +
+          '<span class="laporan-num-label">' + label + '</span>' +
+          '<span>' + escHtml(val) + '</span>' +
+        '</div>';
+
+      const listEl = document.getElementById("laporanList");
+      if (listEl) {
+        listEl.innerHTML = rows.length ? rows.map((r) =>
+          '<article class="laporan-row-card ' + accent(r.klasifikasi) + '">' +
+            '<div class="laporan-biz">' +
+              '<span class="biz-name">' + escHtml(r.nama_usaha) + '</span>' +
+              '<span class="biz-meta">Skor: ' + r.skor + '/100 &bull; Pinjaman: ' + escHtml(rp(r.jumlah_pinjaman)) + '</span>' +
+            '</div>' +
+            numCell("Omzet", rp(r.omzet), false) +
+            numCell("Uang Keluar", rp(r.biaya), false) +
+            numCell("Laba", rp(r.laba_bersih), Number(r.laba_bersih) < 0) +
+            numCell("Cicilan Baru", rp(r.cicilan_baru), false) +
+            numCell("Rasio", r.rasio_cicilan_persen === "-" ? "-" : r.rasio_cicilan_persen + "%", false) +
+            '<div class="laporan-status-cell">' + badge(r) + '</div>' +
+          '</article>'
+        ).join("") : '<div class="daftar-empty-card">' + empty + '</div>';
+      }
+
+      document.querySelectorAll("#laporanHead .sort-btn").forEach((b) => {
+        const bKey = b.dataset.sort === "rasio_cicilan" ? "rasio_cicilan_persen" : b.dataset.sort;
+        const base = b.dataset.label || b.textContent.replace(/\s*[↑↓]$/, "");
+        b.dataset.label = base;
+        b.classList.toggle("active", bKey === sortKey);
+        b.textContent = bKey === sortKey ? base + (sortDir === 1 ? " ↑" : " ↓") : base;
+      });
+
       const blocks = rows.map((r) =>
         '<div class="mobile-app-card">' + COLS.map(([key, label]) =>
           '<div class="detail-row"><span>' + label + "</span><strong>" + escHtml(show(key, r[key])) + "</strong></div>"
         ).join("") + "</div>"
-      ).join("") || "<p>" + empty + "</p>";
-      document.getElementById("laporanMobileCards").innerHTML = rows.map((r) =>
-        '<div class="mobile-app-card"><div class="card-row"><strong>' + escHtml(r.nama_usaha) + "</strong>" + badge(r) + "</div>" +
-        '<div class="subtitle tabular-nums">Omzet: ' + rp(r.omzet) + " | Biaya: " + rp(r.biaya) + "</div>" +
-        '<div class="subtitle tabular-nums">Pinjaman: ' + rp(r.jumlah_pinjaman) + " | Skor: <strong>" + r.skor + "</strong></div></div>"
       ).join("") || "<p>" + empty + "</p>";
       document.getElementById("printDetail").innerHTML = blocks;
     };
@@ -315,55 +377,156 @@
     const S = global.SkorStorage;
     const list = document.getElementById("reviewModList");
     const filterBox = document.getElementById("ulasanFilterBtns");
+    const filterSelect = document.getElementById("ulasanFilterSelect");
+    const searchInput = document.getElementById("ulasanSearchInput");
+    const kpiGrid = document.getElementById("ulasanKpiGrid");
+    const countPill = document.getElementById("ulasanCount");
     const FILTERS = [
       ["semua", "Semua", () => true],
       ["keluhan", "Keluhan", (r) => r.kategori === "keluhan"],
       ["belum", "Belum dibalas", (r) => !r.reply && !r.is_example],
       ["pending", "Menunggu moderasi", (r) => r.status === "pending" && r.kategori !== "keluhan"],
+      ["approved", "Disetujui", (r) => r.status === "approved" && r.kategori !== "keluhan"],
     ];
     let filter = "semua";
 
+    const getInitials = (name) => {
+      const words = String(name || "").trim().split(/\s+/).filter(Boolean);
+      if (!words.length) return "UM";
+      if (words.length === 1) return words[0].slice(0, 2).toUpperCase();
+      return (words[0][0] + words[1][0]).toUpperCase();
+    };
+
+    const getCardTone = (r) => {
+      if (r.kategori === "keluhan") return r.reply ? "layak" : "belum";
+      if (Number(r.rating) > 0 && Number(r.rating) <= 2) return "belum";
+      if (r.status === "approved") return "layak";
+      return "dipertimbangkan";
+    };
+
     const badge = (r) => {
       if (r.kategori === "keluhan") {
-        return r.reply ? '<span class="badge badge-layak">Keluhan dijawab</span>' : '<span class="badge badge-belum">Keluhan baru</span>';
+        return r.reply ? '<span class="badge badge-layak">Keluhan Dijawab</span>' : '<span class="badge badge-belum">Keluhan Baru</span>';
       }
       if (r.status === "approved") return '<span class="badge badge-layak">Disetujui</span>';
       if (r.status === "hidden") return '<span class="badge badge-dipertimbangkan">Disembunyikan</span>';
-      return '<span class="badge badge-belum">Menunggu</span>';
+      return '<span class="badge badge-dipertimbangkan">Menunggu</span>';
+    };
+
+    const starsHtml = (rating) => {
+      const n = Math.max(0, Math.min(5, Math.round(Number(rating) || 0)));
+      return '<span class="ulasan-rating"><span class="stars" aria-hidden="true">' + "★".repeat(n) + "☆".repeat(5 - n) + '</span><span>' + n + '/5</span></span>';
     };
 
     const btn = (action, id, cls, label) =>
       '<button type="button" class="btn-mod ' + cls + '" data-mod-action="' + action + '" data-review-id="' + escHtml(id) + '">' + label + '</button>';
 
     const render = () => {
-      filterBox.innerHTML = FILTERS.map((f) =>
-        '<button type="button" class="btn ' + (f[0] === filter ? "btn-primary" : "btn-secondary") + '" data-filter="' + f[0] + '">' + f[1] + '</button>'
-      ).join("");
-      const rows = S.getReviews().filter(FILTERS.find((f) => f[0] === filter)[2]);
-      list.innerHTML = rows.length ? rows.map((r) =>
-        '<article class="card">' +
-          '<div class="card-row"><strong>' + escHtml(r.display_name) + '</strong>' + badge(r) + '</div>' +
-          (r.kategori === "keluhan" ? "" : '<div class="subtitle">' + Number(r.rating) + ' dari 5 bintang</div>') +
-          '<p>' + escHtml(r.komentar) + '</p>' +
-          (/^data:image\/[a-z+.-]+;base64,[A-Za-z0-9+/=]+$/i.test(r.foto || "")
-            ? '<figure class="review-proof"><img src="' + r.foto + '" alt="Foto kiriman peminjam"><figcaption class="subtitle">Foto kiriman peminjam</figcaption></figure>'
-            : '') +
-          '<label class="subtitle" for="reply-' + escHtml(r.id) + '">Balasan admin</label>' +
-          '<textarea class="review-input reply-input" id="reply-' + escHtml(r.id) + '" maxlength="500">' + escHtml(r.reply || "") + '</textarea>' +
-          '<div class="mod-actions">' +
-            btn("reply", r.id, "approve", r.reply ? "Simpan balasan" : "Kirim balasan") +
-            (r.reply ? btn("unreply", r.id, "hide", "Hapus balasan") : "") +
-            (r.kategori === "keluhan" ? "" : btn("approve", r.id, "approve", "Setujui") + btn("hide", r.id, "hide", "Sembunyikan")) +
-            btn("delete", r.id, "delete", "Hapus") +
+      const allReviews = S.getReviews();
+      const ulasanOnly = allReviews.filter((r) => r.kategori !== "keluhan" && Number(r.rating) > 0);
+      const avgRating = ulasanOnly.length
+        ? (ulasanOnly.reduce((s, r) => s + (Number(r.rating) || 0), 0) / ulasanOnly.length).toFixed(1)
+        : "-";
+      const keluhanOpen = allReviews.filter((r) => r.kategori === "keluhan" && !r.reply).length;
+      const pendingCount = allReviews.filter((r) => r.status === "pending" && r.kategori !== "keluhan").length;
+
+      if (kpiGrid) {
+        const iconChat = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>';
+        const iconStar = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>';
+        const iconAlert = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>';
+        const iconClock = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>';
+        kpiGrid.innerHTML =
+          '<div class="laporan-kpi-card kpi-blue">' +
+            '<div class="laporan-kpi-top"><span class="laporan-kpi-label">Total Ulasan &amp; Keluhan</span><div class="laporan-kpi-icon">' + iconChat + '</div></div>' +
+            '<div class="laporan-kpi-num">' + allReviews.length + '</div>' +
+            '<span class="laporan-kpi-sub">Semua pesan masuk</span>' +
           '</div>' +
-        '</article>'
-      ).join("") : '<div class="card"><p class="subtitle">Tidak ada ulasan atau keluhan di kategori ini.</p></div>';
+          '<div class="laporan-kpi-card kpi-green">' +
+            '<div class="laporan-kpi-top"><span class="laporan-kpi-label">Rata-rata Rating</span><div class="laporan-kpi-icon">' + iconStar + '</div></div>' +
+            '<div class="laporan-kpi-num">' + (avgRating === "-" ? "-" : avgRating + "/5") + '</div>' +
+            '<span class="laporan-kpi-sub">Dari ' + ulasanOnly.length + ' ulasan</span>' +
+          '</div>' +
+          '<div class="laporan-kpi-card kpi-amber">' +
+            '<div class="laporan-kpi-top"><span class="laporan-kpi-label">Menunggu Moderasi</span><div class="laporan-kpi-icon">' + iconClock + '</div></div>' +
+            '<div class="laporan-kpi-num">' + pendingCount + '</div>' +
+            '<span class="laporan-kpi-sub">Ulasan perlu ditinjau</span>' +
+          '</div>' +
+          '<div class="laporan-kpi-card" style="border-top-color:#EF4444;">' +
+            '<div class="laporan-kpi-top"><span class="laporan-kpi-label">Keluhan Belum Dibalas</span><div class="laporan-kpi-icon" style="background:#FEF2F2;color:#B91C1C;">' + iconAlert + '</div></div>' +
+            '<div class="laporan-kpi-num">' + keluhanOpen + '</div>' +
+            '<span class="laporan-kpi-sub">Perlu tindak lanjut segera</span>' +
+          '</div>';
+      }
+
+      if (filterSelect) filterSelect.value = filter;
+      filterBox.innerHTML = FILTERS.map((f) =>
+        '<button type="button" class="ulasan-tab-btn' + (f[0] === filter ? " active" : "") + '" data-filter="' + f[0] + '">' + f[1] + '</button>'
+      ).join("");
+
+      const q = searchInput ? searchInput.value.trim().toLowerCase() : "";
+      const activePred = FILTERS.find((f) => f[0] === filter)[2];
+      const rows = allReviews.filter((r) => {
+        if (!activePred(r)) return false;
+        if (!q) return true;
+        return String(r.display_name || "").toLowerCase().includes(q) || String(r.komentar || "").toLowerCase().includes(q);
+      });
+
+      if (countPill) countPill.textContent = "Menampilkan " + rows.length + " dari " + allReviews.length + " pesan";
+
+      list.innerHTML = rows.length ? rows.map((r) => {
+        const tone = getCardTone(r);
+        const catBadge = r.kategori === "keluhan"
+          ? '<span class="badge badge-belum">Keluhan</span>'
+          : '<span class="badge badge-contoh">Ulasan</span>';
+        const dateStr = r.created_at ? S.formatTanggal(r.created_at) : (r.is_example ? "Contoh ulasan" : "Tanggal tidak tercatat");
+        return (
+          '<article class="ulasan-card accent-' + tone + '">' +
+            '<div class="ulasan-card-head">' +
+              '<div class="biz-cell">' +
+                '<div class="biz-avatar avatar-' + tone + '" aria-hidden="true">' + escHtml(getInitials(r.display_name)) + '</div>' +
+                '<div class="biz-info">' +
+                  '<span class="biz-name">' + escHtml(r.display_name) + '</span>' +
+                  '<span class="biz-meta">' + escHtml(dateStr) + '</span>' +
+                '</div>' +
+              '</div>' +
+              '<div class="ulasan-badges">' +
+                (r.kategori === "keluhan" ? "" : starsHtml(r.rating)) +
+                catBadge +
+                badge(r) +
+              '</div>' +
+            '</div>' +
+            '<p class="ulasan-message">' + escHtml(r.komentar) + '</p>' +
+            (/^data:image\/[a-z+.-]+;base64,[A-Za-z0-9+/=]+$/i.test(r.foto || "")
+              ? '<figure class="review-proof"><img src="' + r.foto + '" alt="Foto kiriman peminjam"><figcaption class="subtitle">Foto kiriman peminjam</figcaption></figure>'
+              : '') +
+            (r.reply
+              ? '<div class="ulasan-reply-box"><span class="ulasan-reply-label">Balasan Admin Tersimpan</span><p class="ulasan-reply-text">' + escHtml(r.reply) + '</p></div>'
+              : '') +
+            '<div class="ulasan-editor">' +
+              '<label class="ulasan-editor-label" for="reply-' + escHtml(r.id) + '">' + (r.reply ? "Perbarui balasan admin" : "Tulis balasan admin") + '</label>' +
+              '<textarea class="review-input reply-input" id="reply-' + escHtml(r.id) + '" maxlength="500" placeholder="Tulis tanggapan yang jelas dan sopan...">' + escHtml(r.reply || "") + '</textarea>' +
+              '<div class="ulasan-actions">' +
+                btn("reply", r.id, "primary", r.reply ? "Simpan Balasan" : "Kirim Balasan") +
+                (r.reply ? btn("unreply", r.id, "hide", "Hapus Balasan") : "") +
+                (r.kategori === "keluhan" ? "" : btn("approve", r.id, "approve", "Setujui") + btn("hide", r.id, "hide", "Sembunyikan")) +
+                btn("delete", r.id, "delete", "Hapus") +
+              '</div>' +
+            '</div>' +
+          '</article>'
+        );
+      }).join("") : '<div class="daftar-empty-card">Tidak ada ulasan atau keluhan di kategori ini.</div>';
     };
 
     filterBox.addEventListener("click", (e) => {
       const b = e.target.closest("[data-filter]");
       if (b) { filter = b.getAttribute("data-filter"); render(); }
     });
+    if (filterSelect) {
+      filterSelect.addEventListener("change", () => { filter = filterSelect.value; render(); });
+    }
+    if (searchInput) {
+      searchInput.addEventListener("input", render);
+    }
     list.addEventListener("click", (e) => {
       const b = e.target.closest("[data-mod-action]");
       if (!b) return;
@@ -512,44 +675,153 @@
 
     const render = () => {
       const bills = S.getBills();
-      $("simDateLabel").textContent = "Tanggal aktif: " + S.getTodayIso();
+      const allApps = S.getApplications();
+      const todayIso = S.getTodayIso();
+      $("simDateLabel").textContent = "Tanggal aktif: " + todayIso;
       $("analisNotifs").innerHTML = S.getNotifications(user).map((n) => '<div class="alert alert-error">' + escHtml(n.text) + "</div>").join("");
 
+      const searchEl = $("paySearchInput");
+      const statusEl = $("payFilterStatus");
+      const q = searchEl ? searchEl.value.trim().toLowerCase() : "";
+      const f = statusEl ? statusEl.value : "";
+      const matchQ = (name) => q === "" || String(name || "").toLowerCase().includes(q);
+
+      const allReady = allApps.filter((a) => a.status_verifikasi === "ACC / Layak Lanjut" && !bills.some((b) => b.application_id === a.id));
+      const allPending = [];
+      bills.forEach((b) => b.installments.forEach((i) => { if (i.status === "Menunggu Konfirmasi") allPending.push([b, i]); }));
+
+      const totalDicairkan = bills.reduce((s, b) => s + (Number(b.jumlah) || 0), 0);
+      const totalLunas = bills.reduce((s, b) =>
+        s + b.installments.filter((i) => i.status === "Lunas").reduce((x, i) => x + (Number(i.nominal) || 0), 0), 0);
+
+      const kpiEl = $("payKpiGrid");
+      if (kpiEl) {
+        const iconClock = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>';
+        const iconCheck = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>';
+        const iconCash = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"></rect><circle cx="12" cy="12" r="2"></circle><path d="M6 12h.01M18 12h.01"></path></svg>';
+        const iconIn = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>';
+        kpiEl.innerHTML =
+          '<div class="laporan-kpi-card kpi-amber">' +
+            '<div class="laporan-kpi-top"><span class="laporan-kpi-label">Menunggu Pencairan</span><div class="laporan-kpi-icon">' + iconClock + '</div></div>' +
+            '<div class="laporan-kpi-num">' + allReady.length + '</div>' +
+            '<span class="laporan-kpi-sub">Pengajuan ACC siap cair</span>' +
+          '</div>' +
+          '<div class="laporan-kpi-card kpi-blue">' +
+            '<div class="laporan-kpi-top"><span class="laporan-kpi-label">Menunggu Konfirmasi</span><div class="laporan-kpi-icon">' + iconCheck + '</div></div>' +
+            '<div class="laporan-kpi-num">' + allPending.length + '</div>' +
+            '<span class="laporan-kpi-sub">Bukti angsuran perlu dicek</span>' +
+          '</div>' +
+          '<div class="laporan-kpi-card kpi-navy">' +
+            '<div class="laporan-kpi-top"><span class="laporan-kpi-label">Total Dana Dicairkan</span><div class="laporan-kpi-icon">' + iconCash + '</div></div>' +
+            '<div class="laporan-kpi-num">' + rp(totalDicairkan) + '</div>' +
+            '<span class="laporan-kpi-sub">' + bills.length + ' pinjaman aktif/lunas</span>' +
+          '</div>' +
+          '<div class="laporan-kpi-card kpi-green">' +
+            '<div class="laporan-kpi-top"><span class="laporan-kpi-label">Angsuran Lunas</span><div class="laporan-kpi-icon">' + iconIn + '</div></div>' +
+            '<div class="laporan-kpi-num">' + rp(totalLunas) + '</div>' +
+            '<span class="laporan-kpi-sub">Total pembayaran terverifikasi</span>' +
+          '</div>';
+      }
+
+      const readyRows = allReady.filter((a) => matchQ(a.nama_usaha));
+      const pendingRows = allPending.filter(([b]) => matchQ(b.nama_usaha));
+      const billRows = bills.filter((b) => matchQ(b.nama_usaha));
+
+      if ($("sectionReady")) $("sectionReady").classList.toggle("hidden", f !== "" && f !== "siap");
+      if ($("sectionPending")) $("sectionPending").classList.toggle("hidden", f !== "" && f !== "konfirmasi");
+      if ($("sectionBills")) $("sectionBills").classList.toggle("hidden", f !== "" && f !== "dicairkan");
+
+      if ($("readyCount")) $("readyCount").textContent = readyRows.length + " pengajuan";
+      if ($("pendingCount")) $("pendingCount").textContent = pendingRows.length + " antrean";
+      if ($("billsCount")) $("billsCount").textContent = billRows.length + " pinjaman";
+
+      const moneyCell = (label, value) =>
+        '<div class="pay-money"><span class="pay-money-label">' + label + '</span><span>' + escHtml(value) + '</span></div>';
+
       // Hanya pinjaman yang sudah di-ACC dan belum dicairkan yang muncul untuk diatur tanggalnya
-      $("readyList").innerHTML = S.getApplications()
-        .filter((a) => a.status_verifikasi === "ACC / Layak Lanjut" && !bills.some((b) => b.application_id === a.id))
-        .map((a) =>
-          '<div class="mobile-app-card"><strong>' + escHtml(a.nama_usaha) + "</strong>" +
-          row("Jumlah pinjaman", rp(a.jumlah)) + row("Tenor", a.tenor + " bulan") +
-          row("Perkiraan cicilan baru", rp(a.cicilan_baru)) + row("Alasan Admin", a.alasan_analis || "-") +
-          '<a class="link-detail" href="detail.html?id=' + encodeURIComponent(a.id) + '">Lihat detail &rarr;</a>' +
+      $("readyList").innerHTML = readyRows.map((a) =>
+        '<article class="pay-row-card accent-dipertimbangkan">' +
+          '<div class="pay-row-main pay-grid-ready">' +
+            '<div class="biz-info">' +
+              '<span class="biz-name">' + escHtml(a.nama_usaha) + '</span>' +
+              '<span class="biz-meta">Tenor ' + a.tenor + ' bulan &bull; ' + escHtml(a.alasan_analis || "ACC oleh analis") + '</span>' +
+            '</div>' +
+            moneyCell("Pinjaman", rp(a.jumlah)) +
+            moneyCell("Cicilan Baru", rp(a.cicilan_baru)) +
+            '<div class="pay-center"><span class="badge badge-dipertimbangkan">Siap Dicairkan</span></div>' +
+            '<div class="pay-center"><a class="btn-detail" href="detail.html?id=' + encodeURIComponent(a.id) + '">Lihat Detail</a></div>' +
+          '</div>' +
           (a.klasifikasi === "Layak"
-            ? '<div class="form-group"><label>Jatuh tempo pertama <input type="date" class="input-due"></label></div>' +
-              '<div class="form-group"><label>Bukti transfer (screenshot) <input type="file" accept="image/*" class="input-proof" style="max-width:100%;"></label></div>' +
-              '<button class="btn btn-primary" data-cair="' + escHtml(a.id) + '">Tetapkan tanggal &amp; cairkan</button>'
-            : '<p class="subtitle">Hanya klasifikasi Layak yang bisa dicairkan.</p>') +
-          "</div>"
-        ).join("") || '<p class="subtitle">Belum ada pinjaman yang di-ACC dan menunggu tanggal.</p>';
+            ? '<div class="pay-cair-controls">' +
+                '<label class="pay-field">Jatuh tempo pertama<input type="date" class="input-due"></label>' +
+                '<label class="pay-field">Bukti transfer (screenshot)<input type="file" accept="image/*" class="input-proof"></label>' +
+                '<button type="button" class="btn-pay btn-pay-primary" data-cair="' + escHtml(a.id) + '">Tetapkan Tanggal &amp; Cairkan</button>' +
+              '</div>'
+            : '<p class="subtitle" style="margin-top:10px;">Hanya klasifikasi Layak yang bisa dicairkan.</p>') +
+        '</article>'
+      ).join("") || '<div class="daftar-empty-card">Belum ada pinjaman yang di-ACC dan menunggu pencairan.</div>';
 
-      const pending = [];
-      bills.forEach((b) => b.installments.forEach((i) => { if (i.status === "Menunggu Konfirmasi") pending.push([b, i]); }));
-      $("pendingPayList").innerHTML = pending.map(([b, i]) => {
+      $("pendingPayList").innerHTML = pendingRows.map(([b, i]) => {
         const d = ' data-bill="' + escHtml(b.id) + '" data-bulan="' + i.bulan_ke + '"';
-        return '<div class="mobile-app-card">' + row(escHtml(b.nama_usaha) + " • bulan " + i.bulan_ke, rp(i.nominal)) +
-          row("Metode / tanggal", i.bank + " • " + i.paid_at) +
-          (S.proofHtml(i.bukti, "Lihat bukti bayar") || '<p class="subtitle">Tidak ada bukti.</p>') +
-          '<button class="btn btn-primary" data-ok="1"' + d + '>Konfirmasi</button><button class="btn btn-secondary" data-ok="0"' + d + ">Tolak</button></div>";
-      }).join("") || '<p class="subtitle">Tidak ada antrean.</p>';
+        return (
+          '<article class="pay-row-card accent-dipertimbangkan">' +
+            '<div class="pay-row-main pay-grid-pending">' +
+              '<div class="biz-info">' +
+                '<span class="biz-name">' + escHtml(b.nama_usaha) + '</span>' +
+                '<span class="biz-meta">Bulan ke-' + i.bulan_ke + ' &bull; ' + escHtml(i.bank) + ' &bull; ' + escHtml(i.paid_at) + '</span>' +
+              '</div>' +
+              moneyCell("Nominal", rp(i.nominal)) +
+              '<div class="pay-center"><span class="badge badge-dipertimbangkan">Menunggu Konfirmasi</span></div>' +
+              '<div class="pay-proof-links">' + (S.proofHtml(i.bukti, "Lihat Bukti") || '<span class="biz-meta">Tidak ada bukti</span>') + '</div>' +
+              '<div class="pay-actions-inline">' +
+                '<button type="button" class="btn-pay btn-pay-primary" data-ok="1"' + d + '>Konfirmasi</button>' +
+                '<button type="button" class="btn-pay btn-pay-reject" data-ok="0"' + d + '>Tolak</button>' +
+              '</div>' +
+            '</div>' +
+          '</article>'
+        );
+      }).join("") || '<div class="daftar-empty-card">Tidak ada antrean konfirmasi pembayaran.</div>';
 
-      $("allBillsList").innerHTML = bills.map((b) => {
+      $("allBillsList").innerHTML = billRows.map((b) => {
+        const lunasCount = b.installments.filter((i) => i.status === "Lunas").length;
         const next = b.installments.find((i) => i.status !== "Lunas");
-        return '<div class="mobile-app-card"><strong>' + escHtml(b.nama_usaha) + "</strong>" +
-          row("Lunas", b.installments.filter((i) => i.status === "Lunas").length + " dari " + b.tenor) +
-          row("Jatuh tempo berikutnya", next ? next.jatuh_tempo + " • " + rp(next.nominal) : "Selesai") +
-          S.proofHtml(b.bukti_cair, "Bukti transfer pencairan") +
-          b.installments.filter((i) => i.status === "Lunas").map((i) => S.proofHtml(i.bukti, "Bukti bayar bulan " + i.bulan_ke)).join("") + "</div>";
-      }).join("") || '<p class="subtitle">Belum ada pinjaman dicairkan.</p>';
+        const isAllLunas = !next;
+        const isLate = next && next.jatuh_tempo < todayIso;
+        const accent = isLate ? "accent-belum" : isAllLunas ? "accent-layak" : "accent-layak";
+        const badgeHtml = isAllLunas
+          ? '<span class="badge badge-contoh">Lunas</span>'
+          : isLate
+            ? '<span class="badge badge-belum">Terlambat</span>'
+            : '<span class="badge badge-layak">Berjalan</span>';
+        const pct = b.tenor ? Math.round((lunasCount / b.tenor) * 100) : 0;
+        const buktiLinks = [
+          S.proofHtml(b.bukti_cair, "Bukti pencairan"),
+          ...b.installments.filter((i) => i.status === "Lunas").map((i) => S.proofHtml(i.bukti, "Bukti bln " + i.bulan_ke)),
+        ].filter(Boolean).join("");
+        return (
+          '<article class="pay-row-card ' + accent + '">' +
+            '<div class="pay-row-main pay-grid-bills">' +
+              '<div class="biz-info">' +
+                '<span class="biz-name">' + escHtml(b.nama_usaha) + '</span>' +
+                '<span class="biz-meta">' + (next ? 'Jatuh tempo: ' + escHtml(next.jatuh_tempo) : 'Seluruh cicilan selesai') + '</span>' +
+              '</div>' +
+              moneyCell("Nominal Berikutnya", next ? rp(next.nominal) : "Selesai") +
+              '<div class="pay-center">' +
+                '<span class="pay-progress-text">' + lunasCount + ' / ' + b.tenor + ' bln</span>' +
+                '<div class="score-track" style="max-width:96px;" aria-hidden="true"><div class="score-fill fill-' + (isLate ? "belum" : "layak") + '" style="width:' + pct + '%;"></div></div>' +
+              '</div>' +
+              '<div class="pay-center">' + badgeHtml + '</div>' +
+              '<div class="pay-proof-links">' + (buktiLinks || '<span class="biz-meta">-</span>') + '</div>' +
+            '</div>' +
+          '</article>'
+        );
+      }).join("") || '<div class="daftar-empty-card">Belum ada pinjaman dicairkan.</div>';
     };
+
+    const paySearchEl = $("paySearchInput");
+    const payStatusEl = $("payFilterStatus");
+    if (paySearchEl) paySearchEl.addEventListener("input", render);
+    if (payStatusEl) payStatusEl.addEventListener("change", render);
 
     document.querySelector("main").addEventListener("click", async (e) => {
       const t = e.target;

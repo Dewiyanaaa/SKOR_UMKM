@@ -6,6 +6,102 @@
   await S.ensureSeeded();
   if (!S.requireRole("analis", "../../index.html")) return;
 
+  /* --- Render Ringkasan Beranda Analis (KPI, Distribusi, Pengajuan Terbaru) --- */
+  const esc = (v) => String(v ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  const getInitials = (name) => {
+    const w = String(name || "").trim().split(/\s+/).filter(Boolean);
+    if (!w.length) return "UK";
+    return w.length === 1 ? w[0].slice(0, 2).toUpperCase() : (w[0][0] + w[1][0]).toUpperCase();
+  };
+  const getTone = (a) => {
+    const st = a.status_verifikasi || "";
+    if (st === "Tolak / Belum Pantas" || a.klasifikasi === "Belum Layak") return "belum";
+    if (a.klasifikasi === "Layak" || st === "ACC / Layak Lanjut") return "layak";
+    return "dipertimbangkan";
+  };
+
+  const todayEl = document.getElementById("analisTodayDate");
+  if (todayEl) {
+    todayEl.textContent = new Date().toLocaleDateString("id-ID", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+  }
+
+  const apps = S.getApplications();
+  const totalApps = apps.length;
+  const layakCount = apps.filter((a) => a.klasifikasi === "Layak").length;
+  const tinjauCount = apps.filter((a) => (a.status_verifikasi || "Menunggu Konfirmasi") === "Menunggu Konfirmasi").length;
+  const belumCount = apps.filter((a) => a.klasifikasi === "Belum Layak").length;
+  const dipCount = apps.filter((a) => a.klasifikasi === "Dipertimbangkan").length;
+
+  const kpiGrid = document.getElementById("berandaKpiGrid");
+  if (kpiGrid) {
+    const iconDoc = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>';
+    const iconOk = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>';
+    const iconWait = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>';
+    const iconNo = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>';
+    kpiGrid.innerHTML =
+      '<div class="laporan-kpi-card kpi-navy">' +
+        '<div class="laporan-kpi-top"><span class="laporan-kpi-label">Total Pengajuan</span><div class="laporan-kpi-icon">' + iconDoc + '</div></div>' +
+        '<div class="laporan-kpi-num">' + totalApps + '</div>' +
+        '<span class="laporan-kpi-sub">Seluruh pengajuan masuk</span>' +
+      '</div>' +
+      '<div class="laporan-kpi-card kpi-green">' +
+        '<div class="laporan-kpi-top"><span class="laporan-kpi-label">Layak / ACC</span><div class="laporan-kpi-icon">' + iconOk + '</div></div>' +
+        '<div class="laporan-kpi-num">' + layakCount + '</div>' +
+        '<span class="laporan-kpi-sub">Memenuhi kriteria skor</span>' +
+      '</div>' +
+      '<div class="laporan-kpi-card kpi-amber">' +
+        '<div class="laporan-kpi-top"><span class="laporan-kpi-label">Menunggu Review</span><div class="laporan-kpi-icon">' + iconWait + '</div></div>' +
+        '<div class="laporan-kpi-num">' + tinjauCount + '</div>' +
+        '<span class="laporan-kpi-sub">Perlu konfirmasi analis</span>' +
+      '</div>' +
+      '<div class="laporan-kpi-card" style="border-top-color:#EF4444;">' +
+        '<div class="laporan-kpi-top"><span class="laporan-kpi-label">Belum Layak</span><div class="laporan-kpi-icon" style="background:#FEF2F2;color:#B91C1C;">' + iconNo + '</div></div>' +
+        '<div class="laporan-kpi-num">' + belumCount + '</div>' +
+        '<span class="laporan-kpi-sub">Berisiko atau perlu perbaikan</span>' +
+      '</div>';
+  }
+
+  const distEl = document.getElementById("berandaDistList");
+  if (distEl) {
+    const pct = (n) => totalApps ? Math.round((n / totalApps) * 100) : 0;
+    const distRow = (label, n, cls) =>
+      '<div class="beranda-dist-row">' +
+        '<div class="beranda-dist-label"><span>' + label + '</span><strong>' + n + ' (' + pct(n) + '%)</strong></div>' +
+        '<div class="dist-bar-track"><div class="dist-bar-fill ' + cls + '" style="width:' + pct(n) + '%;"></div></div>' +
+      '</div>';
+    distEl.innerHTML =
+      distRow("Layak", layakCount, "green") +
+      distRow("Dipertimbangkan", dipCount, "amber") +
+      distRow("Belum Layak", belumCount, "red");
+  }
+
+  const recentEl = document.getElementById("berandaRecentList");
+  if (recentEl) {
+    const recent = apps.slice(0, 4);
+    recentEl.innerHTML = recent.length ? recent.map((a) => {
+      const tone = getTone(a);
+      const skorNum = Math.max(0, Math.min(100, Number(a.skor_total) || 0));
+      const scoreTone = a.klasifikasi === "Layak" ? "layak" : a.klasifikasi === "Dipertimbangkan" ? "dipertimbangkan" : "belum";
+      const meta = [a.nama_pemohon, a.jenis].filter(Boolean).join(" • ");
+      return (
+        '<a href="detail.html?id=' + encodeURIComponent(a.id) + '" class="beranda-recent-card accent-' + tone + '">' +
+          '<div class="biz-cell">' +
+            '<div class="biz-avatar avatar-' + tone + '" aria-hidden="true">' + esc(getInitials(a.nama_usaha)) + '</div>' +
+            '<div class="biz-info">' +
+              '<span class="biz-name">' + esc(a.nama_usaha) + '</span>' +
+              (meta ? '<span class="biz-meta">' + esc(meta) + '</span>' : '') +
+            '</div>' +
+          '</div>' +
+          '<div class="score-cell">' +
+            '<span class="score-value score-' + scoreTone + '">' + skorNum + '<span class="score-max">/100</span></span>' +
+            '<div class="score-track" style="max-width:96px;" aria-hidden="true"><div class="score-fill fill-' + scoreTone + '" style="width:' + skorNum + '%;"></div></div>' +
+          '</div>' +
+          '<span class="badge ' + S.badgeClass(a.klasifikasi) + '">' + esc(a.klasifikasi) + '</span>' +
+        '</a>'
+      );
+    }).join("") : '<div class="daftar-empty-card">Belum ada pengajuan yang masuk.</div>';
+  }
+
   const form = document.getElementById("berandaForm");
   const alertBox = document.getElementById("berandaAlert");
   let data = B.ambil();

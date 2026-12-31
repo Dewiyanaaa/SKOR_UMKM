@@ -958,3 +958,211 @@ h2 {
 @media (min-width: 900px) {
   .pengajuan-split { display: grid; grid-template-columns: 340px minmax(0, 1fr); align-items: start; gap: 20px; }
 }
+
+/* === Redesign Modern Halaman Profil Usaha (Floating Form Cards) === */
+.usaha-page {
+  max-width: 880px;
+  margin: 0 auto;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.usaha-page-head {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.usaha-title {
+  margin: 0;
+  font-size: clamp(1.5rem, 2.8vw, 1.75rem);
+  font-weight: 800;
+  color: #0F172A;
+  letter-spacing: -0.02em;
+}
+
+.usaha-info-banner {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #EFF6FF;
+  border: 1px solid #BFDBFE;
+  border-left: 4px solid #1E3A8A;
+  border-radius: 10px;
+  padding: 12px 16px;
+  color: #1E3A8A;
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.usaha-info-banner svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.usaha-page .usaha-cards-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.usaha-card {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 16px;
+  padding: 28px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+  margin-bottom: 24px;
+}
+
+.usaha-card-title {
+  margin: 0 0 20px 0;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #F1F5F9;
+  font-size: 16px;
+  font-weight: 700;
+  color: #0F172A;
+}
+
+.usaha-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.usaha-col-full {
+  grid-column: 1 / -1;
+}
+
+.usaha-page .form-group {
+  margin: 0;
+}
+
+.usaha-page .form-group label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: #334155;
+  margin-bottom: 6px;
+}
+
+.usaha-page input[type="text"],
+.usaha-page input[type="number"],
+.usaha-page input[type="email"],
+.usaha-page select {
+  width: 100%;
+  height: 46px;
+  min-height: 46px;
+  padding: 0 14px;
+  border: 1px solid #CBD5E1;
+  border-radius: 10px;
+  background-color: #F8FAFC;
+  color: #0F172A;
+  font-family: inherit;
+  font-size: 0.95rem;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.usaha-page select {
+  padding-right: 40px;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748B' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  background-size: 16px 16px;
+}
+
+.usaha-page textarea {
+  width: 100%;
+  min-height: 100px;
+  padding: 12px 14px;
+  border: 1px solid #CBD5E1;
+  border-radius: 10px;
+  background-color: #F8FAFC;
+  color: #0F172A;
+  font-family: inherit;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  resize: vertical;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.usaha-page input:focus,
+.usaha-page select:focus,
+.usaha-page textarea:focus {
+  outline: none;
+  background-color: #FFFFFF;
+  border-color: #1E3A8A;
+  box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.12);
+}
+
+.usaha-page .hint {
+  margin-top: 6px;
+  font-size: 12.5px;
+  color: #64748B;
+  line-height: 1.45;
+}
+
+.usaha-action-bar {
+  margin-top: 4px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.usaha-btn {
+  width: auto;
+  height: 46px;
+  min-height: 46px;
+  padding: 0 24px;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.usaha-btn-primary {
+  background: #1E3A8A;
+  color: #FFFFFF;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .usaha-btn-primary:hover {
+    background: #172554;
+    transform: translateY(-1px);
+    box-shadow: 0 8px 16px rgba(30, 58, 138, 0.18);
+  }
+}
+
+.usaha-page .alert {
+  border-radius: 10px;
+  border-left-width: 4px;
+  padding: 12px 16px;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 767px) {
+  .usaha-card {
+    padding: 20px 18px;
+    margin-bottom: 18px;
+  }
+  .usaha-grid-2 {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .usaha-action-bar {
+    flex-direction: column-reverse;
+  }
+  .usaha-btn {
+    width: 100%;
+  }
+}

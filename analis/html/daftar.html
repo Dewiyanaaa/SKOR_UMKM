@@ -14,41 +14,49 @@
   <main class="container">
     <div id="deniedNotice" class="alert alert-error hidden" role="alert"></div>
 
-    <div>
-      <h1>Daftar Pengajuan</h1>
-      <p class="subtitle">Cari nama usaha, filter klasifikasi, dan buka rincian pengajuan.</p>
+    <div class="daftar-page-head">
+      <div>
+        <h1>Daftar Pengajuan</h1>
+        <p class="subtitle">Cari nama usaha, filter klasifikasi atau status, lalu buka rincian pengajuan.</p>
+      </div>
+      <span id="resultCount" class="daftar-count-pill tabular-nums">Memuat data...</span>
     </div>
 
-    <div class="card no-print">
-      <div class="toolbar">
-        <input type="text" id="searchInput" class="filter-input" placeholder="Cari nama usaha...">
+    <section class="daftar-filter-card no-print" aria-label="Pencarian dan filter pengajuan">
+      <div class="daftar-toolbar">
+        <div class="search-field">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="text" id="searchInput" class="filter-input" placeholder="Cari nama usaha atau pemohon..." aria-label="Cari nama usaha">
+        </div>
         <select id="filterKlasifikasi" class="filter-select" aria-label="Filter Klasifikasi">
           <option value="">Semua Klasifikasi</option>
           <option value="Layak">Layak</option>
           <option value="Dipertimbangkan">Dipertimbangkan</option>
           <option value="Belum Layak">Belum Layak</option>
         </select>
+        <select id="filterStatus" class="filter-select" aria-label="Filter Status">
+          <option value="">Semua Status</option>
+          <option value="Menunggu Konfirmasi">Menunggu Konfirmasi</option>
+          <option value="ACC / Layak Lanjut">ACC / Layak Lanjut</option>
+          <option value="Perlu Perbaikan">Perlu Perbaikan</option>
+          <option value="Tolak / Belum Pantas">Tolak / Belum Pantas</option>
+        </select>
       </div>
-      <p id="resultCount" class="subtitle tabular-nums"></p>
-    </div>
+    </section>
 
-    <div class="card">
-      <div class="table-wrap desktop-table">
-        <table>
-          <thead>
-            <tr>
-              <th>Nama Usaha</th>
-              <th>Skor</th>
-              <th>Klasifikasi</th>
-              <th>Status</th>
-              <th>Aksi</th>
-            </tr>
-          </thead>
-          <tbody id="tableBody"></tbody>
-        </table>
+    <section class="floating-list-wrap" aria-label="Daftar pengajuan">
+      <div class="floating-list-head" aria-hidden="true">
+        <span class="col-left">Usaha &amp; Pemohon</span>
+        <span class="col-center">Skor Kelayakan</span>
+        <span class="col-center">Klasifikasi</span>
+        <span class="col-center">Status</span>
+        <span class="col-center">Aksi</span>
       </div>
-      <div id="mobileCards" class="mobile-card-list"></div>
-    </div>
+      <div id="floatingList" class="floating-list"></div>
+    </section>
   </main>
 
 

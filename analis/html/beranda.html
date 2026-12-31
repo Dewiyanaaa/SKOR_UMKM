@@ -12,21 +12,97 @@
   <div id="skorHeaderMount"></div>
 
   <main class="container">
-    <div>
-      <h1>Tampilan Beranda</h1>
-      <p class="subtitle">Pilih bagian, buka butir yang mau diubah, lalu tekan Simpan.</p>
-    </div>
-
-    <form id="berandaForm" class="detail-stack" novalidate></form>
-
-    <div class="card beranda-actions">
-      <div id="berandaAlert" class="alert hidden" role="status"></div>
-      <div class="btn-row">
-        <button type="submit" form="berandaForm" class="btn btn-primary">Simpan perubahan</button>
-        <a href="../../index.html" target="_blank" rel="noopener" class="btn btn-secondary">Lihat beranda</a>
-        <button type="button" id="btnResetBeranda" class="btn btn-danger-outline">Kembalikan ke awal</button>
+    <div class="daftar-page-head">
+      <div>
+        <h1>Beranda Analis</h1>
+        <p class="subtitle">Ringkasan kelayakan kredit UMKM, pintasan cepat, dan pengaturan tampilan halaman utama.</p>
+        <span id="analisTodayDate" class="beranda-date-meta"></span>
+      </div>
+      <div class="laporan-export-group">
+        <a href="daftar.html" class="btn-export btn-export-primary" style="text-decoration:none;">Lihat Semua Pengajuan</a>
+        <a href="laporan.html" class="btn-export btn-export-secondary" style="text-decoration:none;">Buka Laporan</a>
       </div>
     </div>
+
+    <section id="berandaKpiGrid" class="laporan-kpi-grid beranda-kpi-grid" aria-label="Ringkasan metrik analis"></section>
+
+    <section class="beranda-overview-grid" aria-label="Statistik dan pengajuan terbaru">
+      <div class="beranda-stat-card">
+        <div class="beranda-card-head">
+          <h2>Distribusi Klasifikasi</h2>
+          <span class="subtitle">Skor kelayakan</span>
+        </div>
+        <div id="berandaDistList" class="dist-list"></div>
+      </div>
+
+      <div class="beranda-recent-wrap">
+        <div class="beranda-card-head">
+          <h2>Pengajuan Terbaru</h2>
+          <a href="daftar.html" class="beranda-see-all">Lihat Semua &rarr;</a>
+        </div>
+        <div id="berandaRecentList" class="floating-list"></div>
+      </div>
+    </section>
+
+    <section class="beranda-quick-section" aria-label="Pintasan aksi cepat">
+      <h2 class="beranda-section-title">Pintasan Aksi Cepat</h2>
+      <div class="quick-actions-grid">
+        <a href="daftar.html" class="quick-action-card">
+          <div class="quick-action-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="8" y1="13" x2="16" y2="13"></line><line x1="8" y1="17" x2="16" y2="17"></line></svg>
+          </div>
+          <div>
+            <strong>Daftar Pengajuan</strong>
+            <span>Tinjau skor &amp; verifikasi</span>
+          </div>
+        </a>
+        <a href="laporan.html" class="quick-action-card">
+          <div class="quick-action-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+          </div>
+          <div>
+            <strong>Laporan Keuangan</strong>
+            <span>Rekap, cetak &amp; ekspor</span>
+          </div>
+        </a>
+        <a href="pembayaran.html" class="quick-action-card">
+          <div class="quick-action-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg>
+          </div>
+          <div>
+            <strong>Pencairan &amp; Pembayaran</strong>
+            <span>Kelola jatuh tempo &amp; bukti</span>
+          </div>
+        </a>
+        <a href="ulasan.html" class="quick-action-card">
+          <div class="quick-action-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+          </div>
+          <div>
+            <strong>Ulasan &amp; Keluhan</strong>
+            <span>Balas &amp; moderasi pesan</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section class="beranda-cms-section" aria-label="Pengaturan tampilan beranda publik">
+      <div class="beranda-cms-head">
+        <h2>Pengaturan Tampilan Beranda</h2>
+        <p class="subtitle">Pilih bagian, buka butir yang ingin diubah, lalu tekan Simpan perubahan.</p>
+      </div>
+
+      <form id="berandaForm" class="detail-stack" novalidate></form>
+
+      <div class="beranda-actions-bar">
+        <div id="berandaAlert" class="alert hidden" role="status"></div>
+        <div class="beranda-actions-row">
+          <button type="submit" form="berandaForm" class="btn-export btn-export-primary">Simpan Perubahan</button>
+          <a href="../../index.html" target="_blank" rel="noopener" class="btn-export btn-export-secondary" style="text-decoration:none;">Lihat Beranda</a>
+          <button type="button" id="btnResetBeranda" class="btn-export btn-pay-reject">Kembalikan ke Awal</button>
+        </div>
+      </div>
+    </section>
   </main>
 
   <script src="../../shared/js/scoring.js"></script>

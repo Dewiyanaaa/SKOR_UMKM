@@ -12,64 +12,73 @@
   <div class="app-shell">
     <div id="skorHeaderMount"></div>
 
-    <main class="main-content easy-read">
-      <div>
-        <h1>Profil usaha</h1>
-        <p class="subtitle">Data tambahan tidak memengaruhi nilai usaha Anda.</p>
+    <main class="main-content usaha-page">
+      <div class="usaha-page-head">
+        <h1 class="usaha-title">Profil usaha</h1>
+        <p class="usaha-info-banner" role="note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="16" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+          </svg>
+          <span>Data tambahan tidak memengaruhi nilai usaha Anda.</span>
+        </p>
       </div>
 
       <div id="usahaAlert" class="alert hidden" role="alert"></div>
 
       <!-- Ringkasan setelah disimpan -->
       <section id="usahaSummaryView" class="usaha-cards-stack hidden">
-        <div class="card">
-          <div class="section-title">Tentang usaha</div>
+        <div class="usaha-card">
+          <h2 class="usaha-card-title">Tentang usaha</h2>
           <div id="sumTentang" class="summary-grid"></div>
         </div>
-        <div class="card">
-          <div class="section-title">Lokasi usaha</div>
+        <div class="usaha-card">
+          <h2 class="usaha-card-title">Lokasi usaha</h2>
           <div id="sumLokasi" class="summary-grid"></div>
         </div>
-        <div class="card">
-          <div class="section-title">Cara berjualan</div>
+        <div class="usaha-card">
+          <h2 class="usaha-card-title">Cara berjualan</h2>
           <div id="sumCara" class="summary-grid"></div>
         </div>
-        <div class="action-pair">
-          <button type="button" id="btnEditUsaha" class="btn btn-secondary btn-tall">Ubah profil</button>
-          <a href="pengajuan.html" class="btn btn-primary btn-tall">Ke Pengajuan</a>
+        <div class="usaha-action-bar">
+          <button type="button" id="btnEditUsaha" class="btn btn-secondary usaha-btn">Ubah profil</button>
+          <a href="pengajuan.html" class="btn btn-primary usaha-btn usaha-btn-primary">Ke Pengajuan</a>
         </div>
       </section>
 
       <!-- Formulir 3 kartu -->
       <form id="usahaForm" class="usaha-cards-stack">
-        <div class="card">
-          <div class="section-title">Tentang usaha</div>
-          <div class="form-group">
-            <label for="nama_usaha">Nama usaha</label>
-            <input type="text" id="nama_usaha" required placeholder="Contoh: Toko Kue Maju">
-          </div>
-          <div class="form-group">
-            <label for="jenis">Jenis usaha</label>
-            <input type="text" id="jenis" required placeholder="Contoh: Makanan, pakaian, jasa">
-          </div>
-          <div class="form-group">
-            <label for="produk_jasa">Barang atau jasa yang dijual</label>
-            <input type="text" id="produk_jasa" required placeholder="Contoh: Kue kering dan roti harian">
-          </div>
-          <div class="form-group">
-            <label for="lama_usaha">Sudah berapa tahun berjualan?</label>
-            <input type="number" id="lama_usaha" step="0.5" min="0" required placeholder="Contoh: 3">
-            <div class="hint">Tulis dalam hitungan tahun. Contoh: 1 untuk satu tahun, 3 untuk tiga tahun.</div>
+        <div class="usaha-card">
+          <h2 class="usaha-card-title">Tentang usaha</h2>
+          <div class="usaha-grid-2">
+            <div class="form-group">
+              <label for="nama_usaha">Nama usaha</label>
+              <input type="text" id="nama_usaha" required placeholder="Contoh: Toko Kue Maju">
+            </div>
+            <div class="form-group">
+              <label for="jenis">Jenis usaha</label>
+              <input type="text" id="jenis" required placeholder="Contoh: Makanan, pakaian, jasa">
+            </div>
+            <div class="form-group usaha-col-full">
+              <label for="produk_jasa">Barang atau jasa yang dijual</label>
+              <input type="text" id="produk_jasa" required placeholder="Contoh: Kue kering dan roti harian">
+            </div>
+            <div class="form-group usaha-col-full">
+              <label for="lama_usaha">Sudah berapa tahun berjualan?</label>
+              <input type="number" id="lama_usaha" step="0.5" min="0" required placeholder="Contoh: 3">
+              <div class="hint">Tulis dalam hitungan tahun. Contoh: 1 untuk satu tahun, 3 untuk tiga tahun.</div>
+            </div>
           </div>
         </div>
 
-        <div class="card">
-          <div class="section-title">Lokasi usaha</div>
-          <div class="form-group">
-            <label for="alamat_jalan">Nama jalan dan nomor</label>
-            <input type="text" id="alamat_jalan" placeholder="Contoh: Jl. Melati No. 12">
-          </div>
-          <div class="grid-2">
+        <div class="usaha-card">
+          <h2 class="usaha-card-title">Lokasi usaha</h2>
+          <div class="usaha-grid-2">
+            <div class="form-group usaha-col-full">
+              <label for="alamat_jalan">Nama jalan dan nomor</label>
+              <input type="text" id="alamat_jalan" placeholder="Contoh: Jl. Melati No. 12">
+            </div>
             <div class="form-group">
               <label for="kelurahan">Kelurahan</label>
               <input type="text" id="kelurahan" placeholder="Contoh: Sukamaju">
@@ -78,8 +87,6 @@
               <label for="kecamatan">Kecamatan</label>
               <input type="text" id="kecamatan" placeholder="Contoh: Cibeunying">
             </div>
-          </div>
-          <div class="grid-2">
             <div class="form-group">
               <label for="kota">Kota</label>
               <input type="text" id="kota" placeholder="Contoh: Bandung">
@@ -91,18 +98,18 @@
           </div>
         </div>
 
-        <div class="card">
-          <div class="section-title">Cara berjualan</div>
-          <div class="form-group">
-            <label for="tempat_jualan">Tempat berjualan</label>
-            <select id="tempat_jualan">
-              <option value="toko">Toko</option>
-              <option value="rumah">Rumah</option>
-              <option value="keliling">Keliling</option>
-              <option value="online">Online</option>
-            </select>
-          </div>
-          <div class="grid-2">
+        <div class="usaha-card">
+          <h2 class="usaha-card-title">Cara berjualan</h2>
+          <div class="usaha-grid-2">
+            <div class="form-group">
+              <label for="tempat_jualan">Tempat berjualan</label>
+              <select id="tempat_jualan">
+                <option value="toko">Toko</option>
+                <option value="rumah">Rumah</option>
+                <option value="keliling">Keliling</option>
+                <option value="online">Online</option>
+              </select>
+            </div>
             <div class="form-group">
               <label for="jam_buka">Jam buka</label>
               <input type="text" id="jam_buka" placeholder="Contoh: 08.00 - 17.00">
@@ -111,16 +118,16 @@
               <label for="jumlah_karyawan">Jumlah karyawan</label>
               <input type="number" id="jumlah_karyawan" min="0" step="1" value="0">
             </div>
-          </div>
-          <div class="form-group">
-            <label for="no_hp">Nomor HP</label>
-            <input type="text" id="no_hp" placeholder="Contoh: 081234567890">
+            <div class="form-group">
+              <label for="no_hp">Nomor HP</label>
+              <input type="text" id="no_hp" placeholder="Contoh: 081234567890">
+            </div>
           </div>
         </div>
 
-        <div class="action-pair">
-          <button type="submit" class="btn btn-primary btn-tall">Simpan profil</button>
-          <button type="button" id="btnCancelEditUsaha" class="btn btn-secondary btn-tall hidden">Batal ubah</button>
+        <div class="usaha-action-bar">
+          <button type="button" id="btnCancelEditUsaha" class="btn btn-secondary usaha-btn hidden">Batal ubah</button>
+          <button type="submit" class="btn btn-primary usaha-btn usaha-btn-primary">Simpan profil</button>
         </div>
       </form>
     </main>

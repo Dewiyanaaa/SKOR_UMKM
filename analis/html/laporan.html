@@ -15,43 +15,75 @@
   <main class="container">
     <div id="deniedNotice" class="alert alert-error hidden" role="alert"></div>
 
-    <div>
-      <h1>Laporan Keuangan</h1>
-      <p class="subtitle">Ringkasan arus kas, tabel dapat diurutkan, cetak PDF, serta ekspor CSV/JSON sesuai filter aktif.</p>
+    <div class="laporan-page-head">
+      <div>
+        <h1>Laporan Keuangan</h1>
+        <p class="subtitle">Ringkasan arus kas, rasio pinjaman, dan ekspor data sesuai filter aktif.</p>
+      </div>
+      <div class="laporan-export-group no-print">
+        <button type="button" id="btnPrintReport" class="btn-export btn-export-primary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+            <rect x="6" y="14" width="12" height="8"></rect>
+          </svg>
+          Cetak / PDF
+        </button>
+        <button type="button" id="btnExportCsv" class="btn-export btn-export-secondary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          Export CSV
+        </button>
+        <button type="button" id="btnExportJson" class="btn-export btn-export-secondary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="12" y1="18" x2="12" y2="12"></line>
+            <polyline points="9 15 12 18 15 15"></polyline>
+          </svg>
+          Export JSON
+        </button>
+      </div>
     </div>
 
-    <div class="card no-print">
-      <div class="toolbar">
-        <input type="text" id="searchInput" class="filter-input" placeholder="Cari nama usaha...">
+    <section id="printRekapHeader" class="laporan-kpi-section" aria-label="Ringkasan laporan keuangan"></section>
+
+    <section class="daftar-filter-card no-print" aria-label="Filter laporan keuangan">
+      <div class="daftar-toolbar">
+        <div class="search-field">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="text" id="searchInput" class="filter-input" placeholder="Cari nama usaha..." aria-label="Cari nama usaha">
+        </div>
         <select id="filterKlasifikasi" class="filter-select" aria-label="Filter Klasifikasi">
           <option value="">Semua Klasifikasi</option>
           <option value="Layak">Layak</option>
           <option value="Dipertimbangkan">Dipertimbangkan</option>
           <option value="Belum Layak">Belum Layak</option>
         </select>
-        <div class="export-group">
-          <button type="button" id="btnPrintReport" class="btn btn-secondary btn-inline">Cetak / Simpan PDF</button>
-          <button type="button" id="btnExportCsv" class="btn btn-secondary btn-inline">Export CSV</button>
-          <button type="button" id="btnExportJson" class="btn btn-primary btn-inline">Export JSON</button>
-        </div>
+        <span id="resultCount" class="daftar-count-pill tabular-nums">Memuat data...</span>
       </div>
-      <p id="resultCount" class="subtitle tabular-nums"></p>
-    </div>
-
-    <div id="printRekapHeader" class="card"></div>
+    </section>
 
     <div id="printDetail"></div>
 
-    <div class="card no-print">
-      <div class="table-wrap desktop-table">
-        <table class="sticky-table report-table">
-          <thead id="laporanHead"><tr><th data-sort="nama_usaha" style="cursor:pointer;">Usaha</th><th data-sort="omzet" style="text-align:right;cursor:pointer;">Omzet</th><th data-sort="biaya" style="text-align:right;cursor:pointer;">Uang Keluar</th><th data-sort="laba_bersih" style="text-align:right;cursor:pointer;">Laba</th><th data-sort="cicilan_baru" style="text-align:right;cursor:pointer;">Cicilan Baru</th><th data-sort="rasio_cicilan" style="text-align:right;cursor:pointer;">Rasio</th><th data-sort="klasifikasi" style="cursor:pointer;">Status</th></tr></thead>
-          <tbody id="laporanBody"></tbody>
-          <tfoot id="laporanFoot"></tfoot>
-        </table>
+    <section class="laporan-list-wrap no-print" aria-label="Rincian laporan keuangan">
+      <div id="laporanHead" class="laporan-list-head">
+        <button type="button" class="sort-btn col-left" data-sort="nama_usaha">Usaha</button>
+        <button type="button" class="sort-btn col-right" data-sort="omzet">Omzet</button>
+        <button type="button" class="sort-btn col-right" data-sort="biaya">Uang Keluar</button>
+        <button type="button" class="sort-btn col-right" data-sort="laba_bersih">Laba</button>
+        <button type="button" class="sort-btn col-right" data-sort="cicilan_baru">Cicilan Baru</button>
+        <button type="button" class="sort-btn col-right" data-sort="rasio_cicilan">Rasio</button>
+        <button type="button" class="sort-btn col-center" data-sort="klasifikasi">Status</button>
       </div>
-      <div id="laporanMobileCards" class="mobile-card-list"></div>
-    </div>
+      <div id="laporanList" class="floating-list"></div>
+    </section>
   </main>
 
 

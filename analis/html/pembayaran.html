@@ -15,39 +15,88 @@
     <div id="deniedNotice" class="alert alert-error hidden" role="alert"></div>
     <div id="payAlert" class="alert hidden" role="alert"></div>
 
-    <div>
-      <h1>Pencairan &amp; Pembayaran</h1>
-      <p class="subtitle">Atur tanggal jatuh tempo pinjaman yang sudah di-ACC, cairkan, lalu konfirmasi pembayaran cicilan.</p>
+    <div class="daftar-page-head">
+      <div>
+        <h1>Pencairan &amp; Pembayaran</h1>
+        <p class="subtitle">Atur tanggal jatuh tempo pinjaman yang sudah di-ACC, cairkan, lalu konfirmasi pembayaran cicilan.</p>
+      </div>
+      <span id="simDateLabel" class="daftar-count-pill tabular-nums">Memuat tanggal...</span>
     </div>
 
     <div id="analisNotifs" class="detail-stack"></div>
 
-    <div class="card no-print">
-      <div class="toolbar">
-        <div>
-          <strong>Atur Tanggal</strong>
-          <div id="simDateLabel" class="subtitle tabular-nums"></div>
+    <section id="payKpiGrid" class="laporan-kpi-grid" aria-label="Ringkasan pencairan dan pembayaran"></section>
+
+    <section class="daftar-filter-card no-print" aria-label="Pencarian, filter status, dan tanggal aktif">
+      <div class="pay-controls-stack">
+        <div class="daftar-toolbar">
+          <div class="search-field">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="text" id="paySearchInput" class="filter-input" placeholder="Cari nama usaha..." aria-label="Cari nama usaha">
+          </div>
+          <select id="payFilterStatus" class="filter-select" aria-label="Filter Status">
+            <option value="">Semua Status</option>
+            <option value="siap">Menunggu Pencairan</option>
+            <option value="konfirmasi">Menunggu Konfirmasi</option>
+            <option value="dicairkan">Sudah Dicairkan / Lunas</option>
+          </select>
         </div>
-        <input type="date" id="simDateInput" class="filter-select" style="min-width:170px;">
-        <button type="button" id="btnApplySimDate" class="btn btn-primary btn-inline">Terapkan Tanggal</button>
-        <button type="button" id="btnResetSimDate" class="btn btn-secondary btn-inline">Reset Hari Ini</button>
+        <div class="pay-date-bar">
+          <span class="pay-date-label">Atur Tanggal Aktif</span>
+          <input type="date" id="simDateInput" class="pay-date-input" aria-label="Pilih tanggal aktif">
+          <button type="button" id="btnApplySimDate" class="btn-export btn-export-primary">Terapkan Tanggal</button>
+          <button type="button" id="btnResetSimDate" class="btn-export btn-export-secondary">Reset Hari Ini</button>
+        </div>
       </div>
-    </div>
+    </section>
 
-    <div class="card">
-      <h2>Atur Tanggal Pinjaman yang Sudah di-ACC</h2>
-      <div id="readyList" class="detail-stack"></div>
-    </div>
+    <section id="sectionReady" class="pay-section">
+      <div class="pay-section-head">
+        <h2>Pinjaman ACC — Menunggu Pencairan</h2>
+        <span id="readyCount" class="daftar-count-pill tabular-nums">0</span>
+      </div>
+      <div class="pay-list-head pay-grid-ready" aria-hidden="true">
+        <span class="col-left">Usaha &amp; Info</span>
+        <span class="col-right">Pinjaman</span>
+        <span class="col-right">Cicilan Baru</span>
+        <span class="col-center">Status</span>
+        <span class="col-center">Aksi</span>
+      </div>
+      <div id="readyList" class="floating-list"></div>
+    </section>
 
-    <div class="card">
-      <h2>Antrean Konfirmasi Pembayaran</h2>
-      <div id="pendingPayList" class="detail-stack"></div>
-    </div>
+    <section id="sectionPending" class="pay-section">
+      <div class="pay-section-head">
+        <h2>Antrean Konfirmasi Pembayaran</h2>
+        <span id="pendingCount" class="daftar-count-pill tabular-nums">0</span>
+      </div>
+      <div class="pay-list-head pay-grid-pending" aria-hidden="true">
+        <span class="col-left">Usaha &amp; Metode</span>
+        <span class="col-right">Nominal</span>
+        <span class="col-center">Status</span>
+        <span class="col-center">Bukti</span>
+        <span class="col-center">Aksi</span>
+      </div>
+      <div id="pendingPayList" class="floating-list"></div>
+    </section>
 
-    <div class="card">
-      <h2>Semua Pinjaman Dicairkan</h2>
-      <div id="allBillsList" class="detail-stack"></div>
-    </div>
+    <section id="sectionBills" class="pay-section">
+      <div class="pay-section-head">
+        <h2>Semua Pinjaman Dicairkan</h2>
+        <span id="billsCount" class="daftar-count-pill tabular-nums">0</span>
+      </div>
+      <div class="pay-list-head pay-grid-bills" aria-hidden="true">
+        <span class="col-left">Usaha &amp; Jatuh Tempo</span>
+        <span class="col-right">Nominal Berikutnya</span>
+        <span class="col-center">Progres</span>
+        <span class="col-center">Status</span>
+        <span class="col-center">Bukti</span>
+      </div>
+      <div id="allBillsList" class="floating-list"></div>
+    </section>
   </main>
 
 

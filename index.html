@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -7,6 +8,7 @@
   <script src="shared/js/device.js"></script>
   <link rel="stylesheet" href="shared/css/tokens.css">
 </head>
+
 <body class="landing-body">
   <header class="landing-topbar">
     <div class="landing-container landing-topbar-inner">
@@ -21,37 +23,25 @@
         <div>
           <h1 class="hero-title">Analisis Awal Kelayakan Kredit Usaha yang Jelas dan Terukur.</h1>
           <p class="hero-desc">
-            Pahami posisi kelayakan usaha Anda sebelum mengajukan pinjaman melalui perhitungan yang terbuka dan mudah dipahami.
+            Pahami posisi kelayakan usaha Anda sebelum mengajukan pinjaman melalui perhitungan yang terbuka dan mudah
+            dipahami.
           </p>
           <ul class="hero-points">
-            <li><span class="hero-point-dot" aria-hidden="true"></span><span><strong>Rincian Terbuka:</strong> <span class="hero-point-text">Penjelasan jelas di balik setiap indikator penilaian</span></span></li>
-            <li><span class="hero-point-dot" aria-hidden="true"></span><span><strong>Penilaian Lebih Adil:</strong> <span class="hero-point-text">Penghargaan proporsional untuk restrukturisasi lunas</span></span></li>
-            <li><span class="hero-point-dot" aria-hidden="true"></span><span><strong>Hitung Skenario Mandiri:</strong> <span class="hero-point-text">Perkirakan perubahan biaya, tenor, dan agunan</span></span></li>
+            <li><span class="hero-point-dot" aria-hidden="true"></span><span><strong>Rincian Terbuka:</strong> <span
+                  class="hero-point-text">Penjelasan jelas di balik setiap indikator penilaian</span></span></li>
+            <li><span class="hero-point-dot" aria-hidden="true"></span><span><strong>Penilaian Lebih Adil:</strong>
+                <span class="hero-point-text">Penghargaan proporsional untuk restrukturisasi lunas</span></span></li>
+            <li><span class="hero-point-dot" aria-hidden="true"></span><span><strong>Hitung Skenario Mandiri:</strong>
+                <span class="hero-point-text">Perkirakan perubahan biaya, tenor, dan agunan</span></span></li>
           </ul>
           <div class="hero-cta-row">
             <button type="button" id="btnOpenAuthHero" class="btn btn-primary hero-cta-single">Daftar Sekarang</button>
           </div>
         </div>
 
-        <aside class="hero-visual-panel" aria-label="Ilustrasi indikator penilaian">
-          <svg viewBox="0 0 320 220" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <rect x="12" y="12" width="296" height="196" rx="14" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="2"/>
-            <rect x="32" y="34" width="120" height="14" rx="7" fill="#1E3A8A"/>
-            <rect x="32" y="58" width="180" height="10" rx="5" fill="#CBD5E1"/>
-            <rect x="32" y="88" width="256" height="18" rx="9" fill="#E2E8F0"/>
-            <rect x="32" y="88" width="205" height="18" rx="9" fill="#1E3A8A"/>
-            <rect x="32" y="122" width="76" height="58" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
-            <rect x="46" y="138" width="48" height="8" rx="4" fill="#94A3B8"/>
-            <rect x="46" y="154" width="32" height="12" rx="4" fill="#1E3A8A"/>
-            <rect x="122" y="122" width="76" height="58" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
-            <rect x="136" y="138" width="48" height="8" rx="4" fill="#94A3B8"/>
-            <rect x="136" y="154" width="36" height="12" rx="4" fill="#047857"/>
-            <rect x="212" y="122" width="76" height="58" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
-            <rect x="226" y="138" width="48" height="8" rx="4" fill="#94A3B8"/>
-            <rect x="226" y="154" width="40" height="12" rx="4" fill="#1E3A8A"/>
-          </svg>
+        <aside class="hero-visual-panel" aria-label="Logo Kreasi Rembulan">
+          <img id="heroLogo" src="shared/img/logo-umkm.png" alt="Logo Kreasi Rembulan" class="logo-card">
           <img id="heroImage" class="hero-image hidden" alt="Gambar beranda">
-          <p class="hero-visual-caption">Analisis awal berbasis rasio keuangan, riwayat pembayaran, lama usaha, dan jaminan.</p>
         </aside>
       </div>
     </section>
@@ -59,7 +49,8 @@
     <!-- Alur 3 Langkah -->
     <section id="alur" class="landing-section alt">
       <div class="landing-container">
-        <div class="section-head">
+        <div class="section-head alur-head">
+          <span class="alur-eyebrow">Cara Kerja</span>
           <h2>Alur Layanan</h2>
           <p>Tiga langkah ringkas untuk mengetahui kesiapan kelayakan kredit usaha Anda.</p>
         </div>
@@ -92,27 +83,38 @@
           <p>Ada lima hal yang kami lihat dari usaha Anda, dengan total 100 poin.</p>
         </div>
 
-        <div class="assess-bar" aria-hidden="true"><span style="flex:35">35</span><span style="flex:20">20</span><span style="flex:15">15</span><span style="flex:15">15</span><span style="flex:15">15</span></div>
+        <div class="assess-bar" aria-hidden="true"><span style="flex:35">35</span><span style="flex:20">20</span><span
+            style="flex:15">15</span><span style="flex:15">15</span><span style="flex:15">15</span></div>
         <ol class="assess-list">
           <li class="assess-item">
             <div class="assess-points"><b>35</b> poin</div>
-            <div><strong>Cicilan</strong><p>Apakah uang untung Anda cukup untuk membayar cicilan?</p></div>
+            <div><strong>Cicilan</strong>
+              <p>Apakah uang untung Anda cukup untuk membayar cicilan?</p>
+            </div>
           </li>
           <li class="assess-item">
             <div class="assess-points"><b>20</b> poin</div>
-            <div><strong>Riwayat pinjaman</strong><p>Dulu kalau meminjam, apakah dibayar tepat waktu?</p></div>
+            <div><strong>Riwayat pinjaman</strong>
+              <p>Dulu kalau meminjam, apakah dibayar tepat waktu?</p>
+            </div>
           </li>
           <li class="assess-item">
             <div class="assess-points"><b>15</b> poin</div>
-            <div><strong>Untung usaha</strong><p>Setelah biaya dibayar, masih banyakkah sisa uangnya?</p></div>
+            <div><strong>Untung usaha</strong>
+              <p>Setelah biaya dibayar, masih banyakkah sisa uangnya?</p>
+            </div>
           </li>
           <li class="assess-item">
             <div class="assess-points"><b>15</b> poin</div>
-            <div><strong>Umur usaha</strong><p>Sudah berapa lama Anda berjualan?</p></div>
+            <div><strong>Umur usaha</strong>
+              <p>Sudah berapa lama Anda berjualan?</p>
+            </div>
           </li>
           <li class="assess-item">
             <div class="assess-points"><b>15</b> poin</div>
-            <div><strong>Jaminan</strong><p>Adakah barang berharga sebagai pegangan pinjaman?</p></div>
+            <div><strong>Jaminan</strong>
+              <p>Adakah barang berharga sebagai pegangan pinjaman?</p>
+            </div>
           </li>
         </ol>
       </div>
@@ -129,56 +131,61 @@
     </section>
   </main>
 
-  <!-- 5) Footer biru tua -->
+  <!-- 5) Footer biru navy modern -->
   <footer class="landing-footer">
-    <div class="landing-container">
-      <div class="landing-footer-grid">
-        <div>
-          <h3>SkorUMKM</h3>
-          <p>Portal analisis awal kelayakan kredit UMKM dengan penilaian transparan berbasis indikator keuangan.</p>
+    <div class="landing-footer-inner">
+      <div class="landing-footer-4col">
+        <div class="landing-footer-grid">
+          <div class="footer-col-brand">
+            <h3>SkorUMKM</h3>
+            <p>Portal analisis awal kelayakan kredit UMKM dengan penilaian transparan berbasis indikator keuangan.</p>
+          </div>
+          <div>
+            <h3>Keterangan Layanan</h3>
+            <p>Skor membantu Anda menyiapkan pengajuan. Keputusan pinjaman tetap ada pada lembaga keuangan.</p>
+          </div>
+          <div>
+            <h3 class="footer-heading-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+              <span class="footer-heading-text">Privasi &amp; Data</span>
+            </h3>
+            <p>Data Anda tersimpan di peramban perangkat ini, dengan persetujuan sesuai UU No. 27 Tahun 2022.</p>
+          </div>
         </div>
-        <div>
-          <h3>Keterangan Layanan</h3>
-          <p>Skor membantu Anda menyiapkan pengajuan. Keputusan pinjaman tetap ada pada lembaga keuangan.</p>
-        </div>
-        <div>
-          <h3>Privasi &amp; Data</h3>
-          <p>Data Anda tersimpan di peramban perangkat ini, dengan persetujuan sesuai UU No. 27 Tahun 2022.</p>
-        </div>
-      </div>
-      <div class="footer-social">
-        <h3>Ikuti kami</h3>
-        <p class="footer-social-note">Kanal informasi SkorUMKM</p>
-        <div class="footer-social-grid">
-          <button type="button" class="social-item-btn" data-social="Facebook" aria-label="Facebook SkorUMKM">
-            <div class="social-circle" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M14 9h3V6h-3c-2.2 0-4 1.8-4 4v2H8v3h2v6h3v-6h3l.5-3H13v-2c0-.6.4-1 1-1z"/></svg>
-            </div>
-            <span>SkorUMKM</span>
-          </button>
+        <div class="footer-social">
+          <h3>Ikuti kami</h3>
+          <p class="footer-social-note">Kanal informasi SkorUMKM</p>
+          <div class="footer-social-grid">
+            <button type="button" class="social-item-btn" data-social="Facebook" aria-label="Facebook SkorUMKM">
+              <div class="social-circle" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+              </div>
+              <span>SkorUMKM</span>
+            </button>
 
-          <button type="button" class="social-item-btn" data-social="Instagram" aria-label="Instagram @skorumkm.contoh">
-            <div class="social-circle" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M7.5 3h9A4.5 4.5 0 0 1 21 7.5v9a4.5 4.5 0 0 1-4.5 4.5h-9A4.5 4.5 0 0 1 3 16.5v-9A4.5 4.5 0 0 1 7.5 3zm0 2A2.5 2.5 0 0 0 5 7.5v9A2.5 2.5 0 0 0 7.5 19h9a2.5 2.5 0 0 0 2.5-2.5v-9A2.5 2.5 0 0 0 16.5 5h-9zM12 7.5A4.5 4.5 0 1 1 7.5 12 4.5 4.5 0 0 1 12 7.5zm0 2A2.5 2.5 0 1 0 14.5 12 2.5 2.5 0 0 0 12 9.5zm4.8-3a1 1 0 1 1-1 1 1 1 0 0 1 1-1z"/></svg>
-            </div>
-            <span>@skorumkm.contoh</span>
-          </button>
+            <button type="button" class="social-item-btn" data-social="Instagram" aria-label="Instagram @skorumkm.contoh">
+              <div class="social-circle" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-3.92 7.94"></path></svg>
+              </div>
+              <span>@skorumkm.contoh</span>
+            </button>
 
-          <button type="button" class="social-item-btn" data-social="Email" aria-label="Email info@skorumkm.example">
-            <div class="social-circle" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M4 6h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2zm0 2v.4l8 5 8-5V8H4zm16 8v-5.3l-7.4 4.6a1.1 1.1 0 0 1-1.2 0L4 10.7V16h16z"/></svg>
-            </div>
-            <span>info@skorumkm.example</span>
-          </button>
+            <button type="button" class="social-item-btn" data-social="Email" aria-label="Email info@skorumkm.example">
+              <div class="social-circle" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"></rect><polyline points="22 6 12 13 2 6"></polyline></svg>
+              </div>
+              <span>info@skorumkm.example</span>
+            </button>
 
-          <button type="button" class="social-item-btn" data-social="YouTube" aria-label="YouTube SkorUMKM Channel">
-            <div class="social-circle" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4a2.5 2.5 0 0 0-1.8 1.8C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8C22 15.2 22 12 22 12s0-3.2-.4-4.8zM10 15.1V8.9l5.2 3.1L10 15.1z"/></svg>
-            </div>
-            <span>SkorUMKM Channel</span>
-          </button>
+            <button type="button" class="social-item-btn" data-social="YouTube" aria-label="YouTube SkorUMKM Channel">
+              <div class="social-circle" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+              </div>
+              <span>SkorUMKM Channel</span>
+            </button>
+          </div>
+          <div id="socialToast" class="footer-social-toast hidden" role="status" aria-live="polite"></div>
         </div>
-        <div id="socialToast" class="footer-social-toast hidden" role="status" aria-live="polite"></div>
       </div>
 
       <div class="landing-footer-bottom">
@@ -187,63 +194,160 @@
     </div>
   </footer>
 
-  <!-- Modal / Panel Mengambang Login & Daftar -->
+  <!-- Modal / Panel Mengambang Login & Daftar (Split-Screen Modern) -->
   <div id="loginModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
-    <div class="modal-panel">
-      <div class="modal-head">
-        <div>
-          <h2 id="authModalTitle">Daftar Akun</h2>
-          <p id="authModalSub" class="subtitle">Lengkapi data di bawah untuk membuat akun baru.</p>
+    <div class="modal-panel auth-split-card auth-modal-split">
+      <aside class="auth-split-brand" aria-label="Keunggulan SkorUMKM">
+        <div class="auth-brand-deco auth-deco-1" aria-hidden="true"></div>
+        <div class="auth-brand-deco auth-deco-2" aria-hidden="true"></div>
+        <div class="auth-split-brand-inner">
+          <span class="auth-split-logo">SkorUMKM</span>
+          <h2 class="auth-split-headline">Cek Kesiapan Kredit Usaha Lebih Cepat &amp; Transparan</h2>
+          <ul class="auth-split-points">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              <span>Analisis awal berbasis rasio keuangan</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              <span>Transparan &amp; mudah dipahami UMKM</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              <span>Perlindungan data sesuai UU No. 27 Tahun 2022</span>
+            </li>
+          </ul>
         </div>
-        <button type="button" id="btnCloseLogin" class="modal-close" aria-label="Tutup">&times;</button>
+      </aside>
+
+      <div class="auth-split-form">
+        <div class="modal-head">
+          <div>
+            <h2 id="authModalTitle">Daftar Akun</h2>
+            <p id="authModalSub" class="subtitle">Lengkapi data di bawah untuk membuat akun baru.</p>
+          </div>
+          <button type="button" id="btnCloseLogin" class="modal-close" aria-label="Tutup">&times;</button>
+        </div>
+
+        <div id="authAlert" class="alert hidden" role="alert"></div>
+
+        <!-- Form Login -->
+        <form id="loginForm" class="hidden">
+          <div class="form-group">
+            <label for="loginUsername">Username</label>
+            <div class="auth-input-wrap">
+              <svg class="auth-field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+              </svg>
+              <input type="text" id="loginUsername" name="username" required placeholder="Masukkan username">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="loginPassword">Password</label>
+            <div class="auth-input-wrap">
+              <svg class="auth-field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+              <input type="password" id="loginPassword" class="has-toggle" name="password" required
+                placeholder="Masukkan password">
+              <button type="button" class="auth-pw-toggle" data-toggle-pw="loginPassword"
+                aria-label="Tampilkan atau sembunyikan password">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round" aria-hidden="true">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary auth-submit-btn">Masuk</button>
+
+          <p class="auth-links auth-divider-link">
+            Belum punya akun? <a href="#" id="switchToRegister">Daftar di sini</a>
+          </p>
+        </form>
+
+        <!-- Form Daftar -->
+        <form id="registerModalForm">
+          <div class="form-group">
+            <label for="regPhone">Nomor Telepon</label>
+            <div class="auth-input-wrap">
+              <svg class="auth-field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path
+                  d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z">
+                </path>
+              </svg>
+              <input type="text" id="regPhone" name="phone" required placeholder="08xxxxxxxxxx">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="regUsername">Username</label>
+            <div class="auth-input-wrap">
+              <svg class="auth-field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+              </svg>
+              <input type="text" id="regUsername" name="username" required placeholder="Pilih username">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="regPassword">Password</label>
+            <div class="auth-input-wrap">
+              <svg class="auth-field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+              <input type="password" id="regPassword" class="has-toggle" name="password" minlength="6" required
+                placeholder="Minimal 6 karakter">
+              <button type="button" class="auth-pw-toggle" data-toggle-pw="regPassword"
+                aria-label="Tampilkan atau sembunyikan password">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round" aria-hidden="true">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary auth-submit-btn">Daftar Sekarang</button>
+
+          <p class="auth-links auth-divider-link">
+            Sudah punya akun? <a href="#" id="switchToLogin">Masuk di sini</a>
+          </p>
+        </form>
       </div>
-
-      <div id="authAlert" class="alert hidden" role="alert"></div>
-
-      <!-- Form Login -->
-      <form id="loginForm" class="hidden">
-        <div class="form-group">
-          <label for="loginUsername">Username</label>
-          <input type="text" id="loginUsername" name="username" required placeholder="Masukkan username">
-        </div>
-
-        <div class="form-group">
-          <label for="loginPassword">Password</label>
-          <input type="password" id="loginPassword" name="password" required placeholder="Masukkan password">
-        </div>
-
-        <button type="submit" class="btn btn-primary">Masuk</button>
-
-        <p class="auth-links" style="margin-top:14px;">
-          Belum punya akun? <a href="#" id="switchToRegister">Daftar di sini</a>
-        </p>
-      </form>
-
-      <!-- Form Daftar -->
-      <form id="registerModalForm">
-        <div class="form-group">
-          <label for="regPhone">Nomor Telepon</label>
-          <input type="text" id="regPhone" name="phone" required placeholder="08xxxxxxxxxx">
-        </div>
-
-        <div class="form-group">
-          <label for="regUsername">Username</label>
-          <input type="text" id="regUsername" name="username" required placeholder="Pilih username">
-        </div>
-
-        <div class="form-group">
-          <label for="regPassword">Password</label>
-          <input type="password" id="regPassword" name="password" minlength="6" required placeholder="Minimal 6 karakter">
-        </div>
-
-        <button type="submit" class="btn btn-primary">Daftar Sekarang</button>
-
-        <p class="auth-links" style="margin-top:14px;">
-          Sudah punya akun? <a href="#" id="switchToLogin">Masuk di sini</a>
-        </p>
-      </form>
     </div>
   </div>
+  <script>
+    document.querySelectorAll("[data-toggle-pw]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var input = document.getElementById(btn.getAttribute("data-toggle-pw"));
+        if (!input) return;
+        input.type = input.type === "password" ? "text" : "password";
+      });
+    });
+  </script>
 
   <script src="shared/js/scoring.js"></script>
   <script src="shared/js/storage.js"></script>
@@ -347,10 +451,10 @@
         const asli = SkorStorage.getApprovedReviews().filter((r) => !r.is_example).slice(0, 3);
         const fromUsers = asli.map((r) =>
           '<article class="card review-card">' +
-            (r.foto ? '<img class="review-photo" src="' + esc(r.foto) + '" alt="Foto usaha">' : '') +
-            '<strong>' + esc(r.display_name) + '</strong>' +
-            '<p class="review-card-quote">&ldquo;' + esc(r.komentar) + '&rdquo;</p>' +
-            (r.reply ? '<p class="subtitle"><strong>Balasan admin:</strong> ' + esc(r.reply) + '</p>' : '') +
+          (r.foto ? '<img class="review-photo" src="' + esc(r.foto) + '" alt="Foto usaha">' : '') +
+          '<strong>' + esc(r.display_name) + '</strong>' +
+          '<p class="review-card-quote">&ldquo;' + esc(r.komentar) + '&rdquo;</p>' +
+          (r.reply ? '<p class="subtitle"><strong>Balasan admin:</strong> ' + esc(r.reply) + '</p>' : '') +
           '</article>'
         ).join("");
 
@@ -358,16 +462,16 @@
         gridEl.innerHTML = fromUsers + contoh.map((r) => {
           return (
             '<article class="card review-card">' +
-              (r.foto ? '<img class="review-photo" src="' + esc(r.foto) + '" alt="' + esc(r.alt) + '" width="640" height="400" loading="lazy">' : '') +
-              '<div class="review-avatar-row">' +
-                '<div class="initials-avatar" aria-hidden="true">' + esc(r.initials) + '</div>' +
-                '<div class="review-identity">' +
-                  '<strong>' + esc(r.bidang) + '</strong>' +
-                  '<span class="badge badge-contoh">Contoh ulasan</span>' +
-                '</div>' +
-              '</div>' +
-              '<p class="review-card-quote">&ldquo;' + esc(r.komentar) + '&rdquo;</p>' +
-              '<small class="review-photo-note">Foto ilustrasi, bukan pemberi komentar</small>' +
+            (r.foto ? '<img class="review-photo" src="' + esc(r.foto) + '" alt="' + esc(r.alt) + '" width="640" height="400" loading="lazy">' : '') +
+            '<div class="review-avatar-row">' +
+            '<div class="initials-avatar" aria-hidden="true">' + esc(r.initials) + '</div>' +
+            '<div class="review-identity">' +
+            '<strong>' + esc(r.bidang) + '</strong>' +
+            '<span class="badge badge-contoh">Contoh ulasan</span>' +
+            '</div>' +
+            '</div>' +
+            '<p class="review-card-quote">&ldquo;' + esc(r.komentar) + '&rdquo;</p>' +
+            '<small class="review-photo-note">Foto ilustrasi, bukan pemberi komentar</small>' +
             '</article>'
           );
         }).join("");
@@ -389,10 +493,10 @@
         isi(".hero-visual-caption", h.keterangan);
 
         const gambar = document.getElementById("heroImage");
-        const ilustrasi = document.querySelector(".hero-visual-panel svg");
+        const ilustrasi = document.getElementById("heroLogo");
         if (h.gambar) gambar.src = h.gambar;
         gambar.classList.toggle("hidden", !h.gambar);
-        ilustrasi.classList.toggle("hidden", !!h.gambar);
+        if (ilustrasi) ilustrasi.classList.toggle("hidden", !!h.gambar);
 
         ["alur", "dinilai", "ulasan"].forEach((id) => {
           isi("#" + id + " .section-head h2", konten[id].judul);
@@ -403,7 +507,11 @@
         isi(".assess-item strong", konten.dinilai.item.map((l) => l.judul));
         isi(".assess-item p", konten.dinilai.item.map((l) => l.teks));
 
-        isi(".landing-footer-grid h3", f.kolom.map((k) => k.judul));
+        document.querySelectorAll(".landing-footer-grid h3").forEach((el, i) => {
+          const textEl = el.querySelector(".footer-heading-text");
+          if (textEl) textEl.textContent = f.kolom[i].judul;
+          else el.textContent = f.kolom[i].judul;
+        });
         isi(".landing-footer-grid p", f.kolom.map((k) => k.teks));
         isi(".footer-social h3", f.sosialJudul);
         isi(".footer-social-note", f.sosialCatatan);
@@ -435,4 +543,5 @@
     })();
   </script>
 </body>
+
 </html>
